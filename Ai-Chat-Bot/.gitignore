@@ -1,0 +1,60 @@
+# Python virtual environment
+backend/venv/
+venv/
+.venv/
+env/
+/venv/
+/backend/venv/
+
+# Python compiled files
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# FastAPI / Python logs and caches
+backend/logs/
+backend/uploads/
+.pytest_cache/
+backend/.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Node.js dependencies
+frontend/node_modules/
+node_modules/
+
+# Next.js build outputs
+frontend/.next/
+frontend/out/
+frontend/build/
+.next/
+out/
+build/
+
+# Environment files (containing secrets)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# PEM keys
+*.pem
+
+# TypeScript build info
+*.tsbuildinfo
+frontend/next-env.d.ts

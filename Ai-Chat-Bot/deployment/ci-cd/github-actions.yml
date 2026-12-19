@@ -1,0 +1,93 @@
+name: Production CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # 1. Build and Test Verification
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-dir: 'backend'
+        python-version: '3.12'
+
+    - name: Install Backend Deps
+      run: |
+        cd backend
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run Backend Pytest
+      run: |
+        cd backend
+        PYTHONPATH=. pytest tests/ -p no:warnings
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install Frontend Deps & Build
+      run: |
+        cd frontend
+        npm ci
+        npm run build
+
+  # 2. Container Compilation & Security Analysis
+  package:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Build Backend Docker Image
+      run: |
+        docker build -t chatbot-backend:${{ github.sha }} -f deployment/Dockerfile.backend .
+
+    - name: Scan Backend Image for Vulnerabilities (Trivy)
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: 'chatbot-backend:${{ github.sha }}'
+        format: 'table'
+        exit-code: '0'
+        severity: 'CRITICAL,HIGH'
+
+    - name: Build Frontend Docker Image
+      run: |
+        docker build -t chatbot-frontend:${{ github.sha }} -f deployment/Dockerfile.frontend .
+
+  # 3. Deploy to Kubernetes Production Cluster
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Kubeconfig Context
+      uses: azure/k8s-set-context@v3
+      with:
+        method: kubeconfig
+        kubeconfig: ${{ secrets.KUBECONFIG_DATA }}
+
+    - name: Apply Cluster Manifests
+      run: |
+        kubectl apply -f deployment/kubernetes/platform-k8s.yaml
+        kubectl set image deployment/backend backend=chatbot-backend:${{ github.sha }} -n chatbot-platform
+        kubectl set image deployment/frontend frontend=chatbot-frontend:${{ github.sha }} -n chatbot-platform
+        kubectl rollout status deployment/backend -n chatbot-platform
+        kubectl rollout status deployment/frontend -n chatbot-platform

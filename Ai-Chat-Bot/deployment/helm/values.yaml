@@ -1,0 +1,64 @@
+# Default values for chatbot-platform.
+replicaCount: 2
+
+backend:
+  image:
+    repository: chatbot-platform-backend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 2Gi
+    requests:
+      cpu: 200m
+      memory: 512Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 75
+
+frontend:
+  image:
+    repository: chatbot-platform-frontend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 3000
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 256Mi
+
+postgres:
+  storage: 10Gi
+  resources:
+    limits:
+      memory: 4Gi
+    requests:
+      memory: 1Gi
+
+redis:
+  storage: 5Gi
+
+qdrant:
+  storage: 10Gi
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+  hosts:
+    - host: chatbot.company.local
+      paths:
+        - path: /
+          pathType: Prefix
