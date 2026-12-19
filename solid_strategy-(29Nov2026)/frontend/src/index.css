@@ -1,0 +1,1185 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ======================== FONT VARIABLES ======================== */
+:root {
+  --font-heading:
+    "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body:
+    "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-label:
+    "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ======================== AMOLED THEME (DEFAULT — FLAGSHIP) ======================== */
+:root,
+.theme-amoled,
+html.amoled,
+.amoled {
+  /* Requested AMOLED Variables */
+  --bg-main: #000000;
+  --bg-secondary: #050505;
+  --bg-primary: #000000;
+  --bg-card: #0c0d12;
+  --bg-card-hover: #13141a;
+  --bg-input: #090a0e;
+  --bg-elevated: #15161d;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-accent: #3b82f6;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-bright: #ffffff;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --accent-dim: rgba(56, 189, 248, 0.14);
+  --profit: #22c55e;
+  --profit-dim: rgba(34, 197, 94, 0.15);
+  --loss: #ef4444;
+  --loss-dim: rgba(239, 68, 68, 0.15);
+  --warning: #f59e0b;
+  --warning-dim: rgba(245, 158, 11, 0.15);
+  --text-strong: #ffffff;
+  --text-normal: rgba(255, 255, 255, 0.9);
+  --primary-color: #2563eb;
+  --amoled-blue: #2563eb;
+  --accent-blue: rgba(37, 99, 235, 1);
+  --stroke-1: rgba(255, 255, 255, 0.1);
+  --font-display: "Outfit", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  /* Background — Pure Deep Black → Dark Gray (hue 285) */
+  --background-50: 0.06 0.001 285;
+  /* #0a0a0a — PAGE BACKGROUND */
+  --background-100: 0.09 0.001 285;
+  /* #1a1a1a — CARDS, NAV PANELS */
+  --background-200: 0.12 0.002 285;
+  /* #242424 — BORDERS, DIVIDERS, ICON BOXES */
+  --background-300: 0.17 0.002 285;
+  /* #2e2e2e — HOVER STATES, TOGGLE OFF */
+  --background-400: 0.22 0.002 280;
+  /* #38383d — SCROLLBAR THUMB */
+  --background-500: 0.28 0.003 280;
+  --background-600: 0.33 0.003 280;
+  --background-700: 0.39 0.003 280;
+  --background-800: 0.45 0.003 280;
+  --background-900: 0.52 0.003 280;
+  --background-950: 0.6 0.003 280;
+
+  /* Primary — Rich Deep Cobalt Blue matching reference image */
+  --primary-50: 0.94 0.02 255;
+  --primary-100: 0.87 0.05 255;
+  --primary-200: 0.78 0.1 255;
+  --primary-300: 0.65 0.18 255;
+  --primary-400: 0.55 0.24 255;
+  --primary-500: 0.48 0.25 255;
+  --primary-600: 0.4 0.22 255;
+  --primary-700: 0.32 0.18 255;
+  --primary-800: 0.24 0.13 255;
+  --primary-900: 0.16 0.08 255;
+  --primary-950: 0.09 0.04 255;
+
+  /* Accent — Deep Emerald Green (Image 1) */
+  --accent-50: 0.95 0.04 155;
+  --accent-100: 0.9 0.08 155;
+  --accent-200: 0.83 0.12 155;
+  --accent-300: 0.75 0.17 155;
+  --accent-400: 0.55 0.25 150;
+  /* #3DD68C — CHECK ICONS, PROFIT TEXT */
+  --accent-500: 0.66 0.22 155;
+  /* #4DE89A — CHART LINES, SUCCESS STATES */
+  --accent-600: 0.56 0.19 155;
+  --accent-700: 0.46 0.15 155;
+  --accent-800: 0.34 0.1 155;
+  --accent-900: 0.22 0.06 155;
+  --accent-950: 0.12 0.03 155;
+
+  /* Secondary — Golden Yellow (hue 85) */
+  --secondary-50: 0.96 0.05 85;
+  --secondary-100: 0.92 0.09 85;
+  --secondary-200: 0.88 0.13 85;
+  --secondary-300: 0.84 0.17 85;
+  --secondary-400: 0.8 0.19 85;
+  /* GOLDEN — PRICING BADGE TEXT */
+  --secondary-500: 0.76 0.2 85;
+  /* #F5A623 — STAR RATINGS, PREMIUM BADGES */
+  --secondary-600: 0.64 0.17 85;
+  --secondary-700: 0.5 0.13 85;
+  --secondary-800: 0.36 0.09 85;
+  --secondary-900: 0.23 0.05 85;
+  --secondary-950: 0.13 0.03 85;
+
+  /* Foreground — White → Gray Text (inverted for dark) */
+  --foreground-50: 0.95 0.001 285;
+  /* #fafafa — H1, H2, PRICE NUMBERS */
+  --foreground-100: 0.88 0.001 285;
+  /* #ebebeb — CARD TITLES */
+  --foreground-200: 0.78 0.001 285;
+  /* #d9d9d9 — SECONDARY HEADINGS, NAV ACTIVE */
+  --foreground-300: 0.68 0.002 285;
+  /* #bfbfbf — BUTTON TEXT, NAV DEFAULT */
+  --foreground-400: 0.58 0.002 285;
+  /* #a6a6a6 — BODY TEXT, ICONS */
+  --foreground-500: 0.48 0.002 285;
+  /* #8c8c8c — METADATA, LABELS */
+  --foreground-600: 0.38 0.002 285;
+  /* #757575 — PLACEHOLDERS, FOOTER TEXT */
+  --foreground-700: 0.3 0.002 285;
+  --foreground-800: 0.22 0.002 285;
+  --foreground-900: 0.15 0.002 285;
+  --foreground-950: 0.1 0.001 285;
+
+  /* Danger — Red */
+  --danger-50: 0.95 0.03 25;
+  --danger-100: 0.9 0.08 25;
+  --danger-200: 0.83 0.13 25;
+  --danger-300: 0.74 0.18 25;
+  --danger-400: 0.66 0.22 25;
+  --danger-500: 0.58 0.24 25;
+  --danger-600: 0.49 0.2 25;
+  --danger-700: 0.39 0.15 25;
+  --danger-800: 0.28 0.1 25;
+  --danger-900: 0.18 0.06 25;
+  --danger-950: 0.1 0.03 25;
+}
+
+/* ======================== DARK THEME — WARM CHARCOAL ======================== */
+.theme-dark,
+html.dark,
+.dark {
+  /* Requested Dark Mode Variables */
+  --bg-main: #1e293b;
+  --bg-primary: #12141a;
+  --bg-secondary: #181b24;
+  --bg-card: #1c202c;
+  --bg-card-hover: #232837;
+  --bg-input: #141822;
+  --bg-elevated: #262c3d;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-accent: #3b82f6;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-bright: #ffffff;
+  --profit: #22c55e;
+  --profit-dim: rgba(34, 197, 94, 0.15);
+  --loss: #ef4444;
+  --loss-dim: rgba(239, 68, 68, 0.15);
+  --warning: #f59e0b;
+  --warning-dim: rgba(245, 158, 11, 0.15);
+  --text-strong: oklch(98.5% 0 0);
+  --text-normal: oklch(70.8% 0 0);
+  --primary: rgba(112, 87, 255, 1);
+  --primary-color: rgba(112, 87, 255, 1);
+  --accent: oklch(26.9% 0 0);
+  --border: oklch(26.9% 0 0);
+  --init-loading-bg: rgb(30, 41, 59);
+  /* Background — Warm Charcoal Gray (starts #1e1e22) */
+  --background-50: 0.15 0.002 285;
+  /* #1e1e22 — PAGE BACKGROUND (warm charcoal) */
+  --background-100: 0.18 0.002 285;
+  --background-200: 0.21 0.003 285;
+  --background-300: 0.26 0.003 285;
+  --background-400: 0.31 0.003 285;
+  --background-500: 0.36 0.003 285;
+  --background-600: 0.41 0.003 285;
+  --background-700: 0.47 0.003 285;
+  --background-800: 0.53 0.003 285;
+  --background-900: 0.6 0.003 285;
+  --background-950: 0.68 0.003 285;
+
+  /* Primary — Exact oklch(0.6 0.22 265) */
+  --primary-50: 0.94 0.02 265;
+  --primary-100: 0.88 0.04 265;
+  --primary-200: 0.8 0.08 265;
+  --primary-300: 0.72 0.12 265;
+  /* Dark Mode: Exact Colors from Image 2 */
+  --primary-400: 0.58 0.22 260;
+  --primary-500: 0.62 0.23 255;
+  --primary-600: 0.53 0.2 265;
+  --primary-700: 0.43 0.16 265;
+  --primary-800: 0.33 0.1 265;
+  --primary-900: 0.23 0.06 265;
+  --primary-950: 0.14 0.03 265;
+
+  /* Accent — Bright Mint Green (Image 2) */
+  --accent-50: 0.95 0.04 150;
+  --accent-100: 0.9 0.08 150;
+  --accent-200: 0.83 0.12 150;
+  --accent-300: 0.75 0.16 150;
+  --accent-400: 0.64 0.23 150;
+  --accent-500: 0.66 0.2 150;
+  /* #55E8A0 — SOFT MINT SUCCESS */
+  --accent-600: 0.56 0.18 150;
+  --accent-700: 0.46 0.14 150;
+  --accent-800: 0.34 0.09 150;
+  --accent-900: 0.22 0.05 150;
+  --accent-950: 0.12 0.03 150;
+
+  /* Secondary — Warm Gold (hue 82) */
+  --secondary-50: 0.96 0.05 82;
+  --secondary-100: 0.92 0.09 82;
+  --secondary-200: 0.88 0.12 82;
+  --secondary-300: 0.84 0.16 82;
+  --secondary-400: 0.8 0.18 82;
+  --secondary-500: 0.76 0.19 82;
+  /* #F5B020 — RICH WARM GOLD */
+  --secondary-600: 0.64 0.16 82;
+  --secondary-700: 0.5 0.12 82;
+  --secondary-800: 0.36 0.08 82;
+  --secondary-900: 0.23 0.05 82;
+  --secondary-950: 0.13 0.03 82;
+
+  /* Foreground — Soft Whites (cozier contrast) */
+  --foreground-50: 0.92 0.001 285;
+  /* #f0f0f0 — H1, H2 (softer than AMOLED) */
+  --foreground-100: 0.86 0.001 285;
+  --foreground-200: 0.76 0.001 285;
+  --foreground-300: 0.66 0.002 285;
+  --foreground-400: 0.56 0.002 285;
+  --foreground-500: 0.46 0.002 285;
+  --foreground-600: 0.36 0.002 285;
+  --foreground-700: 0.28 0.002 285;
+  --foreground-800: 0.2 0.002 285;
+  --foreground-900: 0.14 0.002 285;
+  --foreground-950: 0.09 0.001 285;
+}
+
+/* ======================== LIGHT THEME — CLEAN WHITE PROFESSIONAL ======================== */
+.theme-light,
+html.light,
+.light {
+  /* Requested Light Mode Variables */
+  --bg-main: rgba(255, 255, 255, 1);
+  --bg-secondary: rgba(250, 250, 250, 1);
+  --bg-primary: #ffffff;
+  --bg-card: #f8fafc;
+  --bg-card-hover: #f1f5f9;
+  --bg-input: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --border-accent: #2563eb;
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-bright: #020617;
+  --profit: #16a34a;
+  --profit-dim: rgba(22, 163, 74, 0.12);
+  --loss: #dc2626;
+  --loss-dim: rgba(220, 38, 38, 0.12);
+  --warning: #d97706;
+  --warning-dim: rgba(217, 119, 6, 0.12);
+  --bg-surface: rgba(0, 0, 10, 0.04);
+  --text-strong: rgba(9, 10, 20, 1);
+  --text-normal: rgba(45, 48, 61, 1);
+  --text-subtle: rgba(89, 94, 107, 1);
+  --stroke-1: rgba(233, 236, 240, 1);
+  --border-brand: rgba(102, 99, 255, 1);
+  --primary-color: rgba(112, 87, 255, 1);
+  --primary-hover: rgba(122, 105, 255, 1);
+  /* Background — Clean White → Light Gray (hue 95) */
+  --background-50: 0.99 0.001 95;
+  /* #fdfdfd — PAGE BACKGROUND (clean white) */
+  --background-100: 0.96 0.001 95;
+  /* #f5f5f5 — CARDS (slightly gray for separation) */
+  --background-200: 0.91 0.002 95;
+  --background-300: 0.84 0.003 95;
+  --background-400: 0.76 0.003 95;
+  --background-500: 0.68 0.003 95;
+  --background-600: 0.58 0.003 95;
+  --background-700: 0.48 0.003 95;
+  --background-800: 0.38 0.003 95;
+  --background-900: 0.28 0.003 95;
+  --background-950: 0.18 0.002 95;
+
+  /* Primary — Exact oklch(0.6 0.22 265) */
+  --primary-50: 0.94 0.02 265;
+  --primary-100: 0.88 0.04 265;
+  --primary-200: 0.8 0.08 265;
+  --primary-300: 0.72 0.12 265;
+  /* Light Mode: Exact Colors from Image 3 */
+  --primary-400: 0.54 0.24 260;
+  --primary-500: 0.58 0.25 250;
+  --primary-600: 0.5 0.2 265;
+  --primary-700: 0.4 0.16 265;
+  --primary-800: 0.3 0.1 265;
+  --primary-900: 0.2 0.06 265;
+  --primary-950: 0.12 0.03 265;
+
+  /* Accent — Vivid Emerald Green (Image 3) */
+  --accent-50: 0.94 0.04 148;
+  --accent-100: 0.88 0.09 148;
+  --accent-200: 0.8 0.14 148;
+  --accent-300: 0.7 0.18 148;
+  --accent-400: 0.6 0.24 150;
+  --accent-500: 0.62 0.22 148;
+  /* #3DD080 — EMERALD, NOT NEON */
+  --accent-600: 0.52 0.19 148;
+  --accent-700: 0.42 0.15 148;
+  --accent-800: 0.32 0.1 148;
+  --accent-900: 0.22 0.06 148;
+  --accent-950: 0.13 0.03 148;
+
+  /* Secondary — Amber Gold (hue 80) */
+  --secondary-50: 0.96 0.05 80;
+  --secondary-100: 0.92 0.09 80;
+  --secondary-200: 0.88 0.13 80;
+  --secondary-300: 0.83 0.17 80;
+  --secondary-400: 0.78 0.19 80;
+  --secondary-500: 0.73 0.2 80;
+  /* #D4940A — RICH AMBER */
+  --secondary-600: 0.62 0.17 80;
+  --secondary-700: 0.49 0.13 80;
+  --secondary-800: 0.36 0.09 80;
+  --secondary-900: 0.24 0.05 80;
+  --secondary-950: 0.14 0.03 80;
+
+  /* Foreground — THE BIG FLIP: Dark → Light (inverted for light mode) */
+  --foreground-50: 0.1 0.001 95;
+  /* #121212 — H1, H2 (nearly black) */
+  --foreground-100: 0.15 0.001 95;
+  --foreground-200: 0.22 0.002 95;
+  --foreground-300: 0.32 0.002 95;
+  --foreground-400: 0.42 0.002 95;
+  /* #636363 — BODY TEXT */
+  --foreground-500: 0.52 0.002 95;
+  /* #787878 — METADATA, LABELS */
+  --foreground-600: 0.62 0.002 95;
+  --foreground-700: 0.7 0.002 95;
+  --foreground-800: 0.78 0.002 95;
+  --foreground-900: 0.85 0.002 95;
+  --foreground-950: 0.92 0.001 95;
+}
+
+/* ======================== GLOBAL BASE ======================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: oklch(var(--background-50));
+  color: oklch(var(--foreground-50));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background: oklch(var(--primary-500) / 0.25);
+  color: inherit;
+}
+
+/* ======================== SCROLLBAR ======================== */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--foreground-400) / 0.35);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: oklch(var(--foreground-400) / 0.18);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: oklch(var(--foreground-400) / 0.38);
+}
+
+/* ======================== THEME TRANSITION ======================== */
+/* Smooth color transitions when switching between Light / Dark / AMOLED */
+*,
+*::before,
+*::after {
+  transition-property:
+    background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+/* Exclude motion-sensitive things from the global transition */
+.animate-pulse,
+.animate-spin,
+[class*="animate-"],
+svg,
+path,
+canvas {
+  transition: none !important;
+}
+
+/* ======================== GLASS UTILITY ======================== */
+.glass {
+  background: oklch(var(--background-50) / 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid oklch(var(--background-200) / 0.4);
+}
+
+.glass-card {
+  background: oklch(var(--background-100));
+  border: 1px solid oklch(var(--background-200) / 0.5);
+  border-radius: 1rem;
+  transition: all 0.2s ease;
+}
+
+/* ======================== AMOLED GLOW EFFECTS ======================== */
+html.amoled .amoled-glow,
+.amoled .amoled-glow {
+  box-shadow:
+    0 0 20px rgba(44, 128, 255, 0.12),
+    0 0 40px rgba(44, 128, 255, 0.06);
+  border-color: rgba(44, 128, 255, 0.2) !important;
+}
+
+html.amoled .icon-blue,
+.amoled .icon-blue {
+  color: var(--amoled-blue);
+  filter: drop-shadow(0 0 6px rgba(44, 128, 255, 0.55));
+}
+
+/* ======================== TREND UTILITIES ======================== */
+.stat-trend-up {
+  color: oklch(var(--accent-400));
+}
+
+.stat-trend-down {
+  color: oklch(var(--danger-400));
+}
+
+/* ======================== GRADIENT TEXT ======================== */
+.gradient-text-primary {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--primary-400)),
+    oklch(var(--primary-500)),
+    oklch(var(--accent-400))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-accent {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--accent-400)),
+    oklch(var(--accent-500)),
+    oklch(var(--accent-300))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--secondary-400)),
+    oklch(var(--secondary-500)),
+    oklch(var(--secondary-300))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ======================== HERO HEADING GRADIENT ======================== */
+.gradient-text-hero {
+  background: linear-gradient(
+    170deg,
+    oklch(var(--primary-500)) 0%,
+    oklch(0.7 0.15 190) 50%,
+    oklch(var(--accent-500)) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ======================== PREMIUM VERTICAL HEADING GRADIENT ======================== */
+/* Fade from brand blue → near-black (Light/Dark) or brand → pure black (AMOLED) */
+.premium-heading {
+  background: linear-gradient(
+    to bottom,
+    rgb(80, 83, 222) 0%,
+    rgb(26, 26, 26) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+html.amoled .premium-heading,
+.amoled .premium-heading {
+  background: linear-gradient(
+    to bottom,
+    #7057ff 0%,
+    var(--amoled-blue, #2c80ff) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ======================== AMOLED INFO BOX ======================== */
+.info-box {
+  background: rgba(44, 128, 255, 0.05);
+  border: 1px solid var(--stroke-1, rgba(255, 255, 255, 0.1));
+  border-radius: 12px;
+  padding: 16px;
+}
+
+html.amoled .info-box,
+.amoled .info-box {
+  box-shadow: 0 0 15px rgba(44, 128, 255, 0.1);
+  border-color: rgba(44, 128, 255, 0.15);
+}
+
+/* ======================== KEYFRAME ANIMATIONS ======================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes floatLine1 {
+  0%,
+  100% {
+    opacity: 0.07;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.12;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes floatLine2 {
+  0%,
+  100% {
+    opacity: 0.04;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.08;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes floatLine3 {
+  0%,
+  100% {
+    opacity: 0.03;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.07;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes moodPulse3D {
+  0%, 100% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 3px currentColor);
+  }
+  50% {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+}
+
+/* Utility animation classes */
+.animate-slide-in-right {
+  animation: slideInFromRight 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mood-pulse {
+  animation: moodPulse3D 2.2s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s ease-out both;
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.animate-float-line-1 {
+  animation: floatLine1 6s ease-in-out infinite;
+}
+
+.animate-float-line-2 {
+  animation: floatLine2 7s ease-in-out infinite;
+}
+
+.animate-float-line-3 {
+  animation: floatLine3 5s ease-in-out infinite;
+}
+
+.animate-toast-slide {
+  animation: toastSlideUp 0.5s ease-out both;
+}
+
+/* ======================== INPUT AUTOFILL ======================== */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: oklch(var(--foreground-50));
+  transition: background-color 5000s ease-in-out 0s;
+  box-shadow: inset 0 0 20px 20px oklch(var(--background-100));
+}
+
+/* ======================== AUTH INPUT ======================== */
+.auth-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  background: oklch(var(--background-100));
+  border: 1px solid oklch(var(--background-200) / 0.5);
+  border-radius: 0.75rem;
+  color: oklch(var(--foreground-50));
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.auth-input::placeholder {
+  color: oklch(var(--foreground-600));
+}
+
+.auth-input:focus {
+  border-color: oklch(var(--primary-500) / 0.5);
+  box-shadow: 0 0 0 3px oklch(var(--primary-500) / 0.15);
+}
+
+/* ======================== OTP INPUT ======================== */
+.otp-input {
+  width: 52px;
+  height: 60px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  background: oklch(var(--background-100));
+  border: 1.5px solid oklch(var(--background-200) / 0.5);
+  border-radius: 0.75rem;
+  color: oklch(var(--foreground-50));
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.otp-input::placeholder {
+  color: oklch(var(--foreground-600));
+}
+
+.otp-input:focus {
+  border-color: oklch(var(--primary-500) / 0.5);
+  box-shadow: 0 0 0 3px oklch(var(--primary-500) / 0.15);
+}
+
+/* ======================== SOCIAL BUTTON ======================== */
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: oklch(var(--background-100));
+  border: 1px solid oklch(var(--background-200) / 0.5);
+  border-radius: 9999px;
+  color: oklch(var(--foreground-300));
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.social-btn:hover {
+  background: oklch(var(--background-200) / 0.4);
+  border-color: oklch(var(--background-300) / 0.6);
+  transform: scale(1.01);
+}
+
+/* ======================== FORM ANTI-SPAM ======================== */
+fieldset.anti-spam {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(
+      to right,
+      oklch(var(--primary-400)),
+      oklch(var(--primary-500)),
+      oklch(var(--accent-400))
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Disable transitions during theme switching to prevent color/border flashes */
+.theme-transition-disable,
+.theme-transition-disable *,
+.theme-transition-disable *::before,
+.theme-transition-disable *::after {
+  transition: none !important;
+}
+
+/* Fix browser autofill / filled input background turning white in Dark & AMOLED modes */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-text-fill-color: oklch(var(--foreground-50)) !important;
+  caret-color: oklch(var(--foreground-50)) !important;
+  transition: background-color 999999s ease-in-out 0s !important;
+  box-shadow: 0 0 0px 1000px oklch(var(--background-100)) inset !important;
+}
+
+/* Fix native date picker calendar icon theme inversion (Light vs Dark mode) */
+html.dark input[type="date"]::-webkit-calendar-picker-indicator,
+html.amoled input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.amoled input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.2);
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+html.light input[type="date"]::-webkit-calendar-picker-indicator,
+.light input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+/* ======================== RSC SOLID STRATEGY BACKTEST STYLES ======================== */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-up {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.backtest-coin-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  cursor: pointer;
+  background: var(--bg-card);
+  border: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+  text-align: left;
+  overflow: hidden;
+}
+
+.backtest-coin-row:hover {
+  background: var(--bg-card-hover, #13141a) !important;
+}
+
+.backtest-coin-row .coin-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.backtest-coin-row .coin-stats-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.backtest-coin-row .coin-stats-group .row-spacer {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.coin-pnl-badge {
+  font-size: 13px;
+  font-weight: 900;
+  font-family: var(--font-mono);
+  padding: 4px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* ======================== SOLID STRATEGY RESULTS DYNAMIC THEME ======================== */
+.rsc-results-wrapper {
+  color: var(--text-primary);
+}
+
+.rsc-results-wrapper-portal {
+  color: var(--text-primary);
+}
+
+/* ======================== COIN RESULT ROW STYLING ======================== */
+.backtest-coin-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  gap: 12px;
+}
+
+.backtest-coin-row:hover {
+  background: var(--bg-card-hover) !important;
+  border-color: var(--border-accent);
+}
+
+.coin-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.coin-stats-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.row-spacer {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 1023px) {
+  .backtest-coin-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding: 12px 16px !important;
+  }
+
+  .coin-meta-left {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .coin-stats-group {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    border-top: 1px solid var(--border-color) !important;
+    padding-top: 8px !important;
+    gap: 6px 10px !important;
+  }
+
+  .row-spacer {
+    display: none !important;
+  }
+}
+
+
+/* Add custom animations for modal */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-up {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ======================== 3-THEME INSTITUTIONAL AMBER-GOLD DEMO SYSTEM (MATCHES DASHBOARD) ======================== */
+/* Default & AMOLED Theme (Pure Pitch Black #000000 / #0C0D12 — Exact Dashboard Solid #F59E0B + Dark #020617 Text) */
+.demo-badge,
+html.amoled .demo-badge,
+.amoled .demo-badge,
+.theme-amoled .demo-badge {
+  background-color: #F59E0B;
+  color: #020617;
+  border: 1px solid #FBBF24;
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.32);
+  font-weight: 800;
+}
+
+.demo-limit-pill,
+html.amoled .demo-limit-pill,
+.amoled .demo-limit-pill,
+.theme-amoled .demo-limit-pill {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.36);
+}
+
+.demo-limit-pill .demo-badge,
+html.amoled .demo-limit-pill .demo-badge,
+.amoled .demo-limit-pill .demo-badge {
+  background-color: #F59E0B;
+  color: #020617;
+  border-color: #FBBF24;
+}
+
+.demo-text,
+html.amoled .demo-text,
+.amoled .demo-text,
+.theme-amoled .demo-text {
+  color: #F59E0B;
+}
+
+.demo-dot,
+html.amoled .demo-dot,
+.amoled .demo-dot,
+.theme-amoled .demo-dot {
+  background-color: #F59E0B;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.65);
+}
+
+/* Dark Theme (Warm Charcoal #1C202C / #1E1E22 — Exact Dashboard Solid #F59E0B + Dark #020617 Text) */
+html.dark .demo-badge,
+.dark .demo-badge,
+.theme-dark .demo-badge {
+  background-color: #F59E0B;
+  color: #020617;
+  border: 1px solid #FBBF24;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.30);
+  font-weight: 800;
+}
+
+html.dark .demo-limit-pill,
+.dark .demo-limit-pill,
+.theme-dark .demo-limit-pill {
+  background-color: rgba(245, 158, 11, 0.13);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.36);
+}
+
+html.dark .demo-limit-pill .demo-badge,
+.dark .demo-limit-pill .demo-badge {
+  background-color: #F59E0B;
+  color: #020617;
+  border-color: #FBBF24;
+}
+
+html.dark .demo-text,
+.dark .demo-text,
+.theme-dark .demo-text {
+  color: #F59E0B;
+}
+
+html.dark .demo-dot,
+.dark .demo-dot,
+.theme-dark .demo-dot {
+  background-color: #F59E0B;
+  box-shadow: 0 0 5px rgba(245, 158, 11, 0.55);
+}
+
+/* Light Theme (Clean White #FFFFFF / #F5F5F5 — Exact Dashboard Solid #F59E0B + Dark #020617 Text) */
+html.light .demo-badge,
+.light .demo-badge,
+.theme-light .demo-badge {
+  background-color: #F59E0B;
+  color: #020617;
+  border: 1px solid #D97706;
+  box-shadow: 0 1px 2px rgba(217, 119, 6, 0.22);
+  font-weight: 800;
+}
+
+html.light .demo-limit-pill,
+.light .demo-limit-pill,
+.theme-light .demo-limit-pill {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #92400E;
+  border: 1px solid rgba(217, 119, 6, 0.38);
+}
+
+html.light .demo-limit-pill .demo-badge,
+.light .demo-limit-pill .demo-badge {
+  background-color: #F59E0B;
+  color: #020617;
+  border-color: #D97706;
+}
+
+html.light .demo-text,
+.light .demo-text,
+.theme-light .demo-text {
+  color: #D97706;
+}
+
+html.light .demo-dot,
+.light .demo-dot,
+.theme-light .demo-dot {
+  background-color: #F59E0B;
+  box-shadow: 0 0 4px rgba(245, 158, 11, 0.35);
+}
+
+
+

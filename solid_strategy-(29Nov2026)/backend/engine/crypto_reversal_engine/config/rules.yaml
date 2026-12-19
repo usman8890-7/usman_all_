@@ -1,0 +1,28 @@
+strategy:
+  target_rr_default: 2.13
+  one_signal_per_event: true
+  body_structure_primary: true
+  conservative_same_bar_exit: true
+patterns:
+  double_bottom:
+    enabled: true
+    conditions: [DB_001,DB_002,DB_003]
+  triple_bottom:
+    enabled: false
+    conditions: [TB_001]
+  falling_wedge:
+    enabled: false
+    conditions: [FW_001]
+  inverted_head_shoulders:
+    enabled: false
+    conditions: [IHS_001]
+  bullish_pennant:
+    enabled: false
+    conditions: [BP_001]
+conditions:
+  DB_001: {entry: breakout_market, rr: 2.13}
+  DB_002: {entry: breakout_market, rr: 2.13}
+  DB_003: {entry: breakout_market, rr: 2.13}
+  DB_004: {entry: breakout_market, rr: 2.13}
+  DB_005: {entry: breakout_market, rr: 2.13}
+  DB_006: {entry: retest_limit, rr: 2.13}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('tradex-theme');
+          var theme = stored;
+          if (!stored || (stored !== 'amoled' && stored !== 'dark' && stored !== 'light')) {
+            theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          document.documentElement.className = 'theme-' + theme + ' ' + theme;
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solid Strategy — AI Crypto Algo Trading Platform | The Market Hood</title>
+    <meta name="description" content="Solid Strategy is a premium AI-powered crypto algorithmic trading platform. Build, backtest, and deploy automated trading strategies with zero code. The Market Hood for serious traders." />
+    <meta name="keywords" content="Solid Strategy, The Market Hood, crypto algo trading, AI trading bot, automated trading, cryptocurrency, backtesting, strategy builder" />
+    <link rel="canonical" href="https://solidstrategy.ai" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
