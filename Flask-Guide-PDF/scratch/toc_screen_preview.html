@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TOC Screen Preview</title>
+<style>/* ==========================================================================
+   FLASK MASTER ARCHITECTURE & SECURITY GUIDE - REFINED EDITORIAL STYLESHEET
+   Aesthetics: Clean, presentation-grade, colored yet easy to read and understand.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* High Readability Neutral Canvas */
+  --bg-main: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-code: #0f172a;
+  --bg-terminal-header: #1e293b;
+  
+  --border-light: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --border-dark: #1e293b;
+  
+  --text-main: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+  
+  /* Purposeful, Gentle Color Accents */
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --secondary: #4f46e5;
+  --emerald: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --purple: #7c3aed;
+  --cyan: #0891b2;
+}
+
+/* --------------------------------------------------------------------------
+   Paged Media & Running Headers
+   -------------------------------------------------------------------------- */
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 14mm 14mm;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+
+  @top-left {
+    content: "FLASK MASTER ARCHITECTURE & SECURITY REFERENCE GUIDE";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0284c7;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  @top-right {
+    content: "ENTERPRISE PYTHON 3.x REFERENCE";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  @bottom-left {
+    content: "Flask Master Reference • Author: Muhammad Usman Rauf • Tel: +923150708890 • Email: usmanrauf490@gmail.com";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: #0284c7;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Global Resets
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  line-height: 1.45;
+  font-size: 8.5pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+code, pre {
+  font-family: 'Fira Code', monospace;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* --------------------------------------------------------------------------
+   Presentation Cover Page
+   -------------------------------------------------------------------------- */
+.master-cover {
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 15%, #1e1b4b 0%, #0f172a 45%, #020617 100%);
+  color: #f8fafc;
+  padding: 16mm 16mm;
+  position: relative;
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.master-cover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+}
+
+.cover-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(2, 132, 199, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.cover-version-tag {
+  color: #94a3b8;
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.master-cover-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 6px 0;
+}
+
+.cover-logo-container {
+  margin-bottom: 10px;
+}
+
+.cover-title-group {
+  margin-bottom: 8px;
+}
+
+.cover-main-title {
+  font-size: 26pt;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.05;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.cover-sub-title {
+  font-size: 16pt;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+  color: #38bdf8;
+  text-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+}
+
+.cover-subtitle {
+  font-size: 8.8pt;
+  color: #94a3b8;
+  max-width: 660px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.cover-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 14px;
+}
+
+.cover-meta-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.cover-meta-label {
+  font-size: 6.8pt;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.cover-meta-value {
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+/* Executive Author Showcase Card */
+.cover-author-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+  padding: 10px 20px;
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+}
+
+.cover-author-badge {
+  font-size: 6.8pt;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.cover-author-name {
+  font-size: 15pt;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+  margin-bottom: 2px;
+}
+
+.cover-author-title {
+  font-size: 8pt;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.cover-author-contact {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 8pt;
+  color: #cbd5e1;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 6px;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-item b {
+  color: #38bdf8;
+  font-family: 'Fira Code', monospace;
+  font-size: 8.2pt;
+}
+
+.cover-roadmap {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px 14px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.cover-roadmap-title {
+  font-size: 7.2pt;
+  font-weight: 800;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.cover-roadmap-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+}
+
+.roadmap-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 6.8pt;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.master-cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.8pt;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 8px;
+}
+
+.master-cover-footer b {
+  color: #38bdf8;
+}
+
+/* --------------------------------------------------------------------------
+   Master Table of Contents (2 Pages)
+   -------------------------------------------------------------------------- */
+.toc-page-container {
+  page-break-before: always;
+  break-before: page;
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  padding-top: 2px;
+}
+
+.toc-header-box {
+  margin-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.toc-pretitle {
+  font-size: 7pt;
+  font-weight: 800;
+  color: #0284c7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.toc-title {
+  font-size: 16pt;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.toc-subtitle {
+  font-size: 7.6pt;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.toc-section-header {
+  font-size: 7.5pt;
+  font-weight: 800;
+  color: #1e293b;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 6px 0 4px 0;
+  padding-left: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toc-section-header::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.toc-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 6px;
+  width: 100%;
+}
+
+.toc-entry-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3.5px solid #0284c7;
+  border-radius: 4px;
+  padding: 2.5px 8px;
+  box-sizing: border-box;
+}
+
+.toc-entry-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.toc-entry-num {
+  background: #0f172a;
+  color: #38bdf8;
+  font-family: 'Fira Code', monospace;
+  font-size: 7pt;
+  font-weight: 700;
+  width: 21px;
+  height: 18px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toc-entry-title {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.toc-entry-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 6.6pt;
+  color: #64748b;
+  min-width: 0;
+}
+
+.toc-entry-sep {
+  color: #cbd5e1;
+  font-weight: bold;
+}
+
+.toc-flow-pill {
+  background: #eff6ff;
+  color: #0284c7;
+  border: 1px solid #bfdbfe;
+  font-size: 6pt;
+  font-weight: 600;
+  padding: 0.5px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.toc-code-pill {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  font-size: 6pt;
+  font-weight: 600;
+  padding: 0.5px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.toc-entry-file {
+  font-family: 'Fira Code', monospace;
+  font-size: 6.5pt;
+  color: #0369a1;
+  background: #f0f9ff;
+  padding: 0.5px 4px;
+  border-radius: 3px;
+  border: 1px solid #bae6fd;
+  white-space: nowrap;
+}
+
+.toc-entry-tag {
+  font-size: 6pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 1.5px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+
+/* Strategy Decision Matrix on TOC Page 2 */
+.decision-matrix-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 8px;
+}
+
+.decision-matrix-title {
+  font-size: 7.6pt;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.decision-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6.6pt;
+}
+
+.decision-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #334155;
+  text-align: left;
+  padding: 3px 5px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.decision-table td {
+  padding: 2.8px 5px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #475569;
+  line-height: 1.2;
+}
+
+.decision-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* --------------------------------------------------------------------------
+   Part Divider Headers
+   -------------------------------------------------------------------------- */
+.part-banner {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0284c7;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  page-break-before: always;
+  break-before: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.part-banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.part-banner-tag {
+  font-size: 6.5pt;
+  font-weight: 800;
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.part-banner-title {
+  font-size: 11pt;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.part-banner-desc {
+  font-size: 7pt;
+  color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   Topic Cards (High-Readability Editorial Layout)
+   -------------------------------------------------------------------------- */
+.topic-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 11px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.topic-card.has-diagram {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-bottom: 0;
+}
+
+.topic-card.standalone-page {
+  page-break-before: always;
+  break-before: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.topic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.topic-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topic-number {
+  background: #0f172a;
+  color: #38bdf8;
+  font-family: 'Fira Code', monospace;
+  font-size: 7.2pt;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.topic-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+
+/* Soft, High-Contrast Badges */
+.badge {
+  font-size: 6.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+}
+
+.badge-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-emerald { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.badge-purple { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+.badge-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.badge-rose { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+.badge-cyan { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+
+/* 2-Column Content Grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.concept-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.concept-bullets li {
+  font-size: 7.4pt;
+  color: #334155;
+  line-height: 1.3;
+  position: relative;
+  padding-left: 12px;
+}
+
+.concept-bullets li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #0284c7;
+  font-weight: 700;
+}
+
+/* Syntax Tables */
+.syntax-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.syntax-table th {
+  background: #f1f5f9;
+  font-size: 6.6pt;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: left;
+  padding: 2.5px 6px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.syntax-table th:first-child, .syntax-table td:first-child {
+  width: 44%;
+}
+
+.syntax-table th:last-child, .syntax-table td:last-child {
+  width: 56%;
+  word-break: normal;
+  hyphens: none;
+}
+
+.syntax-table td {
+  padding: 2.5px 6px;
+  font-size: 6.6pt;
+  color: #475569;
+  border-bottom: 1px solid #f1f5f9;
+  line-height: 1.25;
+}
+
+.syntax-table tr:last-child td {
+  border-bottom: none;
+}
+
+.syntax-table code {
+  font-family: 'Fira Code', monospace;
+  font-size: 6.4pt;
+  color: #0369a1;
+  background: #f0f9ff;
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid #e0f2fe;
+}
+
+/* Code Cards */
+.code-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.code-header {
+  background: #1e293b;
+  padding: 3px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #334155;
+}
+
+.code-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green { background: #10b981; }
+
+.code-filename {
+  font-family: 'Fira Code', monospace;
+  font-size: 6.6pt;
+  color: #94a3b8;
+}
+
+.code-lang {
+  font-size: 6pt;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.code-content {
+  padding: 5px 8px;
+  font-size: 6.7pt;
+  line-height: 1.33;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+.code-content pre {
+  margin: 0;
+}
+
+/* Refined Callouts */
+.callout {
+  border-radius: 5px;
+  padding: 3.5px 7px;
+  font-size: 7pt;
+  line-height: 1.25;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.callout-icon {
+  font-size: 8pt;
+  line-height: 1;
+}
+
+.callout-title {
+  font-weight: 700;
+  margin-bottom: 1px;
+}
+
+.callout-pro {
+  background: #f0fdf4;
+  border-left: 3px solid #10b981;
+  color: #14532d;
+}
+.callout-pro .callout-title { color: #065f46; }
+
+.callout-gotcha {
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
+  color: #78350f;
+}
+.callout-gotcha .callout-title { color: #92400e; }
+
+.callout-info {
+  background: #f0f9ff;
+  border-left: 3px solid #0284c7;
+  color: #0c4a6e;
+}
+.callout-info .callout-title { color: #075985; }
+
+/* Diagram Containers */
+.diagram-container {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.diagram-svg {
+  max-height: 200px;
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* Non-diagram Bonus Checklists */
+.bonus-security-container {
+  margin-top: 5px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 5px 9px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.bonus-security-title {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bonus-checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+}
+
+.bonus-check-item {
+  font-size: 6.6pt;
+  color: #334155;
+  line-height: 1.2;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.bonus-check-icon {
+  color: #059669;
+  font-weight: 700;
+}
+
+/* Final Sign-off Page (Executive Matrix) */
+.audit-signoff-page {
+  page-break-before: always;
+  break-before: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  padding-top: 4px;
+}
+
+.audit-signoff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.audit-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+
+.audit-box-title {
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0284c7;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.audit-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.audit-checklist li {
+  font-size: 6.8pt;
+  color: #334155;
+  line-height: 1.25;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.audit-check-mark {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.signoff-banner {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.signoff-badge {
+  background: #10b981;
+  color: #064e3b;
+  font-size: 7pt;
+  font-weight: 800;
+  padding: 2.5px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   INTERACTIVE WEB & SCREEN EXPERIENCE (RESPONSIVE 100% WIDTH VIEWPORT)
+   Activates when viewing Flask_Master_Reference_Guide.html in any web browser.
+   Ensures 100% visible, normal-sized, clear and readable typography.
+   ========================================================================== */
+@media screen {
+  html {
+    background-color: #0b0f19;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0b0f19;
+    color: #1e293b;
+    font-size: 14.5px;
+    line-height: 1.6;
+    padding: 32px 20px;
+    max-width: 1260px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  /* Document Sections as Modern Elevated Cards */
+  .master-cover-page,
+  .toc-page-container,
+  .topic-card,
+  .part-banner,
+  .audit-signoff-page {
+    width: 100%;
+    margin: 0 auto 36px auto !important;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid #e2e8f0;
+    box-sizing: border-box;
+    page-break-before: auto !important;
+    page-break-after: auto !important;
+    page-break-inside: auto !important;
+    break-before: auto !important;
+    break-after: auto !important;
+    break-inside: auto !important;
+  }
+
+  /* Cover Page on Screen */
+  .master-cover-page {
+    padding: 64px 48px;
+    min-height: auto;
+    background: radial-gradient(circle at 80% 20%, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155;
+  }
+
+  .cover-badge-top {
+    font-size: 12px;
+    padding: 6px 14px;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-size: 42px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .cover-subtitle {
+    font-size: 16px;
+    max-width: 850px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .cover-meta-grid {
+    gap: 16px;
+    margin-bottom: 28px;
+    max-width: 850px;
+  }
+
+  .cover-meta-card {
+    padding: 12px 18px;
+    border-radius: 8px;
+  }
+
+  .cover-meta-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-value {
+    font-size: 15px;
+  }
+
+  .cover-author-card {
+    padding: 24px 32px;
+    max-width: 850px;
+    margin: 0 auto 28px auto;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .cover-author-badge {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .cover-author-name {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+
+  .cover-author-title {
+    font-size: 15.5px;
+    margin-bottom: 14px;
+    color: #cbd5e1;
+  }
+
+  .cover-author-contact {
+    font-size: 13.5px;
+    gap: 24px;
+    padding-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    gap: 8px;
+  }
+
+  .contact-item b {
+    font-size: 14px;
+  }
+
+  .cover-roadmap {
+    max-width: 850px;
+    padding: 16px 20px;
+    border-radius: 10px;
+  }
+
+  .cover-roadmap-title {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .cover-roadmap-pills {
+    gap: 8px;
+  }
+
+  .roadmap-pill {
+    font-size: 12.5px;
+    padding: 5px 12px;
+  }
+
+  .master-cover-footer {
+    font-size: 12.5px;
+    margin-top: 40px;
+    padding-top: 16px;
+  }
+
+  /* Table of Contents on Screen (Flex Line-by-Line 100% Width) */
+  .toc-page-container {
+    padding: 40px 48px;
+  }
+
+  .toc-header-box {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+  }
+
+  .toc-pretitle {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    margin-bottom: 4px;
+  }
+
+  .toc-title {
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .toc-subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .toc-section-header {
+    font-size: 13.5px;
+    margin: 24px 0 12px 0;
+    letter-spacing: 1px;
+  }
+
+  .toc-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .toc-entry-line {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    background: #f8fafc;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .toc-entry-line:hover {
+    transform: translateX(4px);
+    background: #f0f9ff;
+    border-color: #38bdf8;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+  }
+
+  .toc-entry-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toc-entry-num {
+    font-size: 12px;
+    width: 28px;
+    height: 26px;
+    border-radius: 4px;
+  }
+
+  .toc-entry-title {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .toc-entry-meta {
+    font-size: 12.5px;
+    gap: 8px;
+  }
+
+  .toc-flow-pill, .toc-code-pill {
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .toc-entry-file {
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .toc-entry-tag {
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-left: 12px;
+  }
+
+  /* Decision Matrix on Screen */
+  .decision-matrix-box {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border-radius: 8px;
+  }
+
+  .decision-matrix-title {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+  }
+
+  .decision-table th, .decision-table td {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  /* Part Banners on Screen */
+  .part-banner {
+    padding: 32px 40px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid #334155;
+  }
+
+  .part-pretitle {
+    font-size: 11.5px;
+    letter-spacing: 1.2px;
+  }
+
+  .part-title {
+    font-size: 24px;
+    margin: 4px 0 6px 0;
+  }
+
+  .part-desc {
+    font-size: 14px;
+    max-width: 800px;
+  }
+
+  .part-curated-badge {
+    font-size: 12px;
+    padding: 4px 12px;
+  }
+
+  /* Topic Cards on Screen */
+  .topic-card {
+    padding: 36px 40px;
+    margin-bottom: 36px !important;
+  }
+
+  .topic-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .topic-title {
+    font-size: 21px;
+  }
+
+  .topic-number {
+    font-size: 13px;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+  }
+
+  .badge {
+    font-size: 11.5px;
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 18px;
+  }
+
+  .concept-bullets {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .concept-bullets li {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .syntax-table {
+    margin-top: 14px;
+  }
+
+  .syntax-table th, .syntax-table td {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .syntax-table code {
+    font-size: 12.5px;
+  }
+
+  .code-card {
+    border-radius: 8px;
+  }
+
+  .code-header {
+    padding: 8px 14px;
+  }
+
+  .code-filename {
+    font-size: 12.5px;
+  }
+
+  .code-lang {
+    font-size: 11px;
+    padding: 2px 7px;
+  }
+
+  .code-content pre code {
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 14px 16px;
+  }
+
+  .callout {
+    padding: 14px 18px;
+    font-size: 13.5px;
+    margin-top: 16px;
+    border-radius: 8px;
+  }
+
+  .callout-title {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  /* Vector Flowcharts on Screen */
+  .diagram-box {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+  }
+
+  .diagram-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Checklists & Signoff on Screen */
+  .checklist-banner {
+    padding: 16px 20px;
+    margin-top: 16px;
+    border-radius: 8px;
+  }
+
+  .checklist-title {
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+
+  .checklist-grid {
+    gap: 12px;
+  }
+
+  .checklist-item {
+    font-size: 12.5px;
+  }
+
+  .audit-signoff-page {
+    padding: 40px 48px;
+  }
+
+  .audit-header h2 {
+    font-size: 24px;
+  }
+
+  .audit-header p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .audit-signoff-grid {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .audit-box {
+    padding: 14px 18px;
+    border-radius: 8px;
+  }
+
+  .audit-box-title {
+    font-size: 14.5px;
+    margin-bottom: 8px;
+  }
+
+  .audit-checklist {
+    gap: 8px;
+  }
+
+  .audit-checklist li {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .signoff-banner {
+    padding: 18px 24px;
+    border-radius: 8px;
+  }
+
+  .signoff-badge {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+}
+
+/* Screen Mobile & Tablet Responsiveness */
+@media screen and (max-width: 900px) {
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .audit-signoff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toc-entry-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .toc-entry-left {
+    flex-wrap: wrap;
+  }
+
+  .toc-entry-tag {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="toc-page-container" id="toc-page-1">
+  <div class="toc-header-box">
+    <div class="toc-pretitle">ARCHITECTURE ROADMAP &amp; DIRECTORY • AUTHOR: MUHAMMAD USMAN RAUF (+923150708890 • usmanrauf490@gmail.com) • PART 1 OF 2</div>
+    <h1 class="toc-title">Table of Contents: Core Architecture &amp; Web Mechanics</h1>
+    <p class="toc-subtitle">
+      Index of fundamental architectural components, templating engines, request-response lifecycles, and database ORM modeling.
+    </p>
+  </div>
+
+  <div class="toc-section-header">PART I: CORE ARCHITECTURE &amp; FUNDAMENTALS (TOPICS 01 – 06)</div>
+  <div class="toc-card-list">
+    
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">01</span>
+                <span class="toc-entry-title">Flask Architecture, Philosophy & WSGI</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">app.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-blue">Core Architecture</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">02</span>
+                <span class="toc-entry-title">Environment Setup, CLI & Execution</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">terminal & .flaskenv</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-cyan">Configuration</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">03</span>
+                <span class="toc-entry-title">Dual Context Stack: AppContext vs RequestContext</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">context_demo.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-purple">Internal Engine</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">04</span>
+                <span class="toc-entry-title">Routing, Dynamic URLs & Custom Converters</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-code-pill">Code &amp; Syntax</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">routes.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-emerald">Routing Engine</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">05</span>
+                <span class="toc-entry-title">Incoming Request Handling & Data Parsing</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-code-pill">Code &amp; Syntax</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">requests_controller.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-amber">Request API</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">06</span>
+                <span class="toc-entry-title">Responses, HTTP Status, Cookies & Streaming</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">responses.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-rose">Response API</span>
+            </div>
+            
+  </div>
+
+  <div class="toc-section-header">PART II: TEMPLATES &amp; MODULAR APPLICATION DESIGN (TOPICS 07 – 11)</div>
+  <div class="toc-card-list">
+    
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">07</span>
+                <span class="toc-entry-title">Jinja2 Templating Engine & Context Injection</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-code-pill">Code &amp; Syntax</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">app.py & base.html</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-blue">View Layer</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">08</span>
+                <span class="toc-entry-title">Static Assets & Browser Cache Management</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-code-pill">Code &amp; Syntax</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">static_config.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-cyan">Assets</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">09</span>
+                <span class="toc-entry-title">Modular Blueprints & Route Decoupling</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">auth_blueprint.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-purple">Architecture</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">10</span>
+                <span class="toc-entry-title">Application Factory Pattern & Enterprise Layout</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-code-pill">Code &amp; Syntax</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">app/__init__.py & tree</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-emerald">Design Patterns</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">11</span>
+                <span class="toc-entry-title">Configuration Management & Environments</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-code-pill">Code &amp; Syntax</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">config.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-amber">DevOps & Config</span>
+            </div>
+            
+  </div>
+
+  <div class="toc-section-header">PART III: REQUEST LIFECYCLE, DATA MODELING &amp; FORMS (TOPICS 12 – 15)</div>
+  <div class="toc-card-list">
+    
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">12</span>
+                <span class="toc-entry-title">Request Lifecycle Hooks & WSGI Middleware</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">lifecycle_hooks.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-purple">Lifecycle Pipeline</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">13</span>
+                <span class="toc-entry-title">Error Handling & Structured Application Logging</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">errors_and_logs.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-rose">Observability</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">14</span>
+                <span class="toc-entry-title">Database Integration with Flask-SQLAlchemy 2.0+</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">models.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-emerald">Data & ORM</span>
+            </div>
+            
+
+            <div class="toc-entry-line">
+              <div class="toc-entry-left">
+                <span class="toc-entry-num">15</span>
+                <span class="toc-entry-title">Forms & Validation with Flask-WTF & WTForms</span>
+                <span class="toc-entry-meta">
+                  <span class="toc-entry-sep">•</span>
+                  <span class="toc-flow-pill">📊 Flowchart</span>
+                  <span class="toc-entry-sep">•</span>
+                  <code class="toc-entry-file">forms.py & view.py</code>
+                </span>
+              </div>
+              <span class="toc-entry-tag badge-blue">Forms & Validation</span>
+            </div>
+            
+  </div>
+</div>
+
+</body>
+</html>

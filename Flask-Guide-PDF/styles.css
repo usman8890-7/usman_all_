@@ -1,0 +1,730 @@
+/* ==========================================================================
+   FLASK COMPLETE ARCHITECTURE & SYNTAX GUIDE - MASTER PRINT STYLESHEET
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --secondary: #6366f1;
+  --emerald: #10b981;
+  --emerald-dark: #059669;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --purple: #8b5cf6;
+  --cyan: #06b6d4;
+  
+  --bg-main: #ffffff;
+  --bg-card: #f8fafc;
+  --bg-dark: #090d16;
+  --bg-code: #0f172a;
+  
+  --border-light: #e2e8f0;
+  --border-dark: #1e293b;
+  
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+  --text-light: #f8fafc;
+}
+
+/* --------------------------------------------------------------------------
+   Paged Media & Print Margins
+   -------------------------------------------------------------------------- */
+@page {
+  size: A4 portrait;
+  margin: 18mm 14mm 16mm 14mm;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+
+  @top-left {
+    content: "FLASK 3.x ARCHITECTURE & COMPLETE REFERENCE GUIDE";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  @top-right {
+    content: "MODERN PYTHON MICRO-FRAMEWORK";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0284c7;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  @bottom-left {
+    content: "Production Engineering, Syntax Blueprints & Architectural Flowcharts";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Global Resets & Base Elements
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  line-height: 1.5;
+  font-size: 9.5pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+code, pre {
+  font-family: 'Fira Code', monospace;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* --------------------------------------------------------------------------
+   Cover Page
+   -------------------------------------------------------------------------- */
+.cover-page {
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  background: radial-gradient(circle at 80% 20%, #1e1b4b 0%, #090d16 60%, #030712 100%);
+  color: #f8fafc;
+  padding: 24mm 20mm;
+  position: relative;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.cover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cover-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(2, 132, 199, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.cover-version-tag {
+  color: #94a3b8;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.cover-hero {
+  margin: auto 0;
+}
+
+.cover-flask-logo {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 20px;
+}
+
+.cover-title {
+  font-size: 34pt;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.cover-title span {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cover-subtitle {
+  font-size: 13.5pt;
+  color: #94a3b8;
+  font-weight: 400;
+  max-width: 640px;
+  line-height: 1.45;
+  margin-bottom: 26px;
+}
+
+.cover-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.cover-meta-card {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.cover-meta-label {
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.cover-meta-value {
+  font-size: 10.5pt;
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+.cover-roadmap {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.cover-roadmap-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.cover-roadmap-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.roadmap-pill {
+  font-size: 8pt;
+  background: #1e293b;
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  font-weight: 500;
+}
+
+.cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #1e293b;
+  padding-top: 14px;
+  font-size: 8.5pt;
+  color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   Part Divider Headers
+   -------------------------------------------------------------------------- */
+.part-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-left: 5px solid var(--primary);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  page-break-inside: avoid;
+}
+
+.part-tag {
+  font-size: 7pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #38bdf8;
+  margin-bottom: 1px;
+}
+
+.part-title {
+  font-size: 12pt;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.part-desc {
+  font-size: 8pt;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Topic Section Layout & Components
+   -------------------------------------------------------------------------- */
+.topic-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  page-break-inside: avoid;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.topic-card.has-diagram {
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.topic-card.has-diagram .topic-header {
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+}
+
+.topic-card.has-diagram .concept-bullets {
+  gap: 4px;
+}
+
+.topic-card.has-diagram .concept-bullets li {
+  font-size: 8pt;
+  line-height: 1.35;
+}
+
+.topic-card.has-diagram .syntax-table {
+  margin: 4px 0;
+}
+
+.topic-card.has-diagram .syntax-table td,
+.topic-card.has-diagram .syntax-table th {
+  padding: 2.5px 6px;
+  font-size: 7pt;
+  line-height: 1.3;
+}
+
+.topic-card.has-diagram .code-content {
+  font-size: 7.2pt;
+  line-height: 1.35;
+  padding: 6px 10px;
+}
+
+.topic-card.has-diagram .callout {
+  margin-top: 5px;
+  padding: 4px 8px;
+  font-size: 7.5pt;
+}
+
+.topic-card.has-diagram .diagram-container {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.topic-card.has-diagram .diagram-svg {
+  max-height: 190px;
+  width: 100%;
+}
+
+.topic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.topic-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topic-number {
+  background: #e0f2fe;
+  color: #0284c7;
+  font-weight: 800;
+  font-size: 8.5pt;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+.topic-title {
+  font-size: 12pt;
+  font-weight: 750;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 7.5pt;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-blue { background: #dbeafe; color: #1e40af; }
+.badge-emerald { background: #d1fae5; color: #065f46; }
+.badge-amber { background: #fef3c7; color: #92400e; }
+.badge-purple { background: #ede9fe; color: #5b21b6; }
+.badge-rose { background: #ffe4e6; color: #9f1239; }
+.badge-cyan { background: #cffafe; color: #155e75; }
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.topic-single-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.concept-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.concept-text {
+  font-size: 9pt;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.concept-text strong {
+  color: #0f172a;
+}
+
+.concept-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 0;
+}
+
+.concept-bullets li {
+  font-size: 8.5pt;
+  color: #334155;
+  line-height: 1.45;
+  position: relative;
+  padding-left: 14px;
+}
+
+.concept-bullets li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Code Block Cards
+   -------------------------------------------------------------------------- */
+.code-card {
+  background: var(--bg-code);
+  border-radius: 8px;
+  border: 1px solid var(--border-dark);
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+
+.code-header {
+  background: #1e293b;
+  padding: 5px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+}
+
+.code-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green { background: #10b981; }
+
+.code-filename {
+  font-size: 7.5pt;
+  color: #94a3b8;
+  font-family: 'Fira Code', monospace;
+}
+
+.code-lang {
+  font-size: 7pt;
+  color: #64748b;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.code-content {
+  padding: 10px 12px;
+  font-size: 8pt;
+  line-height: 1.45;
+  overflow-x: hidden;
+  color: #f8fafc;
+}
+
+.code-content pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Reference & Summary Tables
+   -------------------------------------------------------------------------- */
+.syntax-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+  margin: 6px 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.syntax-table th {
+  background: #f1f5f9;
+  color: #475569;
+  text-align: left;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.syntax-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: top;
+}
+
+.syntax-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.syntax-table code {
+  font-size: 7.5pt;
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Callout Alert Boxes
+   -------------------------------------------------------------------------- */
+.callout {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 8pt;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 6px;
+  page-break-inside: avoid;
+}
+
+.callout-icon {
+  font-size: 11pt;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.callout-body {
+  flex: 1;
+}
+
+.callout-title {
+  font-weight: 700;
+  font-size: 8pt;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.callout-pro {
+  background: #f0fdf4;
+  border-left: 4px solid var(--emerald);
+  color: #166534;
+}
+.callout-pro .callout-title { color: var(--emerald-dark); }
+
+.callout-gotcha {
+  background: #fff1f2;
+  border-left: 4px solid var(--rose);
+  color: #9f1239;
+}
+.callout-gotcha .callout-title { color: var(--rose); }
+
+.callout-info {
+  background: #f0f9ff;
+  border-left: 4px solid var(--primary);
+  color: #0369a1;
+}
+.callout-info .callout-title { color: var(--primary-dark); }
+
+/* --------------------------------------------------------------------------
+   Diagrams & Flowcharts Container
+   -------------------------------------------------------------------------- */
+.diagram-container {
+  width: 100%;
+  margin: 12px 0 16px 0;
+  page-break-inside: avoid;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07);
+}
+
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Pygments Syntax Highlighting Theme (Dracula + OneDark hybrid for print)
+   -------------------------------------------------------------------------- */
+.highlight { background: #0f172a; color: #f8fafc; }
+.highlight .c { color: #6272a4; font-style: italic; } /* Comment */
+.highlight .err { color: #f8f8f2; } /* Error */
+.highlight .g { color: #f8f8f2; } /* Generic */
+.highlight .k { color: #ff79c6; font-weight: bold; } /* Keyword */
+.highlight .l { color: #f8f8f2; } /* Literal */
+.highlight .n { color: #f8f8f2; } /* Name */
+.highlight .o { color: #ff79c6; } /* Operator */
+.highlight .x { color: #f8f8f2; } /* Other */
+.highlight .p { color: #f8f8f2; } /* Punctuation */
+.highlight .ch { color: #6272a4; font-style: italic; } /* Comment.Hashbang */
+.highlight .cm { color: #6272a4; font-style: italic; } /* Comment.Multiline */
+.highlight .cp { color: #ff79c6; } /* Comment.Preproc */
+.highlight .cpf { color: #6272a4; font-style: italic; } /* Comment.PreprocFile */
+.highlight .c1 { color: #6272a4; font-style: italic; } /* Comment.Single */
+.highlight .cs { color: #6272a4; font-style: italic; } /* Comment.Special */
+.highlight .gd { color: #ff5555; } /* Generic.Deleted */
+.highlight .ge { color: #f8f8f2; text-decoration: underline; } /* Generic.Emph */
+.highlight .gr { color: #ff5555; } /* Generic.Error */
+.highlight .gh { color: #f8f8f2; font-weight: bold; } /* Generic.Heading */
+.highlight .gi { color: #50fa7b; } /* Generic.Inserted */
+.highlight .go { color: #44475a; } /* Generic.Output */
+.highlight .gp { color: #ff79c6; } /* Generic.Prompt */
+.highlight .gs { color: #f8f8f2; font-weight: bold; } /* Generic.Strong */
+.highlight .gu { color: #8be9fd; font-weight: bold; } /* Generic.Subheading */
+.highlight .gt { color: #ff5555; } /* Generic.Traceback */
+.highlight .kc { color: #ff79c6; font-weight: bold; } /* Keyword.Constant */
+.highlight .kd { color: #8be9fd; font-style: italic; } /* Keyword.Declaration */
+.highlight .kn { color: #ff79c6; font-weight: bold; } /* Keyword.Namespace */
+.highlight .kp { color: #ff79c6; } /* Keyword.Pseudo */
+.highlight .kr { color: #ff79c6; font-weight: bold; } /* Keyword.Reserved */
+.highlight .kt { color: #8be9fd; } /* Keyword.Type */
+.highlight .ld { color: #f8f8f2; } /* Literal.Date */
+.highlight .m { color: #bd93f9; } /* Literal.Number */
+.highlight .s { color: #f1fa8c; } /* Literal.String */
+.highlight .na { color: #50fa7b; } /* Name.Attribute */
+.highlight .nb { color: #8be9fd; font-style: italic; } /* Name.Builtin */
+.highlight .nc { color: #50fa7b; font-weight: bold; } /* Name.Class */
+.highlight .no { color: #f8f8f2; } /* Name.Constant */
+.highlight .nd { color: #50fa7b; font-weight: bold; } /* Name.Decorator */
+.highlight .ni { color: #f8f8f2; } /* Name.Entity */
+.highlight .ne { color: #ff5555; } /* Name.Exception */
+.highlight .nf { color: #50fa7b; } /* Name.Function */
+.highlight .nl { color: #8be9fd; font-style: italic; } /* Name.Label */
+.highlight .nn { color: #f8f8f2; } /* Name.Namespace */
+.highlight .nx { color: #f8f8f2; } /* Name.Other */
+.highlight .py { color: #f8f8f2; } /* Name.Property */
+.highlight .nt { color: #ff79c6; } /* Name.Tag */
+.highlight .nv { color: #8be9fd; font-style: italic; } /* Name.Variable */
+.highlight .ow { color: #ff79c6; } /* Operator.Word */
+.highlight .w { color: #f8f8f2; } /* Text.Whitespace */
+.highlight .mb { color: #bd93f9; } /* Literal.Number.Bin */
+.highlight .mf { color: #bd93f9; } /* Literal.Number.Float */
+.highlight .mh { color: #bd93f9; } /* Literal.Number.Hex */
+.highlight .mi { color: #bd93f9; } /* Literal.Number.Integer */
+.highlight .mo { color: #bd93f9; } /* Literal.Number.Oct */
+.highlight .sa { color: #f1fa8c; } /* Literal.String.Affix */
+.highlight .sb { color: #f1fa8c; } /* Literal.String.Backtick */
+.highlight .sc { color: #f1fa8c; } /* Literal.String.Char */
+.highlight .dl { color: #f1fa8c; } /* Literal.String.Delimiter */
+.highlight .sd { color: #f1fa8c; } /* Literal.String.Doc */
+.highlight .s2 { color: #f1fa8c; } /* Literal.String.Double */
+.highlight .se { color: #f1fa8c; } /* Literal.String.Escape */
+.highlight .sh { color: #f1fa8c; } /* Literal.String.Heredoc */
+.highlight .si { color: #f1fa8c; } /* Literal.String.Interpol */
+.highlight .sx { color: #f1fa8c; } /* Literal.String.Other */
+.highlight .sr { color: #f1fa8c; } /* Literal.String.Regex */
+.highlight .s1 { color: #f1fa8c; } /* Literal.String.Single */
+.highlight .ss { color: #f1fa8c; } /* Literal.String.Symbol */
+.highlight .bp { color: #f8f8f2; } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #50fa7b; } /* Name.Function.Magic */
+.highlight .vc { color: #8be9fd; font-style: italic; } /* Name.Variable.Class */
+.highlight .vg { color: #8be9fd; font-style: italic; } /* Name.Variable.Global */
+.highlight .vi { color: #8be9fd; font-style: italic; } /* Name.Variable.Instance */
+.highlight .vm { color: #8be9fd; font-style: italic; } /* Name.Variable.Magic */
+.highlight .il { color: #bd93f9; } /* Literal.Number.Integer.Long */

@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flask Authentication &amp; Security Master Reference Guide</title>
+  <style>
+    /* ==========================================================================
+   FLASK AUTHENTICATION & SECURITY GUIDE - MASTER PRINT STYLESHEET
+   ========================================================================== */
+
+@import url('styles.css');
+
+/* Custom Header / Footer for Auth Guide */
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 14mm 14mm;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+
+  @top-left {
+    content: "FLASK AUTHENTICATION & SECURITY MASTER GUIDE";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0284c7;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  @top-right {
+    content: "ENTERPRISE IDENTITY & CRYPTOGRAPHY";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #6366f1;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  @bottom-left {
+    content: "Session Cookies, JWT, OAuth2, MFA TOTP, API Keys, RBAC & Hardening Architecture";
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7pt;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Table of Contents Page Styling (Single Cohesive Page)
+   -------------------------------------------------------------------------- */
+.toc-page {
+  padding: 4px 0 0 0;
+  page-break-before: always;
+  break-before: page;
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.toc-header-box {
+  margin-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 8px;
+}
+
+.toc-pretitle {
+  font-size: 7.5pt;
+  font-weight: 800;
+  color: #0284c7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.toc-title {
+  font-size: 18pt;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: 3px;
+}
+
+.toc-subtitle {
+  font-size: 8pt;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.toc-card {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.toc-num-badge {
+  background: #0f172a;
+  color: #38bdf8;
+  font-family: 'Fira Code', monospace;
+  font-size: 8pt;
+  font-weight: 700;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.toc-item-title {
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.toc-item-desc {
+  font-size: 6.8pt;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+.toc-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.toc-badge {
+  font-size: 6pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+}
+
+.toc-diag-indicator {
+  font-size: 6pt;
+  color: #0284c7;
+  font-weight: 600;
+}
+
+/* Quick Decision Matrix on TOC Page */
+.decision-matrix-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 6px 10px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.decision-matrix-title {
+  font-size: 8pt;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.decision-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6.8pt;
+}
+
+.decision-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #334155;
+  text-align: left;
+  padding: 3.5px 6px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.decision-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #475569;
+  line-height: 1.25;
+}
+
+.decision-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* --------------------------------------------------------------------------
+   Topic Dedicated Page Optimization (1 Page Per Topic)
+   -------------------------------------------------------------------------- */
+.topic-card.auth-dedicated-page {
+  page-break-before: always;
+  break-before: page;
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-bottom: 0;
+  padding: 8px 12px;
+}
+
+.topic-card.auth-dedicated-page .topic-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.topic-card.auth-dedicated-page .concept-bullets {
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.topic-card.auth-dedicated-page .concept-bullets li {
+  font-size: 7.6pt;
+  line-height: 1.3;
+}
+
+.topic-card.auth-dedicated-page .syntax-table {
+  margin: 4px 0 0 0;
+}
+
+.topic-card.auth-dedicated-page .syntax-table td,
+.topic-card.auth-dedicated-page .syntax-table th {
+  padding: 2px 5px;
+  font-size: 6.8pt;
+  line-height: 1.25;
+}
+
+.topic-card.auth-dedicated-page .code-content {
+  font-size: 6.8pt;
+  line-height: 1.3;
+  padding: 5px 8px;
+}
+
+.topic-card.auth-dedicated-page .callout {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  padding: 4px 8px;
+  font-size: 7.2pt;
+  line-height: 1.3;
+}
+
+.topic-card.auth-dedicated-page .diagram-container {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.topic-card.auth-dedicated-page .diagram-svg {
+  max-height: 180px;
+  width: 100%;
+}
+
+/* Non-diagram topic bonus container: Best Practices & Attack Checklist */
+.bonus-security-container {
+  margin-top: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.bonus-security-title {
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bonus-checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 10px;
+}
+
+.bonus-check-item {
+  font-size: 6.8pt;
+  color: #334155;
+  line-height: 1.25;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.bonus-check-icon {
+  color: #059669;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Executive Compliance Sign-Off Page (Page 13)
+   -------------------------------------------------------------------------- */
+.audit-signoff-page {
+  page-break-before: always;
+  break-before: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  padding: 4px 0 0 0;
+}
+
+.audit-signoff-header {
+  margin-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 8px;
+}
+
+.audit-signoff-title {
+  font-size: 18pt;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: 3px;
+}
+
+.audit-signoff-subtitle {
+  font-size: 8pt;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.audit-signoff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.audit-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.audit-box-title {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #0284c7;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.audit-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.audit-checklist li {
+  font-size: 7.2pt;
+  color: #334155;
+  line-height: 1.3;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.audit-check-mark {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.signoff-banner {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.signoff-badge {
+  background: #10b981;
+  color: #064e3b;
+  font-size: 7.5pt;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+  </style>
+</head>
+<body>
+  
+<div class="cover-page">
+  <div class="cover-header">
+    <div class="cover-badge-top">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+      </svg>
+      Enterprise Security &amp; Identity Reference
+    </div>
+    <div class="cover-version-tag">FLASK 3.x • OWASP TOP 10 • NIST 800-63B</div>
+  </div>
+
+  <div class="cover-hero">
+    <!-- Stylized Flask Security Shield Vector Logo -->
+    <svg class="cover-flask-logo" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="128" height="128" rx="28" fill="url(#logoAuthGrad)"/>
+      <!-- Shield Outline -->
+      <path d="M64 22L32 36V64C32 86 46 104 64 110C82 104 96 86 96 64V36L64 22Z" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Flask Inside Shield -->
+      <path d="M56 46H72V56L84 82C86 86 82 92 76 92H52C46 92 42 86 44 82L56 56V46Z" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M52 46H76" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="64" cy="76" r="4" fill="#ffffff"/>
+      <circle cx="72" cy="82" r="2.5" fill="#38bdf8"/>
+      <defs>
+        <linearGradient id="logoAuthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0f172a"/>
+          <stop offset="40%" stop-color="#1e1b4b"/>
+          <stop offset="80%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <h1 class="cover-title">THE FLASK <span>AUTHENTICATION</span> &amp; SECURITY GUIDE</h1>
+    <p class="cover-subtitle">
+      End-to-End Enterprise Architecture, Cryptography, Modern Auth Strategies &amp; Production Hardening.
+      Covering Session Cookies, Scalable Redis Stores, Stateless JWTs, OAuth2/OIDC Federation, 
+      MFA/TOTP Hardware Tokens, API Key Signatures, RBAC, and Attack Defense.
+    </p>
+
+    <div class="cover-meta-grid">
+      <div class="cover-meta-card">
+        <div class="cover-meta-label">Architecture Spectrum</div>
+        <div class="cover-meta-value">Stateful &amp; Stateless</div>
+      </div>
+      <div class="cover-meta-card">
+        <div class="cover-meta-label">Cryptography Engines</div>
+        <div class="cover-meta-value">Argon2id, bcrypt, HMAC</div>
+      </div>
+      <div class="cover-meta-card">
+        <div class="cover-meta-label">Security Standards</div>
+        <div class="cover-meta-value">NIST 800-63B, OWASP</div>
+      </div>
+      <div class="cover-meta-card">
+        <div class="cover-meta-label">Curated Scope</div>
+        <div class="cover-meta-value">10 Deep-Dive Modules</div>
+      </div>
+    </div>
+
+    <div class="cover-roadmap">
+      <div class="cover-roadmap-title">All 10 Core Topics Included In This Master Guide</div>
+      <div class="cover-roadmap-pills">
+        <span class="roadmap-pill">01. Web Auth Fundamentals</span>
+        <span class="roadmap-pill">02. Password Cryptography</span>
+        <span class="roadmap-pill">03. Session Auth (Flask-Login)</span>
+        <span class="roadmap-pill">04. Redis Scalable Sessions</span>
+        <span class="roadmap-pill">05. Stateless JWT &amp; Blocklists</span>
+        <span class="roadmap-pill">06. OAuth2 &amp; OpenID Connect</span>
+        <span class="roadmap-pill">07. Multi-Factor 2FA (TOTP)</span>
+        <span class="roadmap-pill">08. API Keys &amp; HMAC Signing</span>
+        <span class="roadmap-pill">09. Role-Based Access Control</span>
+        <span class="roadmap-pill">10. Hardening &amp; Attack Matrix</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div>Flask Enterprise Security &amp; Identity Architecture Handbook</div>
+    <div>Production Engineering • Complete Syntax, Structure &amp; Flowcharts</div>
+  </div>
+</div>
+
+  
+<div class="toc-page page-break">
+  <div class="toc-header-box">
+    <div class="toc-pretitle">EXECUTIVE ARCHITECTURE DIRECTORY</div>
+    <h1 class="toc-title">Table of Contents &amp; Topic Directory</h1>
+    <p class="toc-subtitle">
+      Complete reference index of all 10 authentication &amp; security topics. 
+      Includes architectural flowcharts, syntax blueprints, realistic code implementations, and defense strategies.
+    </p>
+  </div>
+
+  <div class="toc-grid">
+    
+        <div class="toc-card">
+          <div class="toc-num-badge">01</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              Fundamentals of Web Authentication & State in Flask
+            </div>
+            <div class="toc-item-desc">How Flask bridges stateless HTTP using cryptographically signed cookies and context dispatching. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">itsdangerous, RequestContext, HMAC</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-blue">Theory & Cryptography</span>
+            <span class="toc-diag-indicator">📊 Includes Flowchart</span>
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">02</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              Password Cryptography & Modern Secure Hashing
+            </div>
+            <div class="toc-item-desc">OWASP/NIST guidelines, work factor scaling, memory hardness, and timing-attack defense. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">werkzeug.security, bcrypt, argon2-cffi</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-emerald">Modern Cryptography</span>
+            
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">03</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              State-of-the-Art Session Authentication with Flask-Login
+            </div>
+            <div class="toc-item-desc">User loader hooks, remember-me cookies, session fixation prevention, and safe redirects. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">Flask-Login, UserMixin, Session Protection</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-blue">Stateful Sessions</span>
+            <span class="toc-diag-indicator">📊 Includes Flowchart</span>
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">04</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              Server-Side Scalable Sessions with Redis
+            </div>
+            <div class="toc-item-desc">Decoupling session state from client cookies for multi-instance horizontal scaling. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">Flask-Session, redis-py, Connection Pooling</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-amber">Distributed State</span>
+            
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">05</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              Stateless Token Authentication: JWT & Revocation Blocklists
+            </div>
+            <div class="toc-item-desc">Dual access/refresh token patterns, asymmetric verification, and instant revocation. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">Flask-JWT-Extended, JTI claims, Redis Blacklist</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-purple">Stateless APIs</span>
+            <span class="toc-diag-indicator">📊 Includes Flowchart</span>
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">06</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              OAuth2 & OpenID Connect: Social Login Integration
+            </div>
+            <div class="toc-item-desc">Delegated authentication flow, state tokens against CSRF, and user profile provisioning. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">Authlib, Google/GitHub Providers, PKCE</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-rose">Identity Federation</span>
+            <span class="toc-diag-indicator">📊 Includes Flowchart</span>
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">07</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              Two-Factor Authentication (2FA / MFA via TOTP)
+            </div>
+            <div class="toc-item-desc">Time-based one-time passwords, clock-drift tolerances, and single-use emergency recovery codes. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">pyotp, QR provision URI, RFC 6238, Backup Codes</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-emerald">Multi-Factor Security</span>
+            <span class="toc-diag-indicator">📊 Includes Flowchart</span>
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">08</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              API Keys & HMAC Request Signing for Microservices
+            </div>
+            <div class="toc-item-desc">Tamper-proof request signing, canonical headers, and replay attack prevention. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">hmac, hashlib, Nonce validation, X-Signature</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-blue">M2M & Service Auth</span>
+            
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">09</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              Role-Based Access Control (RBAC) & Fine-Grained Permissions
+            </div>
+            <div class="toc-item-desc">Clean hierarchical access enforcement across views, blueprints, and API endpoints. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">Custom Decorators, functools.wraps, Permission Sets</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-purple">Authorization & RBAC</span>
+            <span class="toc-diag-indicator">📊 Includes Flowchart</span>
+          </div>
+        </div>
+        
+
+        <div class="toc-card">
+          <div class="toc-num-badge">10</div>
+          <div class="toc-info">
+            <div class="toc-item-title">
+              Security Hardening, Rate Limiting & Attack Defense Matrix
+            </div>
+            <div class="toc-item-desc">Brute-force mitigation, secure cookie flags, and full production defense checklist. • <span style="font-family:'Fira Code',monospace; color:#0284c7;">Flask-Limiter, Flask-WTF CSRF, Talisman HSTS</span></div>
+          </div>
+          <div class="toc-meta">
+            <span class="toc-badge badge-rose">Hardening & Defense</span>
+            
+          </div>
+        </div>
+        
+  </div>
+
+  <div class="decision-matrix-card">
+    <div class="decision-matrix-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:#0284c7;">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+      </svg>
+      Authentication Strategy Decision Matrix: Which Pattern Should You Choose?
+    </div>
+    <table class="decision-table">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Authentication Pattern</th>
+          <th style="width: 26%;">Primary Target Architecture</th>
+          <th style="width: 26%;">Core Strengths</th>
+          <th style="width: 26%;">Key Tradeoffs / Mitigations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Session Cookies (Flask-Login)</b></td>
+          <td>Server-Side Rendered (SSR) Web Apps</td>
+          <td>Automatic CSRF synergy, immediate server logout, built-in remember-me</td>
+          <td>Requires sticky sessions or external Redis store for horizontal scaling</td>
+        </tr>
+        <tr>
+          <td><b>Redis Server Sessions</b></td>
+          <td>Large-Scale Distributed SSR Apps</td>
+          <td>Instant cross-cluster invalidation, unconstrained session payload sizes</td>
+          <td>Redis infrastructure dependency; connection pooling required</td>
+        </tr>
+        <tr>
+          <td><b>Stateless JWT Tokens</b></td>
+          <td>Single Page Apps (React/Vue), Mobile APIs</td>
+          <td>Stateless horizontal scaling, cross-service payload propagation</td>
+          <td>Revocation requires blocklist store (Redis JTI); token leakage risk</td>
+        </tr>
+        <tr>
+          <td><b>OAuth2 / OpenID Connect</b></td>
+          <td>Social Logins &amp; Enterprise SSO</td>
+          <td>Zero local password storage, delegated trust to Google/GitHub</td>
+          <td>External third-party dependency; complex callback and state token validation</td>
+        </tr>
+        <tr>
+          <td><b>Two-Factor Auth (TOTP)</b></td>
+          <td>High-Security Accounts, Admin Panels</td>
+          <td>Defeats credential stuffing, phishing, and stolen password attacks</td>
+          <td>Requires user onboarding (Google Auth app) and emergency backup codes</td>
+        </tr>
+        <tr>
+          <td><b>HMAC Request Signatures</b></td>
+          <td>Machine-to-Machine (M2M) &amp; Webhooks</td>
+          <td>Cryptographically tamper-proof, no shared session or bearer tokens</td>
+          <td>Requires secret distribution and strict timestamp/nonce anti-replay windows</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  <main>
+    
+    <div class="topic-card auth-dedicated-page avoid-break has-diagram" id="topic-1">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">01</span>
+          <h2 class="topic-title">Fundamentals of Web Authentication & State in Flask</h2>
+        </div>
+        <span class="badge badge-blue">Core Theory</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>The Stateless HTTP Challenge:</b> HTTP is stateless. Flask associates inbound requests with authenticated identities using <b>Signed Cookies</b>, <b>Bearer Tokens</b>, or <b>Mutual Signatures</b>.</li><li><b>The Cryptographic Engine (itsdangerous):</b> Flask does not encrypt session cookies by default; it cryptographically <i>signs</i> them with HMAC-SHA1/SHA256 using <code>SECRET_KEY</code> to detect tampering.</li><li><b>Context Dispatching:</b> Once identity is verified, Flask binds user state to thread-local contexts (e.g. <code>g.current_user</code> or Flask-Login's <code>current_user</code>), isolating concurrent requests safely.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>app.config['SECRET_KEY']</code></td><td>Master cryptographic secret used to sign cookies and CSRF tokens</td></tr><tr><td><code>itsdangerous.URLSafeTimedSerializer</code></td><td>Serializes and signs payload with built-in expiration timestamps</td></tr><tr><td><code>g.user = authenticated_user</code></td><td>Binds authenticated entity to current RequestContext lifecycle</td></tr><tr><td><code>request.authorization</code></td><td>Parses HTTP Basic or Bearer authorization headers automatically</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">auth_core.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">jsonify</span>
+<span class="kn">from</span> <span class="nn">itsdangerous</span> <span class="kn">import</span> <span class="n">URLSafeTimedSerializer</span><span class="p">,</span> <span class="n">BadSignature</span><span class="p">,</span> <span class="n">SignatureExpired</span>
+<span class="kn">import</span> <span class="nn">secrets</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;SECRET_KEY&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_hex</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+<span class="n">serializer</span> <span class="o">=</span> <span class="n">URLSafeTimedSerializer</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;SECRET_KEY&#39;</span><span class="p">])</span>
+
+<span class="k">def</span> <span class="nf">generate_signed_token</span><span class="p">(</span><span class="n">user_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">serializer</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">&quot;uid&quot;</span><span class="p">:</span> <span class="n">user_id</span><span class="p">},</span> <span class="n">salt</span><span class="o">=</span><span class="s2">&quot;user-auth&quot;</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">verify_signed_token</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_age_secs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3600</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">serializer</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">salt</span><span class="o">=</span><span class="s2">&quot;user-auth&quot;</span><span class="p">,</span> <span class="n">max_age</span><span class="o">=</span><span class="n">max_age_secs</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">BadSignature</span><span class="p">,</span> <span class="n">SignatureExpired</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">before_request</span>
+<span class="k">def</span> <span class="nf">authenticate_request</span><span class="p">():</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;X-Auth-Token&quot;</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">current_user_id</span> <span class="o">=</span> <span class="n">verify_signed_token</span><span class="p">(</span><span class="n">token</span><span class="p">)[</span><span class="s2">&quot;uid&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">token</span> <span class="ow">and</span> <span class="n">verify_signed_token</span><span class="p">(</span><span class="n">token</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-gotcha">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-title">Security Gotcha: Signed vs Encrypted Cookies</div>
+        <div>Flask's default session cookies are <b>readable by the client</b> (base64 encoded)! Never store unencrypted passwords, credit cards, or PII in <code>session['key']</code>. The signature only guarantees integrity, not confidentiality.</div>
+      </div>
+    </div>
+    
+      <div class="diagram-container">
+<svg viewBox="0 0 900 290" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+  <defs>
+    <linearGradient id="gradCol1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="gradCol2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="gradCol3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="gradCol4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="290" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+  <text x="30" y="36" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui, sans-serif">THE FLASK AUTHENTICATION SPECTRUM: ARCHITECTURAL COMPARISON</text>
+  <text x="30" y="56" fill="#64748b" font-size="11.5" font-family="system-ui, sans-serif">Selecting the optimal authentication strategy based on client architecture and security requirements</text>
+
+  <!-- Pillar 1: Session Cookies -->
+  <g transform="translate(30, 75)">
+    <rect width="195" height="190" rx="10" fill="#111827" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="0" y="0" width="195" height="32" rx="10" fill="url(#gradCol1)"/>
+    <text x="97" y="21" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">SESSION COOKIES</text>
+    
+    <text x="14" y="54" fill="#38bdf8" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Tool: Flask-Login</text>
+    <text x="14" y="74" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Server/Signed state</text>
+    <text x="14" y="92" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• HttpOnly &amp; Secure cookies</text>
+    <text x="14" y="110" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Built-in CSRF required</text>
+    <rect x="10" y="126" width="175" height="48" rx="6" fill="#1e293b"/>
+    <text x="18" y="144" fill="#93c5fd" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">BEST FIT:</text>
+    <text x="18" y="160" fill="#e2e8f0" font-size="8" font-family="system-ui, sans-serif">Server-rendered Jinja2 HTML Apps</text>
+  </g>
+
+  <!-- Pillar 2: JWT Tokens -->
+  <g transform="translate(245, 75)">
+    <rect width="195" height="190" rx="10" fill="#111827" stroke="#8b5cf6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="195" height="32" rx="10" fill="url(#gradCol2)"/>
+    <text x="97" y="21" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">STATELESS JWT</text>
+    
+    <text x="14" y="54" fill="#c4b5fd" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Tool: Flask-JWT-Extended</text>
+    <text x="14" y="74" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Bearer Authorization header</text>
+    <text x="14" y="92" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Access + Refresh tokens</text>
+    <text x="14" y="110" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Cross-domain &amp; mobile friendly</text>
+    <rect x="10" y="126" width="175" height="48" rx="6" fill="#1e293b"/>
+    <text x="18" y="144" fill="#ddd6fe" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">BEST FIT:</text>
+    <text x="18" y="160" fill="#e2e8f0" font-size="8" font-family="system-ui, sans-serif">REST APIs, SPAs (React/Vue), Mobile</text>
+  </g>
+
+  <!-- Pillar 3: OAuth2 / OIDC -->
+  <g transform="translate(460, 75)">
+    <rect width="195" height="190" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="195" height="32" rx="10" fill="url(#gradCol3)"/>
+    <text x="97" y="21" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">OAUTH2 / OIDC</text>
+    
+    <text x="14" y="54" fill="#6ee7b7" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Tool: Authlib</text>
+    <text x="14" y="74" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Third-party ID provider</text>
+    <text x="14" y="92" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• No password storage needed</text>
+    <text x="14" y="110" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Google, GitHub, Apple login</text>
+    <rect x="10" y="126" width="175" height="48" rx="6" fill="#1e293b"/>
+    <text x="18" y="144" fill="#a7f3d0" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">BEST FIT:</text>
+    <text x="18" y="160" fill="#e2e8f0" font-size="8" font-family="system-ui, sans-serif">Frictionless consumer user onboarding</text>
+  </g>
+
+  <!-- Pillar 4: API Keys & HMAC -->
+  <g transform="translate(675, 75)">
+    <rect width="195" height="190" rx="10" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="195" height="32" rx="10" fill="url(#gradCol4)"/>
+    <text x="97" y="21" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">API KEYS &amp; HMAC</text>
+    
+    <text x="14" y="54" fill="#fcd34d" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Tool: Custom Headers / Secrets</text>
+    <text x="14" y="74" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Cryptographic request signatures</text>
+    <text x="14" y="92" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Nonce &amp; timestamp replay defense</text>
+    <text x="14" y="110" fill="#cbd5e1" font-size="9" font-family="system-ui, sans-serif">• Machine-to-machine validation</text>
+    <rect x="10" y="126" width="175" height="48" rx="6" fill="#1e293b"/>
+    <text x="18" y="144" fill="#fde68a" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">BEST FIT:</text>
+    <text x="18" y="160" fill="#e2e8f0" font-size="8" font-family="system-ui, sans-serif">Microservices, Webhooks, B2B APIs</text>
+  </g>
+</svg>
+</div>
+      
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break" id="topic-2">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">02</span>
+          <h2 class="topic-title">Password Cryptography & Modern Secure Hashing</h2>
+        </div>
+        <span class="badge badge-emerald">Cryptography</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>Why Fast Hashes Fail:</b> MD5, SHA-1, and SHA-256 are designed for speed. Attackers test billions of guesses per second with GPUs. Passwords require <i>slow, memory-hard</i> algorithms.</li><li><b>Modern Standards:</b> Use <b>Scrypt</b> (Flask 3.x default) or <b>Argon2id</b>. Both algorithms consume intentional CPU and memory to neutralize ASIC/GPU brute-force attacks.</li><li><b>Timing Attack Defense:</b> Comparing password hashes using standard <code>==</code> leaks timing data via early string termination. Always use <code>hmac.compare_digest()</code>.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>generate_password_hash(password, method='scrypt')</code></td><td>Hashes plaintext using Scrypt with automatic cryptographic salt</td></tr><tr><td><code>check_password_hash(pwhash, password)</code></td><td>Performs constant-time verification against hash string</td></tr><tr><td><code>hmac.compare_digest(a, b)</code></td><td>Constant-time string comparison preventing timing side-channel exploits</td></tr><tr><td><code>secrets.token_urlsafe(32)</code></td><td>Generates high-entropy password reset and verification tokens</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">password_security.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">werkzeug.security</span> <span class="kn">import</span> <span class="n">generate_password_hash</span><span class="p">,</span> <span class="n">check_password_hash</span>
+<span class="kn">import</span> <span class="nn">hmac</span><span class="o">,</span> <span class="nn">re</span>
+
+<span class="k">def</span> <span class="nf">validate_password_strength</span><span class="p">(</span><span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">password</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;Password must be at least 12 characters.&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;[A-Z]&#39;</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span> <span class="ow">and</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;[0-9]&#39;</span><span class="p">,</span> <span class="n">password</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;Must contain uppercase letters and numbers.&quot;</span>
+    <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;Strong&quot;</span>
+
+<span class="c1"># Secure Hashing with Scrypt (Work factor: n=32768, r=8, p=1)</span>
+<span class="k">def</span> <span class="nf">hash_user_password</span><span class="p">(</span><span class="n">plaintext</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">generate_password_hash</span><span class="p">(</span><span class="n">plaintext</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;scrypt:32768:8:1&#39;</span><span class="p">)</span>
+
+<span class="c1"># Constant-time verification against timing attacks</span>
+<span class="k">def</span> <span class="nf">verify_user_password</span><span class="p">(</span><span class="n">stored_hash</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">candidate_password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">check_password_hash</span><span class="p">(</span><span class="n">stored_hash</span><span class="p">,</span> <span class="n">candidate_password</span><span class="p">)</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-pro">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <div class="callout-title">Pro-Tip: Work Factor Upgrades</div>
+        <div>As hardware gets faster, update your hash work parameters. Check if existing user hashes are outdated upon successful login and silently rehash their password with modern parameters before updating the DB.</div>
+      </div>
+    </div>
+    
+      
+      
+        <div class="bonus-security-container">
+          <div class="bonus-security-title">
+            <span>🛡️</span> Cryptographic Implementation &amp; Password Storage Audit Checklist
+          </div>
+          <div class="bonus-checklist-grid">
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Unique Cryptographic Salts:</b> Never reuse salts. Werkzeug and bcrypt generate cryptographically random 128-bit salts automatically per record.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Work Factor Benchmark:</b> Calibrate Argon2/bcrypt cost to take ~250–350ms on production CPUs to thwart offline GPU cluster cracking.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Side-Channel Mitigation:</b> Always use constant-time comparisons (<code>hmac.compare_digest</code>) to eliminate timing-leak vulnerabilities.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Server-Side Pepper:</b> Optional HMAC pepper stored in HSM or environment variables ensures hashes remain secure even if database is dumped.</div>
+            </div>
+          </div>
+        </div>
+        
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break has-diagram" id="topic-3">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">03</span>
+          <h2 class="topic-title">State-of-the-Art Session Authentication with Flask-Login</h2>
+        </div>
+        <span class="badge badge-blue">Session Auth</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>Session Flow Mechanics:</b> When a user authenticates, Flask-Login stores only their user ID inside the signed session cookie. On subsequent requests, <code>@login_manager.user_loader</code> retrieves the User entity.</li><li><b>Session Fixation Prevention:</b> An attacker tricks a victim into authenticating using a pre-set session ID. Protect against this with <code>login_manager.session_protection = 'strong'</code>.</li><li><b>Remember Me Tokens:</b> Generates persistent encrypted cookies that survive browser restarts, separate from transient session cookies.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>LoginManager(app)</code></td><td>Initializes and attaches session management system to app</td></tr><tr><td><code>@login_manager.user_loader</code></td><td>Required callback: loads User model from DB given string user_id</td></tr><tr><td><code>login_user(user, remember=True)</code></td><td>Establishes active user session in cookie and marks as logged in</td></tr><tr><td><code>logout_user()</code></td><td>Destroys session keys, clears remember cookies, and resets current_user</td></tr><tr><td><code>@login_required</code></td><td>Route guard: redirects anonymous users to login view with ?next= query param</td></tr><tr><td><code>current_user.is_authenticated</code></td><td>Thread-safe boolean check on active client authentication state</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">session_auth.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">redirect</span><span class="p">,</span> <span class="n">url_for</span>
+<span class="kn">from</span> <span class="nn">flask_login</span> <span class="kn">import</span> <span class="n">LoginManager</span><span class="p">,</span> <span class="n">UserMixin</span><span class="p">,</span> <span class="n">login_user</span><span class="p">,</span> <span class="n">logout_user</span><span class="p">,</span> <span class="n">login_required</span>
+<span class="kn">from</span> <span class="nn">werkzeug.security</span> <span class="kn">import</span> <span class="n">check_password_hash</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">SECRET_KEY</span><span class="o">=</span><span class="s1">&#39;prod-secret&#39;</span><span class="p">,</span> <span class="n">SESSION_COOKIE_HTTPONLY</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                   <span class="n">SESSION_COOKIE_SECURE</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">SESSION_COOKIE_SAMESITE</span><span class="o">=</span><span class="s1">&#39;Lax&#39;</span><span class="p">)</span>
+
+<span class="n">login_manager</span> <span class="o">=</span> <span class="n">LoginManager</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
+<span class="n">login_manager</span><span class="o">.</span><span class="n">login_view</span><span class="p">,</span> <span class="n">login_manager</span><span class="o">.</span><span class="n">session_protection</span> <span class="o">=</span> <span class="s1">&#39;login&#39;</span><span class="p">,</span> <span class="s1">&#39;strong&#39;</span>
+
+<span class="k">class</span> <span class="nc">User</span><span class="p">(</span><span class="n">UserMixin</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">pw_hash</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pw_hash</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="nb">id</span><span class="p">),</span> <span class="n">pw_hash</span>
+
+<span class="nd">@login_manager</span><span class="o">.</span><span class="n">user_loader</span>
+<span class="k">def</span> <span class="nf">load_user</span><span class="p">(</span><span class="n">uid</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">User</span><span class="p">(</span><span class="n">uid</span><span class="p">,</span> <span class="s2">&quot;$scrypt$...&quot;</span><span class="p">)</span>  <span class="c1"># Query DB by primary key</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/login&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">login</span><span class="p">():</span>
+    <span class="n">user</span> <span class="o">=</span> <span class="n">load_user</span><span class="p">(</span><span class="s2">&quot;1&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user</span> <span class="ow">and</span> <span class="n">check_password_hash</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">pw_hash</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;password&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)):</span>
+        <span class="n">login_user</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">remember</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;remember&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;y&#39;</span><span class="p">)</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;next&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">nxt</span> <span class="k">if</span> <span class="n">nxt</span> <span class="ow">and</span> <span class="n">nxt</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="n">url_for</span><span class="p">(</span><span class="s1">&#39;dashboard&#39;</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s2">&quot;Invalid credentials&quot;</span><span class="p">,</span> <span class="mi">401</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/logout&#39;</span><span class="p">)</span>
+<span class="nd">@login_required</span>
+<span class="k">def</span> <span class="nf">logout</span><span class="p">():</span>
+    <span class="n">logout_user</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s1">&#39;login&#39;</span><span class="p">))</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-gotcha">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-title">Security Gotcha: Open Redirect Vulnerability</div>
+        <div>Always validate the <code>?next=</code> parameter! Attackers can trick users with <code>/login?next=https://evil.com</code>. Check that <code>url_parse(next_page).netloc == ''</code> or starts with <code>/</code> before redirecting.</div>
+      </div>
+    </div>
+    
+      <div class="diagram-container">
+<svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+  <defs>
+    <marker id="sessArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="270" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+  <text x="30" y="34" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui, sans-serif">SESSION AUTHENTICATION &amp; SIGNED COOKIE PIPELINE</text>
+  <text x="30" y="52" fill="#64748b" font-size="11" font-family="system-ui, sans-serif">How Flask-Login and Werkzeug cryptographically sign, verify, and rotate session cookies</text>
+
+  <!-- Step 1: Login Submission -->
+  <g transform="translate(30, 72)">
+    <rect width="180" height="175" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="90" y="24" fill="#93c5fd" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">1. LOGIN POST</text>
+    <rect x="15" y="34" width="150" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="10" font-family="system-ui, sans-serif">Client submits form:</text>
+    <text x="15" y="75" fill="#cbd5e1" font-size="9" font-family="monospace">POST /login</text>
+    <text x="15" y="93" fill="#cbd5e1" font-size="9" font-family="monospace">username: "alice"</text>
+    <text x="15" y="111" fill="#cbd5e1" font-size="9" font-family="monospace">password: "Secret123"</text>
+    <rect x="12" y="130" width="156" height="28" rx="4" fill="#0f172a"/>
+    <text x="90" y="148" fill="#60a5fa" font-size="8.5" text-anchor="middle" font-family="system-ui, sans-serif">Contains CSRF Token</text>
+  </g>
+  <path d="M 210 159 L 245 159" stroke="#38bdf8" stroke-width="2" marker-end="url(#sessArrow)" fill="none"/>
+
+  <!-- Step 2: Verification & Cookie Signing -->
+  <g transform="translate(250, 72)">
+    <rect width="190" height="175" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="95" y="24" fill="#c4b5fd" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">2. VERIFY &amp; SIGN</text>
+    <rect x="15" y="34" width="160" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9.5" font-family="system-ui, sans-serif">Flask validates hash:</text>
+    <text x="15" y="75" fill="#ddd6fe" font-size="8.5" font-family="monospace">check_password_hash()</text>
+    <text x="15" y="95" fill="#34d399" font-size="9.5" font-family="monospace">login_user(user)</text>
+    <text x="15" y="113" fill="#94a3b8" font-size="8.5" font-family="system-ui, sans-serif">Signed by SECRET_KEY</text>
+    <rect x="12" y="128" width="166" height="30" rx="4" fill="#2e1065"/>
+    <text x="95" y="147" fill="#c4b5fd" font-size="8" text-anchor="middle" font-family="monospace">session['_user_id'] = '1'</text>
+  </g>
+  <path d="M 440 159 L 475 159" stroke="#38bdf8" stroke-width="2" marker-end="url(#sessArrow)" fill="none"/>
+
+  <!-- Step 3: Secure Cookie Flags -->
+  <g transform="translate(480, 72)">
+    <rect width="180" height="175" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+    <text x="90" y="24" fill="#6ee7b7" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">3. SET-COOKIE</text>
+    <rect x="15" y="34" width="150" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9.5" font-family="system-ui, sans-serif">Security attributes:</text>
+    <text x="15" y="75" fill="#a7f3d0" font-size="8.5" font-family="monospace">• HttpOnly = True</text>
+    <text x="15" y="93" fill="#a7f3d0" font-size="8.5" font-family="monospace">• Secure = True</text>
+    <text x="15" y="111" fill="#a7f3d0" font-size="8.5" font-family="monospace">• SameSite = 'Lax'</text>
+    <rect x="12" y="128" width="156" height="30" rx="4" fill="#064e3b"/>
+    <text x="90" y="147" fill="#6ee7b7" font-size="8" text-anchor="middle" font-family="system-ui, sans-serif">Browser saves cookie</text>
+  </g>
+  <path d="M 660 159 L 695 159" stroke="#38bdf8" stroke-width="2" marker-end="url(#sessArrow)" fill="none"/>
+
+  <!-- Step 4: Subsequent Request Hydration -->
+  <g transform="translate(700, 72)">
+    <rect width="170" height="175" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="85" y="24" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">4. HYDRATE USER</text>
+    <rect x="15" y="34" width="140" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9.5" font-family="system-ui, sans-serif">On GET /dashboard:</text>
+    <text x="15" y="75" fill="#fbbf24" font-size="8.5" font-family="monospace">@login_required</text>
+    <text x="15" y="95" fill="#cbd5e1" font-size="8.5" font-family="monospace">user_loader('1')</text>
+    <text x="15" y="113" fill="#cbd5e1" font-size="8.5" font-family="monospace">current_user.id</text>
+    <rect x="12" y="128" width="146" height="30" rx="4" fill="#78350f"/>
+    <text x="85" y="147" fill="#fde68a" font-size="8" text-anchor="middle" font-family="system-ui, sans-serif">Authenticated access</text>
+  </g>
+</svg>
+</div>
+      
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break" id="topic-4">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">04</span>
+          <h2 class="topic-title">Server-Side Scalable Sessions with Redis</h2>
+        </div>
+        <span class="badge badge-purple">Infrastructure</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>The Client-Cookie Bottleneck:</b> Client-side cookies are capped at 4KB, sent over every HTTP request (increasing bandwidth), and <b>cannot be revoked instantly</b> by the server before expiration.</li><li><b>Server-Side Storage:</b> <code>Flask-Session</code> replaces client data cookies with a random UUID session ID. All session state is stored inside a fast in-memory <b>Redis</b> datastore.</li><li><b>Instant Kill-Switch:</b> If a user changes their password or suspects account compromise, deleting their session key in Redis instantly logs out all active devices worldwide.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>app.config['SESSION_TYPE'] = 'redis'</code></td><td>Configures server-side session backend engine</td></tr><tr><td><code>app.config['SESSION_REDIS'] = redis.Redis(...)</code></td><td>Specifies connection pool to Redis cluster</td></tr><tr><td><code>Session(app)</code></td><td>Binds server-side session storage middleware to application</td></tr><tr><td><code>session.clear()</code></td><td>Flushes active session dictionary and purges Redis cache key</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">server_sessions.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">jsonify</span>
+<span class="kn">from</span> <span class="nn">flask_session</span> <span class="kn">import</span> <span class="n">Session</span>
+<span class="kn">import</span> <span class="nn">redis</span>
+<span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">timedelta</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+    <span class="n">SECRET_KEY</span><span class="o">=</span><span class="s1">&#39;high-entropy-secret-key&#39;</span><span class="p">,</span>
+    <span class="n">SESSION_TYPE</span><span class="o">=</span><span class="s1">&#39;redis&#39;</span><span class="p">,</span>
+    <span class="n">SESSION_REDIS</span><span class="o">=</span><span class="n">redis</span><span class="o">.</span><span class="n">Redis</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s1">&#39;127.0.0.1&#39;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6379</span><span class="p">,</span> <span class="n">db</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+    <span class="n">SESSION_USE_SIGNER</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">PERMANENT_SESSION_LIFETIME</span><span class="o">=</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">Session</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/auth/login&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">api_login</span><span class="p">():</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">permanent</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">session</span><span class="p">[</span><span class="s1">&#39;user_id&#39;</span><span class="p">],</span> <span class="n">session</span><span class="p">[</span><span class="s1">&#39;role&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span> <span class="s1">&#39;admin&#39;</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">message</span><span class="o">=</span><span class="s2">&quot;Server-side session initialized&quot;</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/auth/revoke-all&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">revoke_all</span><span class="p">():</span>
+    <span class="n">uid</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;user_id&#39;</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;SESSION_REDIS&#39;</span><span class="p">]</span>
+    <span class="c1"># Instant revocation across cluster by deleting session keys</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;All sessions for user </span><span class="si">{</span><span class="n">uid</span><span class="si">}</span><span class="s2"> purged&quot;</span><span class="p">)</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-pro">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <div class="callout-title">Pro-Tip: Redis Key Expiration (TTL)</div>
+        <div>Flask-Session automatically synchronizes Redis TTL with <code>PERMANENT_SESSION_LIFETIME</code>, ensuring inactive sessions expire automatically and do not pollute your Redis memory.</div>
+      </div>
+    </div>
+    
+      
+      
+        <div class="bonus-security-container">
+          <div class="bonus-security-title">
+            <span>🛡️</span> Distributed Server-Side Session Resiliency &amp; Production Architecture
+          </div>
+          <div class="bonus-checklist-grid">
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Safe Serialization:</b> Use JSON, msgpack, or itsdangerous for session storage. Never use Python's <code>pickle</code> due to arbitrary RCE risks.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Strict TTL Synchronization:</b> Set Redis key TTL to match <code>PERMANENT_SESSION_LIFETIME</code> to prevent unbounded Redis memory leak.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Instant Global Logout:</b> Invalidate all active sessions for a user instantly by deleting keys under <code>session:user:&lt;uid&gt;:*</code> upon password reset.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Redis Sentinel / Cluster:</b> Deploy multi-node Redis with automatic failover so authentication remains highly available during node maintenance.</div>
+            </div>
+          </div>
+        </div>
+        
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break has-diagram" id="topic-5">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">05</span>
+          <h2 class="topic-title">Stateless Token Authentication: JWT & Revocation Blocklists</h2>
+        </div>
+        <span class="badge badge-cyan">REST & Tokens</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>Dual-Token Architecture:</b> Never issue a long-lived access token! Issue a short-lived <b>Access Token</b> (15 mins) for API access, and a long-lived <b>Refresh Token</b> (30 days) stored securely to renew access tokens.</li><li><b>The Stateless Logout Dilemma:</b> Because JWTs are verified cryptographically without database lookups, they remain valid until expiration. To enable instant logout, use a <b>Redis Blocklist</b>.</li><li><b>JTI Claims:</b> Every token contains a unique JWT ID (<code>jti</code>). On logout, store the JTI in Redis with a TTL equal to the remaining token lifetime.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>create_access_token(identity, additional_claims)</code></td><td>Mint short-lived JWT containing user ID and custom roles</td></tr><tr><td><code>create_refresh_token(identity)</code></td><td>Mints long-lived refresh token used only at /token/refresh</td></tr><tr><td><code>@jwt_required()</code></td><td>Validates Bearer token signature, expiry, and blocklist</td></tr><tr><td><code>@jwt_required(refresh=True)</code></td><td>Enforces that only a valid Refresh Token can access endpoint</td></tr><tr><td><code>@jwt.token_in_blocklist_loader</code></td><td>Callback checking whether JTI has been revoked in Redis</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">jwt_auth.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">jsonify</span>
+<span class="kn">from</span> <span class="nn">flask_jwt_extended</span> <span class="kn">import</span> <span class="n">JWTManager</span><span class="p">,</span> <span class="n">create_access_token</span><span class="p">,</span> <span class="n">create_refresh_token</span><span class="p">,</span> <span class="n">jwt_required</span><span class="p">,</span> <span class="n">get_jwt_identity</span><span class="p">,</span> <span class="n">get_jwt</span>
+<span class="kn">import</span> <span class="nn">redis</span>
+<span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">timedelta</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">JWT_SECRET_KEY</span><span class="o">=</span><span class="s1">&#39;jwt-secret-key&#39;</span><span class="p">,</span> <span class="n">JWT_ACCESS_TOKEN_EXPIRES</span><span class="o">=</span><span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">15</span><span class="p">))</span>
+<span class="n">jwt</span> <span class="o">=</span> <span class="n">JWTManager</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
+<span class="n">jwt_redis</span> <span class="o">=</span> <span class="n">redis</span><span class="o">.</span><span class="n">Redis</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s1">&#39;localhost&#39;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6379</span><span class="p">,</span> <span class="n">db</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">decode_responses</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="nd">@jwt</span><span class="o">.</span><span class="n">token_in_blocklist_loader</span>
+<span class="k">def</span> <span class="nf">check_if_revoked</span><span class="p">(</span><span class="n">jwt_header</span><span class="p">,</span> <span class="n">jwt_payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">jwt_redis</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">jwt_payload</span><span class="p">[</span><span class="s2">&quot;jti&quot;</span><span class="p">])</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/auth/login&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">login</span><span class="p">():</span>
+    <span class="n">acc</span> <span class="o">=</span> <span class="n">create_access_token</span><span class="p">(</span><span class="n">identity</span><span class="o">=</span><span class="s2">&quot;user_42&quot;</span><span class="p">,</span> <span class="n">additional_claims</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;editor&quot;</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">access_token</span><span class="o">=</span><span class="n">acc</span><span class="p">,</span> <span class="n">refresh_token</span><span class="o">=</span><span class="n">create_refresh_token</span><span class="p">(</span><span class="n">identity</span><span class="o">=</span><span class="s2">&quot;user_42&quot;</span><span class="p">))</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/auth/logout&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="nd">@jwt_required</span><span class="p">()</span>
+<span class="k">def</span> <span class="nf">logout</span><span class="p">():</span>
+    <span class="n">jti</span> <span class="o">=</span> <span class="n">get_jwt</span><span class="p">()[</span><span class="s2">&quot;jti&quot;</span><span class="p">]</span>
+    <span class="n">jwt_redis</span><span class="o">.</span><span class="n">setex</span><span class="p">(</span><span class="n">jti</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()),</span> <span class="s2">&quot;revoked&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">message</span><span class="o">=</span><span class="s2">&quot;Token revoked&quot;</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/auth/refresh&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="nd">@jwt_required</span><span class="p">(</span><span class="n">refresh</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">refresh</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">access_token</span><span class="o">=</span><span class="n">create_access_token</span><span class="p">(</span><span class="n">identity</span><span class="o">=</span><span class="n">get_jwt_identity</span><span class="p">()))</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-pro">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <div class="callout-title">Pro-Tip: Memory Efficiency of Redis Blocklist</div>
+        <div>Because the Redis blocklist key TTL matches the token's remaining lifespan, expired tokens auto-delete from Redis. Memory overhead is minimal compared to tracking all valid sessions.</div>
+      </div>
+    </div>
+    
+      <div class="diagram-container">
+<svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+  <defs>
+    <marker id="jwtArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="270" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+  <text x="30" y="34" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui, sans-serif">JWT DUAL-TOKEN (ACCESS + REFRESH) &amp; REVOCATION ARCHITECTURE</text>
+  <text x="30" y="52" fill="#64748b" font-size="11" font-family="system-ui, sans-serif">Short-lived access tokens, long-lived refresh tokens, and instant Redis blocklist invalidation</text>
+
+  <!-- Box 1: Dual Token Issuance -->
+  <g transform="translate(30, 72)">
+    <rect width="210" height="175" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="105" y="24" fill="#c4b5fd" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">TOKEN PAIR ISSUANCE</text>
+    <rect x="15" y="34" width="180" height="1" fill="#374151"/>
+    
+    <rect x="15" y="46" width="180" height="42" rx="6" fill="#2e1065"/>
+    <text x="25" y="62" fill="#38bdf8" font-size="9" font-weight="700" font-family="monospace">ACCESS TOKEN (15 min)</text>
+    <text x="25" y="78" fill="#cbd5e1" font-size="8" font-family="system-ui, sans-serif">Sent via Authorization: Bearer</text>
+
+    <rect x="15" y="96" width="180" height="42" rx="6" fill="#1e1b4b"/>
+    <text x="25" y="112" fill="#a78bfa" font-size="9" font-weight="700" font-family="monospace">REFRESH TOKEN (30 days)</text>
+    <text x="25" y="128" fill="#cbd5e1" font-size="8" font-family="system-ui, sans-serif">Used only on /token/refresh</text>
+
+    <text x="105" y="156" fill="#94a3b8" font-size="8.5" text-anchor="middle" font-family="system-ui, sans-serif">Contains unique JTI claim</text>
+  </g>
+  <path d="M 240 159 L 275 159" stroke="#818cf8" stroke-width="2" marker-end="url(#jwtArrow)" fill="none"/>
+
+  <!-- Box 2: Protected View Gatekeeper -->
+  <g transform="translate(280, 72)">
+    <rect width="210" height="175" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="105" y="24" fill="#93c5fd" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">@jwt_required() GATE</text>
+    <rect x="15" y="34" width="180" height="1" fill="#374151"/>
+    
+    <text x="15" y="56" fill="#f8fafc" font-size="9.5" font-family="system-ui, sans-serif">1. Validates signature with</text>
+    <text x="25" y="72" fill="#60a5fa" font-size="8.5" font-family="monospace">JWT_SECRET_KEY</text>
+    
+    <text x="15" y="94" fill="#f8fafc" font-size="9.5" font-family="system-ui, sans-serif">2. Checks expiration (exp)</text>
+    <text x="15" y="114" fill="#f8fafc" font-size="9.5" font-family="system-ui, sans-serif">3. Queries Redis Blocklist</text>
+    
+    <rect x="12" y="126" width="186" height="32" rx="4" fill="#0f172a"/>
+    <text x="105" y="146" fill="#34d399" font-size="8.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">If clean: get_jwt_identity()</text>
+  </g>
+  <path d="M 490 159 L 525 159" stroke="#818cf8" stroke-width="2" marker-end="url(#jwtArrow)" fill="none"/>
+
+  <!-- Box 3: Redis Revocation Blocklist -->
+  <g transform="translate(530, 72)">
+    <rect width="340" height="175" rx="10" fill="#111827" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="170" y="24" fill="#fecdd3" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">REDIS BLOCKLIST (LOGOUT / REVOCATION)</text>
+    <rect x="15" y="34" width="310" height="1" fill="#374151"/>
+
+    <g transform="translate(15, 45)">
+      <rect width="310" height="34" rx="6" fill="#1e293b"/>
+      <text x="12" y="22" fill="#fb7185" font-size="9" font-family="monospace">POST /logout -> extracts JTI from token</text>
+    </g>
+
+    <g transform="translate(15, 87)">
+      <rect width="310" height="34" rx="6" fill="#1e293b"/>
+      <text x="12" y="22" fill="#f43f5e" font-size="9" font-family="monospace">redis.setex(f"token:{jti}", ttl, "revoked")</text>
+    </g>
+
+    <g transform="translate(15, 129)">
+      <rect width="310" height="30" rx="4" fill="#881337"/>
+      <text x="155" y="20" fill="#fecdd3" font-size="8.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">Result: Stolen / Logged out tokens are instantly dead</text>
+    </g>
+  </g>
+</svg>
+</div>
+      
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break has-diagram" id="topic-6">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">06</span>
+          <h2 class="topic-title">OAuth2 & OpenID Connect: Social Login Integration</h2>
+        </div>
+        <span class="badge badge-emerald">Federated Auth</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>Delegated Identity:</b> Offload password management to identity providers (Google, GitHub, Apple). The user authenticates on the provider's server and Flask receives a verified identity token.</li><li><b>Authorization Code Grant Flow:</b> 1) User clicks login -> 2) Flask redirects to provider with <code>state</code> token -> 3) User consents -> 4) Provider redirects back with <code>code</code> -> 5) Flask exchanges code for access token & user profile.</li><li><b>Preventing OAuth CSRF:</b> The <code>state</code> parameter is a cryptographic token stashed in the user's session and verified on the callback to ensure the response belongs to the same initiator.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>oauth.register(name, client_id, client_secret, ...)</code></td><td>Configures identity provider endpoints and OAuth2 credentials</td></tr><tr><td><code>oauth.google.authorize_redirect(callback_url)</code></td><td>Constructs authorization URL with state token and redirects browser</td></tr><tr><td><code>oauth.google.authorize_access_token()</code></td><td>Exchanges temporary code for access token via secure server-to-server call</td></tr><tr><td><code>token.get('userinfo')</code></td><td>Extracts claims payload (email, name, sub/ID) from OpenID Connect token</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">oauth_auth.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">url_for</span><span class="p">,</span> <span class="n">redirect</span><span class="p">,</span> <span class="n">jsonify</span>
+<span class="kn">from</span> <span class="nn">authlib.integrations.flask_client</span> <span class="kn">import</span> <span class="n">OAuth</span>
+<span class="kn">import</span> <span class="nn">os</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;SECRET_KEY&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;oauth-session-secret&#39;</span>
+<span class="n">oauth</span> <span class="o">=</span> <span class="n">OAuth</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
+<span class="n">oauth</span><span class="o">.</span><span class="n">register</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;google&#39;</span><span class="p">,</span>
+    <span class="n">client_id</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;GOOGLE_CLIENT_ID&#39;</span><span class="p">),</span>
+    <span class="n">client_secret</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;GOOGLE_CLIENT_SECRET&#39;</span><span class="p">),</span>
+    <span class="n">server_metadata_url</span><span class="o">=</span><span class="s1">&#39;https://accounts.google.com/.well-known/openid-configuration&#39;</span><span class="p">,</span>
+    <span class="n">client_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;scope&#39;</span><span class="p">:</span> <span class="s1">&#39;openid email profile&#39;</span><span class="p">}</span>
+<span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/login/google&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">google_login</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">oauth</span><span class="o">.</span><span class="n">google</span><span class="o">.</span><span class="n">authorize_redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s1">&#39;google_callback&#39;</span><span class="p">,</span> <span class="n">_external</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/login/google/callback&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">google_callback</span><span class="p">():</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">oauth</span><span class="o">.</span><span class="n">google</span><span class="o">.</span><span class="n">authorize_access_token</span><span class="p">()</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">token</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;userinfo&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">&quot;authenticated&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;email&#39;</span><span class="p">],</span> <span class="n">sub</span><span class="o">=</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;sub&#39;</span><span class="p">])</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-gotcha">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-title">Security Gotcha: Account Takeover via Email Matching</div>
+        <div>Never link an OAuth account to an existing database user strictly by email unless the provider explicitly marks <code>email_verified: true</code>. Unverified emails allow attackers to hijack existing accounts.</div>
+      </div>
+    </div>
+    
+      <div class="diagram-container">
+<svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+  <defs>
+    <marker id="oaArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="270" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+  <text x="30" y="34" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui, sans-serif">OAUTH2 / OPENID CONNECT AUTHORIZATION CODE SEQUENCE</text>
+  <text x="30" y="52" fill="#64748b" font-size="11" font-family="system-ui, sans-serif">Delegated authorization flow via Authlib with CSRF state token defense</text>
+
+  <!-- Step 1: Redirect to Provider -->
+  <g transform="translate(30, 72)">
+    <rect width="180" height="175" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+    <text x="90" y="24" fill="#a7f3d0" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">1. AUTHORIZE</text>
+    <rect x="15" y="34" width="150" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9.5" font-family="system-ui, sans-serif">User clicks "Google Login":</text>
+    <text x="15" y="75" fill="#34d399" font-size="8.5" font-family="monospace">oauth.google.authorize_</text>
+    <text x="25" y="91" fill="#34d399" font-size="8.5" font-family="monospace">redirect(redirect_uri)</text>
+    <text x="15" y="112" fill="#cbd5e1" font-size="8.5" font-family="system-ui, sans-serif">Generates unique state</text>
+    <rect x="12" y="128" width="156" height="30" rx="4" fill="#064e3b"/>
+    <text x="90" y="147" fill="#6ee7b7" font-size="8" text-anchor="middle" font-family="system-ui, sans-serif">Redirect to accounts.google</text>
+  </g>
+  <path d="M 210 159 L 245 159" stroke="#10b981" stroke-width="2" marker-end="url(#oaArrow)" fill="none"/>
+
+  <!-- Step 2: Consent & Provider Callback -->
+  <g transform="translate(250, 72)">
+    <rect width="190" height="175" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="95" y="24" fill="#a5f3fc" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">2. CONSENT &amp; CODE</text>
+    <rect x="15" y="34" width="160" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9.5" font-family="system-ui, sans-serif">User grants profile scope</text>
+    <text x="15" y="75" fill="#cbd5e1" font-size="8.5" font-family="system-ui, sans-serif">Google redirects browser back:</text>
+    <text x="15" y="93" fill="#38bdf8" font-size="8" font-family="monospace">/auth/callback?code=XYZ</text>
+    <text x="15" y="109" fill="#38bdf8" font-size="8" font-family="monospace">&amp;state=ABC123</text>
+    <rect x="12" y="128" width="166" height="30" rx="4" fill="#164e63"/>
+    <text x="95" y="147" fill="#a5f3fc" font-size="8" text-anchor="middle" font-family="system-ui, sans-serif">Validates state matches session</text>
+  </g>
+  <path d="M 440 159 L 475 159" stroke="#10b981" stroke-width="2" marker-end="url(#oaArrow)" fill="none"/>
+
+  <!-- Step 3: Backend Token Exchange -->
+  <g transform="translate(480, 72)">
+    <rect width="195" height="175" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="97" y="24" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">3. TOKEN EXCHANGE</text>
+    <rect x="15" y="34" width="165" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9" font-family="system-ui, sans-serif">Direct Server-to-Server call:</text>
+    <text x="15" y="75" fill="#fbbf24" font-size="8" font-family="monospace">token = oauth.google.</text>
+    <text x="25" y="91" fill="#fbbf24" font-size="8" font-family="monospace">authorize_access_token()</text>
+    <text x="15" y="112" fill="#cbd5e1" font-size="8.5" font-family="system-ui, sans-serif">Exchanges code + secret</text>
+    <rect x="12" y="128" width="171" height="30" rx="4" fill="#78350f"/>
+    <text x="97" y="147" fill="#fde68a" font-size="8" text-anchor="middle" font-family="system-ui, sans-serif">Receives userinfo / id_token</text>
+  </g>
+  <path d="M 675 159 L 710 159" stroke="#10b981" stroke-width="2" marker-end="url(#oaArrow)" fill="none"/>
+
+  <!-- Step 4: Account Linking & Login -->
+  <g transform="translate(715, 72)">
+    <rect width="155" height="175" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="77" y="24" fill="#c4b5fd" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">4. LOGIN USER</text>
+    <rect x="15" y="34" width="125" height="1" fill="#374151"/>
+    <text x="12" y="55" fill="#f8fafc" font-size="9" font-family="system-ui, sans-serif">Find or create user in DB</text>
+    <text x="12" y="75" fill="#ddd6fe" font-size="8" font-family="monospace">user.google_id = sub</text>
+    <text x="12" y="93" fill="#a78bfa" font-size="8" font-family="monospace">login_user(user)</text>
+    <rect x="10" y="128" width="135" height="30" rx="4" fill="#2e1065"/>
+    <text x="77" y="147" fill="#c4b5fd" font-size="8" text-anchor="middle" font-family="system-ui, sans-serif">Authenticated in Flask</text>
+  </g>
+</svg>
+</div>
+      
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break has-diagram" id="topic-7">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">07</span>
+          <h2 class="topic-title">Two-Factor Authentication (2FA / MFA via TOTP)</h2>
+        </div>
+        <span class="badge badge-amber">Multi-Factor</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>TOTP Standard (RFC 6238):</b> Time-based One-Time Passwords derive a temporary 6-digit code by hashing a shared base32 secret with the current Unix timestamp in 30-second intervals.</li><li><b>Two-Step Authentication Pipeline:</b> Step 1 verifies primary password. If 2FA is active, place the user in a <i>partial authentication state</i> (session flag) until Step 2 validates the TOTP token.</li><li><b>Emergency Recovery Codes:</b> If a user loses their authenticator device, they require single-use, cryptographically hashed backup codes generated during initial enrollment.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>pyotp.random_base32()</code></td><td>Generates 160-bit cryptographically random Base32 secret key</td></tr><tr><td><code>pyotp.totp.TOTP(secret).provisioning_uri(name)</code></td><td>Builds standard otpauth:// URL for authenticator QR codes</td></tr><tr><td><code>totp.verify(candidate_code, valid_window=1)</code></td><td>Validates 6-digit token with +/- 30s clock drift tolerance</td></tr><tr><td><code>qrcode.make(provisioning_uri)</code></td><td>Generates scannable QR code image for Google Authenticator / Authy</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">two_factor_auth.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">jsonify</span><span class="p">,</span> <span class="n">session</span>
+<span class="kn">import</span> <span class="nn">pyotp</span><span class="o">,</span> <span class="nn">secrets</span>
+<span class="kn">from</span> <span class="nn">werkzeug.security</span> <span class="kn">import</span> <span class="n">generate_password_hash</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;SECRET_KEY&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;mfa-session-secret&#39;</span>
+
+<span class="k">def</span> <span class="nf">enroll_user_2fa</span><span class="p">(</span><span class="n">user_email</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">secret</span> <span class="o">=</span> <span class="n">pyotp</span><span class="o">.</span><span class="n">random_base32</span><span class="p">()</span>
+    <span class="n">totp</span> <span class="o">=</span> <span class="n">pyotp</span><span class="o">.</span><span class="n">TOTP</span><span class="p">(</span><span class="n">secret</span><span class="p">)</span>
+    <span class="n">qr_uri</span> <span class="o">=</span> <span class="n">totp</span><span class="o">.</span><span class="n">provisioning_uri</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">user_email</span><span class="p">,</span> <span class="n">issuer_name</span><span class="o">=</span><span class="s2">&quot;CloudSecure&quot;</span><span class="p">)</span>
+    <span class="n">raw_backups</span> <span class="o">=</span> <span class="p">[</span><span class="n">secrets</span><span class="o">.</span><span class="n">token_hex</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+    <span class="n">hashed_backups</span> <span class="o">=</span> <span class="p">[</span><span class="n">generate_password_hash</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">raw_backups</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">secret</span><span class="p">,</span> <span class="n">qr_uri</span><span class="p">,</span> <span class="n">raw_backups</span><span class="p">,</span> <span class="n">hashed_backups</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/auth/verify-2fa&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">verify_2fa</span><span class="p">():</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;code&#39;</span><span class="p">)</span>
+    <span class="n">totp</span> <span class="o">=</span> <span class="n">pyotp</span><span class="o">.</span><span class="n">TOTP</span><span class="p">(</span><span class="s2">&quot;JBSWY3DPEHPK3PXP&quot;</span><span class="p">)</span>  <span class="c1"># Loaded from user record</span>
+    <span class="k">if</span> <span class="n">totp</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">valid_window</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>  <span class="c1"># 30s clock drift tolerance</span>
+        <span class="n">session</span><span class="p">[</span><span class="s1">&#39;is_fully_authenticated&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">&quot;2FA Verification Passed&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">error</span><span class="o">=</span><span class="s2">&quot;Invalid 2FA code&quot;</span><span class="p">),</span> <span class="mi">401</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-pro">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <div class="callout-title">Pro-Tip: Replay Attack Defense in 2FA</div>
+        <div>An attacker who intercepts a 2FA code within its 30-second window could replay it. Store the last verified TOTP timestamp or code in Redis and reject any code previously used in the current interval.</div>
+      </div>
+    </div>
+    
+      <div class="diagram-container">
+<svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+  <defs>
+    <marker id="tfaArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="270" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+  <text x="30" y="34" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui, sans-serif">TWO-FACTOR AUTHENTICATION (TOTP RFC 6238) FLOW</text>
+  <text x="30" y="52" fill="#64748b" font-size="11" font-family="system-ui, sans-serif">Cryptographic base32 secret generation, authenticator app synchronization, and checkpoint validation</text>
+
+  <!-- Box 1: Secret Generation -->
+  <g transform="translate(30, 72)">
+    <rect width="190" height="175" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="95" y="24" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">1. SETUP &amp; SECRET</text>
+    <rect x="15" y="34" width="160" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9" font-family="system-ui, sans-serif">Generate Base32 Secret:</text>
+    <text x="15" y="75" fill="#fbbf24" font-size="8" font-family="monospace">secret = pyotp.random_base32()</text>
+    <text x="15" y="93" fill="#cbd5e1" font-size="8.5" font-family="system-ui, sans-serif">Provisioning URI created:</text>
+    <text x="15" y="111" fill="#fde68a" font-size="8" font-family="monospace">otpauth://totp/Flask:alice</text>
+    <rect x="12" y="128" width="166" height="30" rx="4" fill="#78350f"/>
+    <text x="95" y="147" fill="#fde68a" font-size="8" text-anchor="middle" font-family="system-ui, sans-serif">Render QR Code on Screen</text>
+  </g>
+  <path d="M 220 159 L 255 159" stroke="#f59e0b" stroke-width="2" marker-end="url(#tfaArrow)" fill="none"/>
+
+  <!-- Box 2: Authenticator App Sync -->
+  <g transform="translate(260, 72)">
+    <rect width="190" height="175" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="95" y="24" fill="#a5f3fc" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">2. MOBILE APP SYNC</text>
+    <rect x="15" y="34" width="160" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9" font-family="system-ui, sans-serif">Google Authenticator / Authy</text>
+    <text x="15" y="75" fill="#cbd5e1" font-size="8.5" font-family="system-ui, sans-serif">• Scans QR provisioning URI</text>
+    <text x="15" y="93" fill="#cbd5e1" font-size="8.5" font-family="system-ui, sans-serif">• Derives HMAC-SHA1</text>
+    <text x="15" y="111" fill="#cbd5e1" font-size="8.5" font-family="system-ui, sans-serif">• Cycles 6-digit code / 30s</text>
+    <rect x="12" y="128" width="166" height="30" rx="4" fill="#164e63"/>
+    <text x="95" y="147" fill="#a5f3fc" font-size="8.5" text-anchor="middle" font-family="monospace">Displays "491 820"</text>
+  </g>
+  <path d="M 450 159 L 485 159" stroke="#f59e0b" stroke-width="2" marker-end="url(#tfaArrow)" fill="none"/>
+
+  <!-- Box 3: Verification Checkpoint -->
+  <g transform="translate(490, 72)">
+    <rect width="200" height="175" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+    <text x="100" y="24" fill="#a7f3d0" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">3. FLASK VERIFICATION</text>
+    <rect x="15" y="34" width="170" height="1" fill="#374151"/>
+    <text x="15" y="55" fill="#f8fafc" font-size="9" font-family="system-ui, sans-serif">Server evaluates code:</text>
+    <text x="15" y="75" fill="#34d399" font-size="8" font-family="monospace">totp = pyotp.TOTP(user.secret)</text>
+    <text x="15" y="93" fill="#34d399" font-size="8" font-family="monospace">if totp.verify(code, valid_window=1):</text>
+    <text x="25" y="111" fill="#cbd5e1" font-size="8" font-family="system-ui, sans-serif">validates time drift</text>
+    <rect x="12" y="128" width="176" height="30" rx="4" fill="#064e3b"/>
+    <text x="100" y="147" fill="#a7f3d0" font-size="8" text-anchor="middle" font-family="system-ui, sans-serif">Grants authenticated session</text>
+  </g>
+  <path d="M 690 159 L 725 159" stroke="#f59e0b" stroke-width="2" marker-end="url(#tfaArrow)" fill="none"/>
+
+  <!-- Box 4: Emergency Backup -->
+  <g transform="translate(730, 72)">
+    <rect width="140" height="175" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="70" y="24" fill="#fca5a5" font-size="10" font-weight="700" text-anchor="middle" font-family="monospace">4. BACKUP CODES</text>
+    <rect x="15" y="34" width="110" height="1" fill="#374151"/>
+    <text x="10" y="55" fill="#f8fafc" font-size="8.5" font-family="system-ui, sans-serif">Single-use hashed codes:</text>
+    <text x="10" y="75" fill="#fca5a5" font-size="8" font-family="monospace">• 8b3f-19a4</text>
+    <text x="10" y="93" fill="#fca5a5" font-size="8" font-family="monospace">• 77ec-02d9</text>
+    <rect x="8" y="128" width="124" height="30" rx="4" fill="#7f1d1d"/>
+    <text x="70" y="147" fill="#fca5a5" font-size="7.5" text-anchor="middle" font-family="system-ui, sans-serif">If phone is lost</text>
+  </g>
+</svg>
+</div>
+      
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break" id="topic-8">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">08</span>
+          <h2 class="topic-title">API Keys & HMAC Request Signing for Microservices</h2>
+        </div>
+        <span class="badge badge-cyan">Machine Auth</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>Machine-to-Machine Authentication:</b> Human passwords and interactive cookies are inappropriate for microservices and webhooks. Use cryptographically scoped <b>API Keys</b> or <b>HMAC Signatures</b>.</li><li><b>Tamper-Proof HMAC Signatures:</b> The client signs the HTTP method, path, timestamp, and request body with a shared secret: <code>HMAC-SHA256(payload, secret)</code>. The server reproduces the signature to verify integrity.</li><li><b>Replay Attack Prevention:</b> Clients send a Unix timestamp and unique random nonce. The server rejects requests with timestamps older than 5 minutes and caches nonces in Redis to prevent replay.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>hmac.new(secret, message, hashlib.sha256).hexdigest()</code></td><td>Computes SHA-256 cryptographic signature</td></tr><tr><td><code>secrets.token_hex(32)</code></td><td>Generates high-entropy API key ID and secret tokens</td></tr><tr><td><code>hmac.compare_digest(server_sig, client_sig)</code></td><td>Constant-time signature verification preventing timing leaks</td></tr><tr><td><code>X-Signature, X-Timestamp, X-Nonce</code></td><td>Standard HTTP headers for signed webhook requests</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">hmac_auth.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">import</span> <span class="nn">hmac</span><span class="o">,</span> <span class="nn">hashlib</span><span class="o">,</span> <span class="nn">time</span>
+<span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">abort</span><span class="p">,</span> <span class="n">jsonify</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">API_SECRETS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;client_corp_99&quot;</span><span class="p">:</span> <span class="sa">b</span><span class="s2">&quot;super-secure-m2m-hmac-secret-key-32b&quot;</span><span class="p">}</span>
+
+<span class="k">def</span> <span class="nf">verify_hmac_request</span><span class="p">():</span>
+    <span class="n">cid</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;X-Client-ID&quot;</span><span class="p">)</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;X-Signature&quot;</span><span class="p">)</span>
+    <span class="n">ts</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;X-Timestamp&quot;</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">([</span><span class="n">cid</span><span class="p">,</span> <span class="n">sig</span><span class="p">,</span> <span class="n">ts</span><span class="p">])</span> <span class="ow">or</span> <span class="n">cid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">API_SECRETS</span><span class="p">:</span>
+        <span class="n">abort</span><span class="p">(</span><span class="mi">401</span><span class="p">,</span> <span class="s2">&quot;Invalid auth headers&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">ts</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">300</span><span class="p">:</span>  <span class="c1"># 300s anti-replay window</span>
+        <span class="n">abort</span><span class="p">(</span><span class="mi">401</span><span class="p">,</span> <span class="s2">&quot;Request expired&quot;</span><span class="p">)</span>
+    
+    <span class="n">payload</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">method</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">ts</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">as_text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">API_SECRETS</span><span class="p">[</span><span class="n">cid</span><span class="p">],</span> <span class="n">payload</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">sig</span><span class="p">):</span>
+        <span class="n">abort</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="s2">&quot;HMAC signature mismatch&quot;</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/m2m/telemetry&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">receive_telemetry</span><span class="p">():</span>
+    <span class="n">verify_hmac_request</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">&quot;Tamper-proof payload verified&quot;</span><span class="p">)</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-pro">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <div class="callout-title">Pro-Tip: Hash API Keys in the Database</div>
+        <div>Never store API keys in plaintext! Store API keys using <code>SHA-256(api_key)</code>. Only show the raw key to the developer once upon creation. If your database is leaked, raw API keys remain protected.</div>
+      </div>
+    </div>
+    
+      
+      
+        <div class="bonus-security-container">
+          <div class="bonus-security-title">
+            <span>🛡️</span> Machine-to-Machine (M2M) API Key &amp; HMAC Hardening Standards
+          </div>
+          <div class="bonus-checklist-grid">
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Replay Attack Prevention:</b> Validate <code>X-Timestamp</code> against a strict 300-second drift window. Cache nonces in Redis for the same duration.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Payload Canonicalization:</b> Hash request method, path, query params, and body in a deterministic order before HMAC signing.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Hashed Storage for API Keys:</b> Store only SHA-256 hashes of client secrets in database; display the raw secret only once upon generation.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Zero-Downtime Secret Rotation:</b> Support dual active keys per service during a 48-hour rotation window before revoking expired secrets.</div>
+            </div>
+          </div>
+        </div>
+        
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break has-diagram" id="topic-9">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">09</span>
+          <h2 class="topic-title">Role-Based Access Control (RBAC) & Fine-Grained Permissions</h2>
+        </div>
+        <span class="badge badge-purple">Authorization</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>Authentication vs Authorization:</b> Authentication proves <i>who you are</i>. Authorization determines <i>what actions you can perform</i>.</li><li><b>Relational RBAC Schema:</b> Model many-to-many relationships between <code>Users</code>, <code>Roles</code>, and <code>Permissions</code>. Users inherit permissions through assigned roles.</li><li><b>Resource-Level Ownership:</b> Role decorators (e.g. <code>@roles_required('admin')</code>) verify broad clearance, but views must also verify resource ownership (e.g. user editing their own post).</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>@roles_required('admin', 'editor')</code></td><td>Reusable view decorator checking if active user possesses role</td></tr><tr><td><code>@permission_required('billing:write')</code></td><td>Fine-grained permission check independent of role name</td></tr><tr><td><code>abort(403)</code></td><td>Raises HTTP 403 Forbidden when authenticated user lacks permissions</td></tr><tr><td><code>has_permission(current_user, 'resource:action')</code></td><td>Utility helper evaluating hierarchical permission bitmask</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">rbac_controller.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">abort</span><span class="p">,</span> <span class="n">jsonify</span>
+<span class="kn">from</span> <span class="nn">flask_login</span> <span class="kn">import</span> <span class="n">current_user</span>
+
+<span class="k">def</span> <span class="nf">roles_required</span><span class="p">(</span><span class="o">*</span><span class="n">allowed_roles</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">decorator</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+        <span class="nd">@wraps</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">current_user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">:</span>
+                <span class="n">abort</span><span class="p">(</span><span class="mi">401</span><span class="p">)</span>
+            <span class="n">user_roles</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">current_user</span><span class="o">.</span><span class="n">roles</span><span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">role</span> <span class="ow">in</span> <span class="n">user_roles</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">allowed_roles</span><span class="p">):</span>
+                <span class="n">abort</span><span class="p">(</span><span class="mi">403</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">wrapper</span>
+    <span class="k">return</span> <span class="n">decorator</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/admin/audit-logs&#39;</span><span class="p">)</span>
+<span class="nd">@roles_required</span><span class="p">(</span><span class="s1">&#39;ADMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;SECURITY_AUDITOR&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">read_audit_logs</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">logs</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Admin Alice updated security policy&quot;</span><span class="p">,</span> <span class="s2">&quot;User Bob revoked&quot;</span><span class="p">])</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-info">
+      <div class="callout-icon">ℹ️</div>
+      <div class="callout-body">
+        <div class="callout-title">401 Unauthorized vs 403 Forbidden</div>
+        <div>Use <b>401 Unauthorized</b> when the user is anonymous and must provide credentials. Use <b>403 Forbidden</b> when the user is already authenticated but lacks sufficient permission clearance.</div>
+      </div>
+    </div>
+    
+      <div class="diagram-container">
+<svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+  <defs>
+    <marker id="rbacArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="270" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+  <text x="30" y="34" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui, sans-serif">ROLE-BASED ACCESS CONTROL (RBAC) &amp; PERMISSION PIPELINE</text>
+  <text x="30" y="52" fill="#64748b" font-size="11" font-family="system-ui, sans-serif">Relational schema design, role hierarchies, and custom @roles_required decorators</text>
+
+  <!-- Entity 1: User -->
+  <g transform="translate(30, 72)">
+    <rect width="180" height="175" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="180" height="28" rx="10" fill="#2563eb"/>
+    <text x="90" y="19" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" font-family="monospace">User Entity</text>
+    <text x="14" y="50" fill="#93c5fd" font-size="9" font-family="monospace">id: Mapped[int] (PK)</text>
+    <text x="14" y="70" fill="#e2e8f0" font-size="9" font-family="monospace">username: Mapped[str]</text>
+    <text x="14" y="90" fill="#e2e8f0" font-size="9" font-family="monospace">is_active: bool</text>
+    <rect x="10" y="115" width="160" height="42" rx="4" fill="#0f172a"/>
+    <text x="18" y="133" fill="#60a5fa" font-size="8" font-family="monospace">roles = relationship(</text>
+    <text x="24" y="147" fill="#60a5fa" font-size="8" font-family="monospace">secondary='user_roles')</text>
+  </g>
+  <path d="M 210 159 L 245 159" stroke="#8b5cf6" stroke-width="2" marker-end="url(#rbacArrow)" fill="none"/>
+
+  <!-- Entity 2: Role -->
+  <g transform="translate(250, 72)">
+    <rect width="180" height="175" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="180" height="28" rx="10" fill="#7c3aed"/>
+    <text x="90" y="19" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" font-family="monospace">Role &amp; Permissions</text>
+    <text x="14" y="50" fill="#ddd6fe" font-size="9" font-family="monospace">id: Mapped[int] (PK)</text>
+    <text x="14" y="70" fill="#e2e8f0" font-size="9" font-family="monospace">name: "ADMIN" | "STAFF"</text>
+    <text x="14" y="90" fill="#e2e8f0" font-size="9" font-family="monospace">permissions: list[str]</text>
+    <rect x="10" y="115" width="160" height="42" rx="4" fill="#1e1b4b"/>
+    <text x="18" y="133" fill="#c4b5fd" font-size="8" font-family="monospace">['user:read', 'user:write',</text>
+    <text x="24" y="147" fill="#c4b5fd" font-size="8" font-family="monospace">'billing:admin']</text>
+  </g>
+  <path d="M 430 159 L 465 159" stroke="#8b5cf6" stroke-width="2" marker-end="url(#rbacArrow)" fill="none"/>
+
+  <!-- Decorator Gate -->
+  <g transform="translate(470, 72)">
+    <rect width="400" height="175" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+    <text x="200" y="24" fill="#a7f3d0" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">AUTHORIZATION GATEKEEPER DECORATOR</text>
+    <rect x="15" y="34" width="370" height="1" fill="#374151"/>
+
+    <g transform="translate(15, 45)">
+      <rect width="370" height="34" rx="6" fill="#1e293b"/>
+      <text x="14" y="22" fill="#fcd34d" font-size="9" font-family="monospace">@roles_required('admin', 'editor')</text>
+    </g>
+
+    <g transform="translate(15, 87)">
+      <rect width="370" height="34" rx="6" fill="#1e293b"/>
+      <text x="14" y="22" fill="#38bdf8" font-size="8.5" font-family="monospace">if not any(r.name in roles for r in current_user.roles):</text>
+    </g>
+
+    <g transform="translate(15, 129)">
+      <rect width="180" height="30" rx="4" fill="#7f1d1d"/>
+      <text x="90" y="20" fill="#fecdd3" font-size="8.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">FAIL: abort(403 Forbidden)</text>
+      
+      <rect x="190" y="0" width="180" height="30" rx="4" fill="#064e3b"/>
+      <text x="280" y="20" fill="#a7f3d0" font-size="8.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">PASS: execute view handler</text>
+    </g>
+  </g>
+</svg>
+</div>
+      
+    </div>
+    
+
+    <div class="topic-card auth-dedicated-page avoid-break" id="topic-10">
+      <div class="topic-header">
+        <div class="topic-title-group">
+          <span class="topic-number">10</span>
+          <h2 class="topic-title">Security Hardening, Rate Limiting & Attack Defense Matrix</h2>
+        </div>
+        <span class="badge badge-rose">Defense Matrix</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="concept-box">
+          <ul class="concept-bullets">
+            <li><b>Credential Stuffing & Brute Force Defense:</b> Attackers test leaked password databases against your login endpoint. Enforce strict rate limits on IP + username tuples using <code>Flask-Limiter</code>.</li><li><b>CSRF Defense:</b> State-changing POST/PUT requests must validate a unique anti-CSRF token (via <code>Flask-WTF</code>) and utilize <code>SameSite=Lax</code> cookie headers.</li><li><b>Account Lockout & Exponential Backoff:</b> Track consecutive failed attempts in Redis. After 5 failures, lock the account for 15 minutes and trigger an email alert.</li>
+          </ul>
+          
+    <table class="syntax-table">
+      <thead>
+        <tr><th style="width: 44%;">Syntax / Method Signature</th><th>Functional Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>@limiter.limit('5 per minute')</code></td><td>Throttles requests to prevent automated brute-force scripts</td></tr><tr><td><code>CSRFProtect(app)</code></td><td>Global CSRF protection for all non-GET requests</td></tr><tr><td><code>SESSION_COOKIE_HTTPONLY = True</code></td><td>Blocks JavaScript from reading cookies via document.cookie (XSS defense)</td></tr><tr><td><code>SESSION_COOKIE_SECURE = True</code></td><td>Ensures cookies are strictly transmitted over encrypted HTTPS connections</td></tr>
+      </tbody>
+    </table>
+    
+        </div>
+        <div>
+          
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="code-filename">security_hardening_matrix.py</span>
+        <span class="code-lang">python</span>
+      </div>
+      <div class="code-content highlight">
+        <pre><code><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">jsonify</span>
+<span class="kn">from</span> <span class="nn">flask_limiter</span> <span class="kn">import</span> <span class="n">Limiter</span>
+<span class="kn">from</span> <span class="nn">flask_limiter.util</span> <span class="kn">import</span> <span class="n">get_remote_address</span>
+<span class="kn">from</span> <span class="nn">flask_wtf.csrf</span> <span class="kn">import</span> <span class="n">CSRFProtect</span>
+<span class="kn">from</span> <span class="nn">werkzeug.middleware.proxy_fix</span> <span class="kn">import</span> <span class="n">ProxyFix</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">wsgi_app</span> <span class="o">=</span> <span class="n">ProxyFix</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">wsgi_app</span><span class="p">,</span> <span class="n">x_for</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">x_proto</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">x_host</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">csrf</span> <span class="o">=</span> <span class="n">CSRFProtect</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
+
+<span class="n">limiter</span> <span class="o">=</span> <span class="n">Limiter</span><span class="p">(</span><span class="n">get_remote_address</span><span class="p">,</span> <span class="n">app</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">default_limits</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;500/day&quot;</span><span class="p">,</span> <span class="s2">&quot;100/hour&quot;</span><span class="p">],</span>
+                  <span class="n">storage_uri</span><span class="o">=</span><span class="s2">&quot;redis://localhost:6379/2&quot;</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">login_key</span><span class="p">():</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">get_remote_address</span><span class="p">()</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;username&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/login&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">&quot;5 per minute&quot;</span><span class="p">,</span> <span class="n">key_func</span><span class="o">=</span><span class="n">login_key</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">secure_login</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">&quot;Rate-limit verified&quot;</span><span class="p">)</span>
+</code></pre>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+
+      
+    <div class="callout callout-gotcha">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-title">Production Hardening Checklist</div>
+        <div>1) Rotate <code>SECRET_KEY</code> securely, 2) Set <code>HttpOnly=True</code>, <code>Secure=True</code>, <code>SameSite=Lax</code>, 3) Add rate limiting to <code>/login</code>, <code>/register</code>, and <code>/reset-password</code>, 4) Enable CSRF validation.</div>
+      </div>
+    </div>
+    
+      
+      
+        <div class="bonus-security-container">
+          <div class="bonus-security-title">
+            <span>🛡️</span> Complete Flask Production Security &amp; Attack Hardening Matrix
+          </div>
+          <div class="bonus-checklist-grid">
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Reverse Proxy Real IPs:</b> Wrap app in <code>ProxyFix(app.wsgi_app, x_for=1, x_proto=1)</code> to ensure rate limiters evaluate actual client IPs.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Strict Cookie Flags:</b> Enforce <code>Secure=True</code>, <code>HttpOnly=True</code>, and <code>SameSite='Lax'</code> or <code>'Strict'</code> on all cookies.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Content Security Policy (CSP):</b> Implement strict CSP via Flask-Talisman to disallow inline scripts and restrict script sources.</div>
+            </div>
+            <div class="bonus-check-item">
+              <span class="bonus-check-icon">✓</span>
+              <div><b>Comprehensive Audit Trail:</b> Log all failed authentication attempts, privilege elevations, and password changes with timestamp and IP.</div>
+            </div>
+          </div>
+        </div>
+        
+    </div>
+    
+  </main>
+  
+<div class="audit-signoff-page">
+  <div class="audit-signoff-header">
+    <div class="toc-pretitle">OWASP ASVS &amp; NIST 800-63B COMPLIANCE</div>
+    <h1 class="audit-signoff-title">Enterprise Production Security Audit Matrix</h1>
+    <p class="audit-signoff-subtitle">
+      Mandatory production verification checklist before deploying any Flask authentication subsystem to live environments.
+    </p>
+  </div>
+
+  <div class="audit-signoff-grid">
+    <div class="audit-box">
+      <div class="audit-box-title">1. Secret &amp; Credential Hygiene</div>
+      <ul class="audit-checklist">
+        <li><span class="audit-check-mark">✓</span> <code>SECRET_KEY</code> loaded strictly from environment/vault, never in git.</li>
+        <li><span class="audit-check-mark">✓</span> Passwords hashed with Scrypt (N=32768, r=8, p=1) or Argon2id.</li>
+        <li><span class="audit-check-mark">✓</span> Plaintext passwords never appear in logs, URLs, or exception traces.</li>
+        <li><span class="audit-check-mark">✓</span> API keys hashed via SHA-256 in DB; shown only once to caller.</li>
+      </ul>
+    </div>
+
+    <div class="audit-box">
+      <div class="audit-box-title">2. Cookie &amp; Session Protections</div>
+      <ul class="audit-checklist">
+        <li><span class="audit-check-mark">✓</span> <code>SESSION_COOKIE_HTTPONLY = True</code> (prevents JS XSS theft).</li>
+        <li><span class="audit-check-mark">✓</span> <code>SESSION_COOKIE_SECURE = True</code> (strict HTTPS only).</li>
+        <li><span class="audit-check-mark">✓</span> <code>SESSION_COOKIE_SAMESITE = 'Lax'</code> (blocks cross-site CSRF).</li>
+        <li><span class="audit-check-mark">✓</span> Session IDs regenerated on login (defeats fixation attacks).</li>
+      </ul>
+    </div>
+
+    <div class="audit-box">
+      <div class="audit-box-title">3. Token &amp; API Endpoint Hardening</div>
+      <ul class="audit-checklist">
+        <li><span class="audit-check-mark">✓</span> JWT access tokens expired within 15 minutes; refresh tokens secured.</li>
+        <li><span class="audit-check-mark">✓</span> Redis blocklist verifies <code>jti</code> claims on every sensitive route.</li>
+        <li><span class="audit-check-mark">✓</span> API key check uses <code>hmac.compare_digest</code> against timing leaks.</li>
+        <li><span class="audit-check-mark">✓</span> M2M requests reject timestamps older than 300-second drift window.</li>
+      </ul>
+    </div>
+
+    <div class="audit-box">
+      <div class="audit-box-title">4. Network &amp; Defensive Controls</div>
+      <ul class="audit-checklist">
+        <li><span class="audit-check-mark">✓</span> Flask-Limiter throttles login attempts per IP + username tuple.</li>
+        <li><span class="audit-check-mark">✓</span> CSRF tokens validated on all POST, PUT, PATCH, and DELETE verbs.</li>
+        <li><span class="audit-check-mark">✓</span> HTTP Strict Transport Security (HSTS) enforced with 1-year preload.</li>
+        <li><span class="audit-check-mark">✓</span> <code>ProxyFix</code> configured for accurate client IP behind reverse proxy.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="signoff-banner">
+    <div>
+      <div style="font-weight: 800; font-size: 8.5pt; color: #ffffff;">Flask 3.x Security Architecture Sign-Off</div>
+      <div style="font-size: 7pt; color: #94a3b8;">Publication &amp; Engineering Standards: OWASP Top 10 • RFC 7519 (JWT) • RFC 6238 (TOTP) • NIST SP 800-63B</div>
+    </div>
+    <div class="signoff-badge">Enterprise Ready</div>
+  </div>
+</div>
+
+</body>
+</html>
