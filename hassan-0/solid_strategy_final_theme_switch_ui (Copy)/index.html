@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page - Solid Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div class="page">
+    <nav class="nav">
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+        <a class="logo" href="index.html">
+          <img class="logo-image" src="assets/images/solid_strategy.png" alt="Solid Strategy logo">
+          <span>SOLID STRATEGY<small>THE MARKET HOOD</small></span>
+        </a>
+        <div class="nav-links">
+          <a href="#pricing-cards">Pricing</a>
+          <a href="signin.html">Login</a>
+          <a class="btn btn-primary" href="signup.html">Get Started</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="theme-dock" title="Change UI color">
+      <button class="color-dot" data-set-accent="green"></button>
+      <button class="color-dot" data-set-accent="orange"></button>
+      <button class="color-dot" data-set-accent="blue"></button>
+      <button class="color-dot" data-set-accent="purple"></button>
+    </div>
+    <div class="mode-toggle">
+      <button data-set-mode="light">Light</button>
+      <button data-set-mode="dark">Dark</button>
+      <button data-set-mode="amoled">Amoled</button>
+    </div>
+
+    <main class="container">
+      <section id="dashboard" class="hero">
+        <div>
+          <span class="badge" data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="600">#1 Automated Trading Platform</span>
+          <h1 data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="1000">Automated <span class="text-orange">Crypto</span><br>Trading Platform</h1>
+          <p class="lead" data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="1200">Backtest strategies, deploy trading bots, monitor live positions and manage risk in one powerful dashboard.</p>
+          <div class="hero-actions" data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="1400">
+            <a class="btn btn-purple" href="signup.html">Start Trading</a>
+            <a class="btn btn-orange" href="#pricing-cards">View Pricing</a>
+          </div>
+          <div class="stats" data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="1600">
+            <div class="stat" data-reveal-child><b>10K+</b><span>Traders</span></div>
+            <div class="stat" data-reveal-child><b>$15M+</b><span>Trade Volume</span></div>
+            <div class="stat" data-reveal-child><b>99.9%</b><span>Uptime</span></div>
+            <div class="stat" data-reveal-child><b>24/7</b><span>Support</span></div>
+          </div>
+        </div>
+
+        <div class="laptop dashboard-image-frame" data-reveal="zoom-in" data-reveal-duration="1200" data-reveal-delay="900">
+          <img src="assets/images/green-dashboard.png" alt="Solid Strategy trading dashboard preview">
+        </div>
+      </section>
+
+      <div class="features-wrapper">
+        <button class="feature-nav prev" id="slide-left"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="features-container">
+          <section id="features" class="features">
+            <div class="feature-card">
+              <div class="icon-box"><i class="fa-solid fa-microscope"></i></div>
+              <h4>Strategy Backtesting</h4>
+            </div>
+            <div class="feature-card card-orange">
+              <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+              <h4>Live Dashboard</h4>
+            </div>
+            <div class="feature-card card-purple">
+              <div class="icon-box"><i class="fa-solid fa-robot"></i></div>
+              <h4>Bot Deployment</h4>
+            </div>
+            <div class="feature-card">
+              <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+              <h4>Risk Management</h4>
+            </div>
+            <div class="feature-card card-orange">
+              <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+              <h4>Spot & Futures</h4>
+            </div>
+            <div class="feature-card card-purple">
+              <div class="icon-box"><i class="fa-solid fa-chart-pie"></i></div>
+              <h4>Real-time Analytics</h4>
+            </div>
+          </section>
+        </div>
+        <button class="feature-nav next" id="slide-right"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <script>
+        const featuresTrack = document.querySelector('.features');
+        const featureCards = Array.from(document.querySelectorAll('.feature-card'));
+        let featureIndex = 0;
+
+        function moveFeatures(direction) {
+          const gap = parseFloat(getComputedStyle(featuresTrack).gap) || 0;
+          const cardWidth = featureCards[0].getBoundingClientRect().width + gap;
+          const maxIndex = Math.max(0, featureCards.length - 3);
+          featureIndex = Math.min(maxIndex, Math.max(0, featureIndex + direction));
+          featuresTrack.style.transform = `translateX(${-featureIndex * cardWidth}px)`;
+        }
+
+        document.getElementById('slide-left').addEventListener('click', () => moveFeatures(-1));
+        document.getElementById('slide-right').addEventListener('click', () => moveFeatures(1));
+        window.addEventListener('resize', () => moveFeatures(0));
+      </script>      <section id="pricing" class="home-pricing">
+        <div class="section-head" data-reveal="fade-up" data-reveal-duration="1000">
+          <h2>Simple, Transparent <span class="text-orange">Pricing</span></h2>
+          <p>Choose the perfect plan for your trading journey.<br>Upgrade, downgrade or cancel anytime.</p>
+
+          <!-- Billing Toggle -->
+          <div class="pricing-billing-toggle">
+            <button class="pbt-btn pbt-btn--active" data-months="1" data-discount="0.67">Monthly <span class="pbt-save">Save 67%</span></button>
+            <button class="pbt-btn" data-months="6" data-discount="0.15">6 Months <span class="pbt-save">Save 15%</span></button>
+            <button class="pbt-btn" data-months="12" data-discount="0.30">1 Year <span class="pbt-save">Save 30%</span></button>
+          </div>
+
+          <!-- Trust bar -->
+          <div class="pricing-trust-bar">
+            <span><i class="fa-solid fa-shield-halved"></i> 7-Day Free Trial</span>
+            <span class="pbt-dot">•</span>
+            <span>No Credit Card Required</span>
+            <span class="pbt-dot">•</span>
+            <span>Cancel Anytime</span>
+          </div>
+        </div>
+
+        <div id="pricing-cards" class="pricing-grid pricing-showcase">
+
+          <!-- Basic Plan -->
+          <div class="plan" id="plan-basic"
+               data-plan-name="Basic"
+               data-base-price="19"
+               data-reveal="fade-up"
+               data-reveal-duration="1000">
+            <div class="plan-header">
+              <h3>Basic</h3>
+              <p class="plan-tagline">Perfect for beginners getting<br>started with automated trading.</p>
+              <div class="plan-original-price"><span class="plan-orig-amount">$19</span><span class="save-badge">Save 67%</span></div>
+              <div class="price"><span class="price-amount">$6.27</span><small>/mo</small></div>
+            </div>
+            <button class="btn btn-plan-select" onclick="openPlanModal(this)">Select</button>
+            <p class="plan-renew-note">$19/mo when you renew</p>
+            <ul class="list">
+              <li>1 Trading Bot</li>
+              <li>Paper Trading</li>
+              <li>Basic Backtesting</li>
+              <li>Limited Coins</li>
+              <li>Email Support</li>
+              <li class="disabled">Community Access</li>
+              <li class="disabled">Advanced Indicators</li>
+              <li class="disabled">Export CSV</li>
+              <li class="disabled">API Access</li>
+              <li class="disabled">Priority Support</li>
+            </ul>
+            <button class="plan-see-all" type="button">See all features <i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+
+          <!-- Pro Plan (Most Popular) -->
+          <div class="plan popular" id="plan-pro"
+               data-plan-name="Pro"
+               data-base-price="49"
+               data-reveal="fade-up"
+               data-reveal-duration="1000"
+               data-reveal-delay="220">
+            <div class="ribbon">MOST POPULAR</div>
+            <div class="plan-header">
+              <h3>Pro</h3>
+              <p class="plan-tagline">For serious traders who want more<br>power and advanced tools.</p>
+              <div class="plan-original-price"><span class="plan-orig-amount">$49</span><span class="save-badge save-badge--popular">Save 67%</span></div>
+              <div class="price"><span class="price-amount">$16.17</span><small>/mo</small></div>
+            </div>
+            <button class="btn btn-plan-select btn-plan-select--popular" onclick="openPlanModal(this)">Select</button>
+            <p class="plan-renew-note">$49/mo when you renew</p>
+            <ul class="list">
+              <li>5 Trading Bots</li>
+              <li>Spot Trading</li>
+              <li>Futures Trading</li>
+              <li>Advanced Backtesting</li>
+              <li>Export CSV</li>
+              <li>All Technical Indicators</li>
+              <li>Community Access</li>
+              <li>Priority Support</li>
+              <li class="disabled">Dedicated Support</li>
+            </ul>
+            <button class="plan-see-all" type="button">See all features <i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+
+          <!-- Premium Plan -->
+          <div class="plan" id="plan-premium"
+               data-plan-name="Premium"
+               data-base-price="99"
+               data-reveal="fade-up"
+               data-reveal-duration="1000"
+               data-reveal-delay="440">
+            <div class="plan-header">
+              <h3>Premium</h3>
+              <p class="plan-tagline">For professional traders who need<br>unlimited access and priority.</p>
+              <div class="plan-original-price"><span class="plan-orig-amount">$99</span><span class="save-badge">Save 67%</span></div>
+              <div class="price"><span class="price-amount">$32.67</span><small>/mo</small></div>
+            </div>
+            <button class="btn btn-plan-select" onclick="openPlanModal(this)">Select</button>
+            <p class="plan-renew-note">$99/mo when you renew</p>
+            <ul class="list">
+              <li>Unlimited Trading Bots</li>
+              <li>Futures + Spot Trading</li>
+              <li>Advanced Backtesting</li>
+              <li>Advanced Analytics</li>
+              <li>Export CSV</li>
+              <li>All Technical Indicators</li>
+              <li>API Access</li>
+              <li>Priority Support</li>
+              <li>Dedicated Support</li>
+            </ul>
+            <button class="plan-see-all" type="button">See all features <i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+
+        </div>
+
+        <!-- Money Back Guarantee -->
+        <div class="pricing-guarantee" data-reveal="fade-up" data-reveal-duration="1000">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>30-Day Money Back Guarantee</span>
+        </div>
+
+        <div class="included-strip" aria-label="Included with every plan" data-reveal="fade-up" data-reveal-duration="1000">
+          <h3>Included With Every Plan</h3>
+          <div class="included-grid">
+            <div class="included-feature">
+              <span class="included-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7.5 18h10.2a4.3 4.3 0 0 0 .7-8.5A6.2 6.2 0 0 0 6.8 7.4 4.9 4.9 0 0 0 7.5 18Z"/><path d="M8 14h8"/></svg>
+              </span>
+              <strong>Secure Cloud Infrastructure</strong>
+            </div>
+            <div class="included-feature">
+              <span class="included-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 10h16"/><path d="M5 10l7-5 7 5"/><path d="M6 10v8"/><path d="M10 10v8"/><path d="M14 10v8"/><path d="M18 10v8"/><path d="M4 18h16"/></svg>
+              </span>
+              <strong>Bank-Level Security</strong>
+            </div>
+            <div class="included-feature">
+              <span class="included-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+              </span>
+              <strong>SSL Encrypted Data</strong>
+            </div>
+            <div class="included-feature">
+              <span class="included-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 7V4"/><path d="M15 7V4"/><path d="M7 9h10v4a5 5 0 0 1-10 0V9Z"/><path d="M12 18v2"/><path d="M16 14h2.5a2.5 2.5 0 0 1 0 5H18"/></svg>
+              </span>
+              <strong>Binance API Integration</strong>
+            </div>
+            <div class="included-feature">
+              <span class="included-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M16 7h2v2"/></svg>
+              </span>
+              <strong>Real-Time Market Data</strong>
+            </div>
+            <div class="included-feature">
+              <span class="included-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.5 5.8"/><path d="M4 12A8 8 0 0 1 17.5 6.2"/><path d="M17 3v4h4"/><path d="M7 21v-4H3"/></svg>
+              </span>
+              <strong>Automatic Updates</strong>
+            </div>
+            <div class="included-feature">
+              <span class="included-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/><path d="M9 7h6"/></svg>
+              </span>
+              <strong>Mobile Responsive Dashboard</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plan Duration Modal -->
+      <div class="plan-modal-overlay" id="planModal" onclick="closePlanModal(event)">
+        <div class="plan-modal">
+          <h2 class="pm-title" id="pmTitle">Checkout summary for Pro</h2>
+          <p class="pm-sub">Confirm your billing cycle before choosing a payment method.</p>
+
+          <div class="pm-qty-row">
+            <span class="pm-qty-label">License Quantity</span>
+            <div class="pm-qty-controls">
+              <button class="pm-qty-btn" onclick="changeQty(-1)">&#8722;</button>
+              <span class="pm-qty-val" id="pmQty">1</span>
+              <button class="pm-qty-btn" onclick="changeQty(1)">&#43;</button>
+            </div>
+          </div>
+
+          <div class="pm-durations" id="pmDurations">
+            <label class="pm-dur-option">
+              <input type="radio" name="pmDur" value="12" checked>
+              <div class="pm-dur-body">
+                <div class="pm-dur-left">
+                  <span class="pm-dur-months">12 months</span>
+                  <span class="pm-dur-save">SAVE 30%</span>
+                </div>
+                <div class="pm-dur-right">
+                  <span class="pm-dur-orig" id="pmOrig12">$588</span>
+                  <span class="pm-dur-price" id="pmPrice12">$34.30/mo per license</span>
+                </div>
+              </div>
+            </label>
+            <label class="pm-dur-option">
+              <input type="radio" name="pmDur" value="6">
+              <div class="pm-dur-body">
+                <div class="pm-dur-left">
+                  <span class="pm-dur-months">6 months</span>
+                  <span class="pm-dur-save">SAVE 15%</span>
+                </div>
+                <div class="pm-dur-right">
+                  <span class="pm-dur-orig" id="pmOrig6">$294</span>
+                  <span class="pm-dur-price" id="pmPrice6">$41.65/mo per license</span>
+                </div>
+              </div>
+            </label>
+            <label class="pm-dur-option">
+              <input type="radio" name="pmDur" value="1">
+              <div class="pm-dur-body">
+                <div class="pm-dur-left">
+                  <span class="pm-dur-months">1 month</span>
+                  <span class="pm-dur-save">SAVE 67%</span>
+                </div>
+                <div class="pm-dur-right">
+                  <span class="pm-dur-orig" id="pmOrig1">$49</span>
+                  <span class="pm-dur-price" id="pmPrice1">$16.17/mo per license</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <div class="pm-summary">
+            <div class="pm-summary-row"><span>Plan</span><strong id="pmSummaryPlan">Pro</strong></div>
+            <div class="pm-summary-row"><span>Billing</span><strong id="pmSummaryBilling">1 Year</strong></div>
+            <div class="pm-summary-row"><span>Original Price</span><span id="pmSummaryOrig">$588.00</span></div>
+            <div class="pm-summary-row"><span>Discount</span><span id="pmSummaryDiscount">-$176.40</span></div>
+            <div class="pm-summary-row"><span>Tax</span><span>$0.00</span></div>
+            <div class="pm-summary-total-row">
+              <span>Total</span>
+              <strong id="pmTotal">$411.60</strong>
+            </div>
+            <div class="pm-benefits">
+              <span>✓ Instant Activation</span>
+              <span>✓ Cancel Anytime</span>
+              <span>✓ Secure Payment</span>
+            </div>
+          </div>
+
+          <p class="pm-terms">By checking out, you agree with our <a href="#">Terms of Service</a> and confirm that you have read our <a href="#">Privacy Policy</a>. You can cancel recurring payments at any time.</p>
+          <p class="pm-renews" id="pmRenews">Plan renews for $49/mo</p>
+
+          <div class="pm-actions">
+            <button class="pm-cancel" onclick="closePlanModalDirect()">Cancel</button>
+            <button class="pm-checkout" onclick="goToCheckout()">Choose payment method</button>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        var _currentBase = 49;
+        var _currentName = 'Pro';
+        var _qty = 1;
+        var _selectedCheckout = {
+          plan: 'Pro',
+          base: 49,
+          months: 12,
+          discount: 0.30,
+          qty: 1,
+          total: 411.60
+        };
+
+        function openPlanModal(btn) {
+          var card = btn.closest('.plan');
+          _currentBase = parseFloat(card.dataset.basePrice);
+          _currentName = card.dataset.planName;
+          _qty = 1;
+          document.getElementById('pmQty').textContent = 1;
+          document.getElementById('pmTitle').textContent = 'Checkout summary for ' + _currentName;
+          document.querySelector('input[name="pmDur"][value="12"]').checked = true;
+          updateModal();
+          document.getElementById('planModal').classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closePlanModal(e) {
+          if (e.target === document.getElementById('planModal')) closePlanModalDirect();
+        }
+
+        function closePlanModalDirect() {
+          document.getElementById('planModal').classList.remove('active');
+          document.body.style.overflow = '';
+        }
+
+        function changeQty(delta) {
+          _qty = Math.max(1, _qty + delta);
+          document.getElementById('pmQty').textContent = _qty;
+          updateModal();
+        }
+
+        function updateModal() {
+          var durations = [
+            { val: 12, discount: 0.30, label: '1 Year' },
+            { val: 6,  discount: 0.15, label: '6 Months' },
+            { val: 1,  discount: 0.67, label: '1 month' }
+          ];
+
+          durations.forEach(function(d) {
+            var gross   = _currentBase * d.val * _qty;
+            var perMo   = (_currentBase * (1 - d.discount)).toFixed(2);
+            document.getElementById('pmOrig'  + d.val).textContent = '$' + gross.toFixed(2);
+            document.getElementById('pmPrice' + d.val).textContent = '$' + perMo + '/mo per license';
+          });
+
+          var selVal = parseInt(document.querySelector('input[name="pmDur"]:checked').value);
+          var selDiscount = selVal === 12 ? 0.30 : selVal === 6 ? 0.15 : 0.67;
+          var selLabel = selVal === 12 ? '1 Year' : selVal === 6 ? '6 Months' : 'Monthly';
+          var gross = _currentBase * selVal * _qty;
+          var discountAmount = gross * selDiscount;
+          var final = gross - discountAmount;
+
+          document.getElementById('pmSummaryPlan').textContent = _currentName;
+          document.getElementById('pmSummaryBilling').textContent = selLabel;
+          document.getElementById('pmSummaryOrig').textContent  = '$' + gross.toFixed(2);
+          document.getElementById('pmSummaryDiscount').textContent = '-$' + discountAmount.toFixed(2);
+          document.getElementById('pmTotal').textContent = '$' + final.toFixed(2);
+          document.getElementById('pmRenews').textContent = 'Plan renews for $' + _currentBase + '/mo';
+          _selectedCheckout = {
+            plan: _currentName,
+            base: _currentBase,
+            months: selVal,
+            discount: selDiscount,
+            qty: _qty,
+            total: final
+          };
+        }
+
+        function goToCheckout() {
+          var params = new URLSearchParams({
+            plan: _selectedCheckout.plan,
+            base: _selectedCheckout.base,
+            months: _selectedCheckout.months,
+            discount: _selectedCheckout.discount,
+            qty: _selectedCheckout.qty,
+            total: _selectedCheckout.total.toFixed(2)
+          });
+          window.location.href = 'checkout.html?' + params.toString();
+        }
+
+        document.addEventListener('change', function(e) {
+          if (e.target && e.target.name === 'pmDur') updateModal();
+        });
+
+        // Billing Toggle Logic
+        (function() {
+          var BASE_PRICES = { 'plan-basic': 19, 'plan-pro': 49, 'plan-premium': 99 };
+          var toggleBtns = document.querySelectorAll('.pbt-btn');
+
+          function applyBilling(btn) {
+            var months   = parseInt(btn.dataset.months);
+            var discount = parseFloat(btn.dataset.discount);
+
+            document.querySelectorAll('.plan').forEach(function(card) {
+              var base = parseFloat(card.dataset.basePrice);
+              var discounted = base * (1 - discount);
+              var origAmt = card.querySelector('.plan-orig-amount');
+              var priceAmt = card.querySelector('.price-amount');
+              var renewNote = card.querySelector('.plan-renew-note');
+              var saveBadge = card.querySelector('.save-badge');
+
+              if (priceAmt) priceAmt.classList.add('is-updating');
+              window.setTimeout(function() {
+                if (origAmt) origAmt.textContent = '$' + base.toFixed(0);
+                if (priceAmt) {
+                  priceAmt.textContent = '$' + discounted.toFixed(2);
+                  priceAmt.classList.remove('is-updating');
+                }
+                if (renewNote) renewNote.textContent = '$' + base + '/mo when you renew';
+
+                if (discount > 0) {
+                  if (saveBadge) saveBadge.textContent = 'Save ' + Math.round(discount * 100) + '%';
+                  if (origAmt) origAmt.parentElement.style.visibility = '';
+                } else {
+                  if (saveBadge) saveBadge.textContent = '';
+                  if (origAmt) origAmt.parentElement.style.visibility = 'hidden';
+                }
+              }, 120);
+            });
+          }
+
+          toggleBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              toggleBtns.forEach(function(b) { b.classList.remove('pbt-btn--active'); });
+              btn.classList.add('pbt-btn--active');
+              applyBilling(btn);
+            });
+          });
+          applyBilling(document.querySelector('.pbt-btn--active'));
+        })();
+
+        (function() {
+          var pricing = document.getElementById('pricing');
+          var links = document.querySelectorAll('.plan-see-all');
+
+          function updateFeatureLinks() {
+            var expanded = pricing.classList.contains('features-expanded');
+            links.forEach(function(link) {
+              link.innerHTML = expanded
+                ? 'Show less features <i class="fa-solid fa-chevron-up"></i>'
+                : 'See all features <i class="fa-solid fa-chevron-right"></i>';
+            });
+          }
+
+          links.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+              e.preventDefault();
+              var cards = pricing.querySelector('.pricing-showcase');
+              var cardsTop = cards ? cards.getBoundingClientRect().top : 0;
+
+              pricing.classList.toggle('features-expanded');
+              updateFeatureLinks();
+
+              if (cards) {
+                window.requestAnimationFrame(function() {
+                  var newCardsTop = cards.getBoundingClientRect().top;
+                  window.scrollBy({
+                    top: newCardsTop - cardsTop,
+                    left: 0,
+                    behavior: 'auto'
+                  });
+                });
+              }
+            });
+          });
+
+          updateFeatureLinks();
+        })();
+      </script>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Secure & Encrypted • 99.9% Uptime • Trusted by traders worldwide</div>
+    </footer>
+  </div>
+
+  <script src="assets/js/theme.js"></script>
+</body>
+</html>

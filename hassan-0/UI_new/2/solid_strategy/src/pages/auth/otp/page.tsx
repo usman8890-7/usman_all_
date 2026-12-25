@@ -1,0 +1,325 @@
+import { useState, type FormEvent, useRef, useEffect, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+
+function FloatingOrbs() {
+  return (
+    <>
+      <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full blur-[120px] pointer-events-none animate-float-line-1"
+        style={{ background: 'oklch(var(--primary-500)/0.04)' }} />
+      <div className="absolute bottom-[-15%] left-[-10%] w-[450px] h-[450px] rounded-full blur-[120px] pointer-events-none animate-float-line-2"
+        style={{ background: 'oklch(var(--accent-500)/0.03)' }} />
+    </>
+  );
+}
+
+type OtpMethod = 'email' | 'whatsapp' | 'sms';
+
+function getMethodIcon(method: OtpMethod): string {
+  if (method === 'whatsapp') return 'ri-whatsapp-line';
+  if (method === 'sms') return 'ri-smartphone-line';
+  return 'ri-mail-line';
+}
+
+function getMethodLabel(method: OtpMethod): string {
+  if (method === 'whatsapp') return 'WhatsApp';
+  if (method === 'sms') return 'SMS';
+  return 'Email';
+}
+
+function getMethodDescription(method: OtpMethod): string {
+  if (method === 'whatsapp') return 'We sent a 6-digit verification code to your WhatsApp';
+  if (method === 'sms') return 'We sent a 6-digit verification code via SMS to';
+  return 'We sent a 6-digit code to';
+}
+
+export default function OTPPage() {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const destination = searchParams.get('destination') || 'your email';
+  const mode = searchParams.get('mode') || 'verify';
+  const method = (searchParams.get('method') || 'email') as OtpMethod;
+
+  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [verified, setVerified] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  const isPhoneMethod = method === 'whatsapp' || method === 'sms';
+  const methodLabel = getMethodLabel(method);
+  const methodIcon = getMethodIcon(method);
+  const methodDesc = getMethodDescription(method);
+
+  useEffect(() => {
+    if (resendCooldown > 0) {
+      const timer = setTimeout(() => setResendCooldown((c) => c - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [resendCooldown]);
+
+  useEffect(() => { inputRefs.current[0]?.focus(); }, []);
+
+  const handleInput = (index: number, value: string) => {
+    if (!/^\d*$/.test(value)) return;
+    const newOtp = [...otp];
+    newOtp[index] = value.slice(-1);
+    setOtp(newOtp);
+    setError('');
+    if (value && index < 5) inputRefs.current[index + 1]?.focus();
+  };
+
+  const handleKeyDown = (index: number, e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Backspace' && !otp[index] && index > 0) inputRefs.current[index - 1]?.focus();
+    if (e.key === 'ArrowLeft' && index > 0) { e.preventDefault(); inputRefs.current[index - 1]?.focus(); }
+    if (e.key === 'ArrowRight' && index < 5) { e.preventDefault(); inputRefs.current[index + 1]?.focus(); }
+  };
+
+  const handlePaste = (e: React.ClipboardEvent) => {
+    e.preventDefault();
+    const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+    if (!pasted) return;
+    const newOtp = [...otp];
+    for (let i = 0; i < 6; i++) newOtp[i] = pasted[i] || '';
+    setOtp(newOtp);
+    inputRefs.current[Math.min(pasted.length, 5)]?.focus();
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setError('');
+    const code = otp.join('');
+    if (code.length < 6) { setError('Please enter all 6 digits.'); return; }
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      if (code === '123456') setVerified(true);
+      else setError('Invalid code. Please check and try again.');
+    }, 1500);
+  };
+
+  const handleResend = () => {
+    if (resendCooldown > 0) return;
+    setResendCooldown(30);
+    setError('');
+  };
+
+  const isComplete = otp.every((d) => d !== '');
+  const redirectPath = mode === 'reset' ? '/auth/reset-password' : '/app/dashboard';
+
+  return (
+    <div className="min-h-screen flex relative overflow-hidden" style={{ background: 'oklch(var(--background-50))' }}>
+      <FloatingOrbs />
+
+      {/* Left: Branding */}
+      <div className="hidden lg:flex flex-col justify-between w-[44%] shrink-0 p-12 xl:p-16 relative z-10"
+        style={{ borderRight: '1px solid oklch(var(--background-200)/0.3)' }}>
+        <div>
+          <Link to="/" className="inline-flex items-center gap-2.5 group mb-16">
+            <div className="w-10 h-10 rounded-xl bg-primary-500 flex items-center justify-center relative overflow-hidden transition-all duration-300 group-hover:scale-105">
+              <span className="absolute inset-0 bg-gradient-to-br from-white/25 via-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <span className="relative z-10 text-white font-black text-xl leading-none" style={{ fontFamily: 'var(--font-heading)' }}>S</span>
+            </div>
+            <span className="text-[18px] font-bold tracking-tight font-heading text-foreground-50">
+              Solid <span className="text-primary-400">Strategy</span>
+            </span>
+          </Link>
+
+          <div className="max-w-[420px]">
+            <h1 className="text-[44px] xl:text-[52px] font-bold leading-[1.08] mb-6 tracking-tight font-heading text-foreground-50">
+              Verify your<br />
+              <span className="gradient-text-primary">identity.</span>
+            </h1>
+            <p className="text-[15px] leading-relaxed text-foreground-400 max-w-[380px] mb-10">
+              We sent a 6-digit verification code to <strong className="text-foreground-300">{destination}</strong> via {methodLabel}. Enter it below to continue.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 p-4 rounded-2xl"
+              style={{ background: 'oklch(var(--background-100)/0.6)', border: '1px solid oklch(var(--background-200)/0.3)' }}>
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: isPhoneMethod ? 'oklch(var(--accent-500)/0.08)' : 'oklch(var(--primary-500)/0.08)' }}>
+                <i className={`${methodIcon} text-sm ${isPhoneMethod ? 'text-accent-400' : 'text-primary-400'}`} />
+              </div>
+              <div>
+                <div className="text-[12px] font-semibold text-foreground-300">Code sent via {methodLabel}</div>
+                <div className="text-[13px] text-foreground-400 truncate max-w-[240px]">{destination}</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 p-4 rounded-2xl"
+              style={{ background: 'oklch(var(--background-100)/0.6)', border: '1px solid oklch(var(--background-200)/0.3)' }}>
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: 'oklch(var(--secondary-500)/0.08)' }}>
+                <i className="ri-timer-line text-sm text-secondary-400" />
+              </div>
+              <div>
+                <div className="text-[12px] font-semibold text-foreground-300">Expires in</div>
+                <div className="text-[13px] text-foreground-400">15 minutes</div>
+              </div>
+            </div>
+            {isPhoneMethod && (
+              <div className="flex items-center gap-3 p-4 rounded-2xl"
+                style={{ background: 'oklch(var(--accent-500)/0.04)', border: '1px solid oklch(var(--accent-500)/0.1)' }}>
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ background: 'oklch(var(--accent-500)/0.08)' }}>
+                  <i className="ri-shield-check-line text-sm text-accent-400" />
+                </div>
+                <div>
+                  <div className="text-[12px] font-semibold text-foreground-300">Secure {methodLabel} OTP</div>
+                  <div className="text-[11px] text-foreground-500">End-to-end encrypted. Your number is never shared.</div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 p-4 rounded-2xl"
+          style={{ background: 'oklch(var(--background-100)/0.6)', border: '1px solid oklch(var(--background-200)/0.3)' }}>
+          <i className="ri-lightbulb-line text-base text-foreground-500" />
+          <p className="text-[12px] text-foreground-500">
+            <strong className="text-foreground-300">Pro tip:</strong> You can paste the entire code at once.
+          </p>
+        </div>
+      </div>
+
+      {/* Right: Form */}
+      <div className="flex-1 flex items-center justify-center px-6 py-12 lg:px-16 relative z-10">
+        <div className="w-full max-w-[400px]">
+          <div className="lg:hidden text-center mb-10">
+            <Link to="/" className="inline-flex items-center gap-2.5 mb-8">
+              <div className="w-9 h-9 rounded-xl bg-primary-500 flex items-center justify-center relative overflow-hidden">
+                <span className="relative z-10 text-white font-black text-lg leading-none" style={{ fontFamily: 'var(--font-heading)' }}>S</span>
+              </div>
+              <span className="text-[16px] font-bold font-heading text-foreground-50">Solid <span className="text-primary-400">Strategy</span></span>
+            </Link>
+          </div>
+
+          {verified ? (
+            <div className="text-center animate-scale-in">
+              <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6"
+                style={{ background: 'oklch(var(--accent-500)/0.08)' }}>
+                <i className="ri-check-double-fill text-2xl text-accent-400" />
+              </div>
+              <h2 className="text-[28px] font-bold mb-3 tracking-tight font-heading text-foreground-50">Verified!</h2>
+              <p className="text-[14px] leading-relaxed mb-8 text-foreground-400">
+                {mode === 'reset'
+                  ? 'Identity confirmed. You can now set a new password.'
+                  : 'Your account is ready. Welcome to Solid Strategy.'}
+              </p>
+              <Link to={redirectPath}
+                className="w-full py-3 text-[14px] font-semibold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap"
+                style={{ background: 'oklch(var(--primary-500))', color: '#fff' }}>
+                {mode === 'reset' ? (
+                  <>Set new password <i className="ri-arrow-right-line" /></>
+                ) : (
+                  <>Go to dashboard <i className="ri-arrow-right-line" /></>
+                )}
+              </Link>
+            </div>
+          ) : (
+            <>
+              <div className="mb-9">
+                <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5"
+                  style={{ background: isPhoneMethod ? 'oklch(var(--accent-500)/0.08)' : 'oklch(var(--primary-500)/0.08)' }}>
+                  <i className={`${methodIcon} text-xl ${isPhoneMethod ? 'text-accent-400' : 'text-primary-400'}`} />
+                </div>
+                <h2 className="text-[32px] font-bold mb-2 tracking-tight font-heading text-foreground-50">
+                  {isPhoneMethod ? 'Check your phone' : 'Check your inbox'}
+                </h2>
+                <p className="text-[14px] text-foreground-400">
+                  {methodDesc}{' '}
+                  <span className="font-semibold text-foreground-300">
+                    {isPhoneMethod ? destination : destination}
+                  </span>
+                </p>
+                {isPhoneMethod && (
+                  <p className="text-[11px] text-foreground-500 mt-2">
+                    Open {methodLabel} on your phone to find the 6-digit code
+                  </p>
+                )}
+              </div>
+
+              {error && (
+                <div className="mb-5 p-3.5 rounded-xl flex items-start gap-3 text-[13px] animate-slide-up"
+                  style={{ background: 'oklch(var(--danger-500)/0.06)', border: '1px solid oklch(var(--danger-500)/0.12)', color: 'oklch(var(--danger-400))' }}>
+                  <i className="ri-error-warning-line text-base shrink-0 mt-px" />
+                  <span className="leading-relaxed">{error}</span>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} onPaste={handlePaste}>
+                <div className="flex justify-center gap-3 mb-6">
+                  {otp.map((digit, i) => (
+                    <input
+                      key={i}
+                      ref={(el) => { inputRefs.current[i] = el; }}
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      maxLength={1}
+                      value={digit}
+                      onChange={(e) => handleInput(i, e.target.value)}
+                      onKeyDown={(e) => handleKeyDown(i, e)}
+                      className="w-[52px] h-[60px] text-center text-[20px] font-bold font-heading rounded-xl transition-all duration-200 outline-none"
+                      style={{
+                        background: 'oklch(var(--background-100))',
+                        border: `1.5px solid ${digit ? 'oklch(var(--primary-500)/0.5)' : 'oklch(var(--background-200)/0.5)'}`,
+                        color: 'oklch(var(--foreground-50))',
+                        boxShadow: digit ? '0 0 0 3px oklch(var(--primary-500)/0.08)' : 'none',
+                      }}
+                      onFocus={(e) => { e.currentTarget.style.borderColor = 'oklch(var(--primary-500)/0.5)'; e.currentTarget.style.boxShadow = '0 0 0 3px oklch(var(--primary-500)/0.08)'; }}
+                      onBlur={(e) => { if (!digit) { e.currentTarget.style.borderColor = 'oklch(var(--background-200)/0.5)'; e.currentTarget.style.boxShadow = 'none'; } }}
+                      aria-label={`Digit ${i + 1}`}
+                    />
+                  ))}
+                </div>
+
+                <button type="submit" disabled={loading || !isComplete}
+                  className="w-full py-3 text-[14px] font-semibold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                  style={{
+                    background: isComplete ? 'oklch(var(--primary-500))' : 'oklch(var(--background-200))',
+                    color: isComplete ? '#fff' : 'oklch(var(--foreground-500))',
+                    opacity: loading ? 0.7 : 1,
+                  }}>
+                  {loading ? (
+                    <><i className="ri-loader-4-line animate-spin" />Verifying...</>
+                  ) : (
+                    <>Verify code <i className="ri-arrow-right-line" /></>
+                  )}
+                </button>
+
+                <div className="text-center mt-6">
+                  {resendCooldown > 0 ? (
+                    <p className="text-[12px] text-foreground-500">
+                      Resend code in <strong className="text-foreground-400">{resendCooldown}s</strong>
+                    </p>
+                  ) : (
+                    <div className="space-y-1">
+                      <button type="button" onClick={handleResend}
+                        className="text-[12px] text-primary-400 hover:text-primary-300 font-medium transition-colors cursor-pointer inline-flex items-center gap-1">
+                        <i className="ri-refresh-line" /> Resend code
+                      </button>
+                      {isPhoneMethod && (
+                        <p className="text-[10px] text-foreground-500">
+                          Didn&apos;t receive it? Make sure your number is correct and has {methodLabel} active.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </form>
+            </>
+          )}
+
+          <p className="text-center text-[13px] mt-8 text-foreground-500">
+            <Link to="/auth/login" className="text-foreground-400 hover:text-foreground-300 font-medium transition-colors inline-flex items-center gap-1.5">
+              <i className="ri-arrow-left-line text-xs" />
+              Back to sign in
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

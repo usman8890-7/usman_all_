@@ -1,0 +1,85 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Environment / Secrets ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Databases (runtime files — never commit live data) ────────────────────────
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+smc_trading.db
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+otp_log.txt
+app.log
+worker.log
+
+# ── Node / Next.js ────────────────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# ── Build artifacts ────────────────────────────────────────────────────────────
+build/
+*.egg-info/
+dist/
+*.egg
+MANIFEST
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ── Distribution / Deploy ─────────────────────────────────────────────────────
+deploy.zip
+*.pem
+vps_key.pem
+
+# ── Test/coverage ─────────────────────────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+.pytest_tmp/
+
+# ── Data Caches (never commit downloaded candle data) ─────────────────────────
+data/*.json
+data/*.pkl
+data/raw/*.csv
+data/cache/
+
+# ── Agent Brain / Temp ────────────────────────────────────────────────────────
+brain/
+dashboard/brain/
+tmp/
+

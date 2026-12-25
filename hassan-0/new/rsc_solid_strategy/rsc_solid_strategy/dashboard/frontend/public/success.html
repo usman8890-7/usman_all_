@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Activated - Solid Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <div class="page success-page">
+      <nav class="nav">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+          <a class="logo" href="/">
+            <img class="logo-image" src="/assets/images/solid_strategy.png" alt="Solid Strategy logo">
+            <span>SOLID STRATEGY<small>THE MARKET HOOD</small></span>
+          </a>
+          <div class="nav-links">
+            <a href="/#features"><i class="fa-solid fa-table-cells-large"></i> Features</a>
+            <a href="/#pricing-cards"><i class="fa-solid fa-tags"></i> Pricing</a>
+            <a href="/auth/login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a class="btn btn-primary" href="/auth/signup"><i class="fa-solid fa-rocket"></i> Get Started</a>
+          </div>
+        </div>
+
+      <main class="container success-main">
+        <section class="success-card">
+          <div class="success-animation" aria-hidden="true">
+            <span>✓</span>
+          </div>
+          <h1><i class="fa-solid fa-circle-check"></i> Subscription Activated Successfully</h1>
+          <p>Your Solid Strategy workspace is ready. Your bots, backtests, and risk tools are now available.</p>
+          <div class="success-summary">
+            <div><span><i class="fa-solid fa-layer-group"></i> Plan</span><strong id="successPlan">Pro Plan</strong></div>
+            <div><span><i class="fa-solid fa-calendar-check"></i> Subscription Start</span><strong>Today</strong></div>
+            <div><span><i class="fa-solid fa-calendar-days"></i> Subscription End</span><strong id="successEnd">After Billing Cycle</strong></div>
+          </div>
+          <a class="btn btn-primary success-button" href="/dashboard"><i class="fa-solid fa-gauge-high"></i> Go To Dashboard</a>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/js/theme.js?v=2"></script>
+    <script>
+      (function() {
+        var params = new URLSearchParams(window.location.search);
+        var plan = params.get('plan') || 'Pro';
+        var months = parseInt(params.get('months') || '12', 10);
+        document.getElementById('successPlan').textContent = plan + ' Plan';
+        document.getElementById('successEnd').textContent = months === 12 ? 'After 1 Year' : months === 6 ? 'After 6 Months' : 'After 1 Month';
+      })();
+    </script>
+  </body>
+</html>

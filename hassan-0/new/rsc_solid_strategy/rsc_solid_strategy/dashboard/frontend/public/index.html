@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page - Solid Strategy</title>
+  <script>
+    (function () {
+      const savedAccent = localStorage.getItem('ss_accent') || 'green';
+      const savedMode = localStorage.getItem('ss_mode') || 'light';
+      document.documentElement.dataset.accent = savedAccent;
+      document.documentElement.dataset.mode = savedMode;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="/assets/images/solid_strategy.png">
+  <link rel="preload" as="image" href="/assets/images/green-dashboard.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/images/mobile_bg-removebg-preview.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    #site-preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #070b14;
+      z-index: 9999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
+    }
+    #site-preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .preloader-logo-img {
+      height: 52px;
+      width: auto;
+      animation: preloaderPulse 1.2s ease-in-out infinite alternate;
+    }
+    .preloader-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .preloader-title span {
+      color: #1C9770;
+    }
+    .preloader-title small {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .preloader-bar-bg {
+      width: 120px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .preloader-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #1C9770, #22B887, #F97316);
+      animation: preloaderSlide 1.1s ease-in-out infinite;
+    }
+    @keyframes preloaderPulse {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 10px rgba(28, 151, 112, 0.5)); }
+    }
+    @keyframes preloaderSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="site-preloader">
+    <div class="preloader-box">
+      <img src="/assets/images/solid_strategy.png" alt="Solid Strategy Logo" class="preloader-logo-img">
+      <div class="preloader-title">
+        SOLID <span>STRATEGY</span>
+        <small>THE MARKET HOOD</small>
+      </div>
+      <div class="preloader-bar-bg">
+        <div class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+    <nav class="nav">
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+        <a class="logo" href="/">
+          <img class="logo-image" src="/assets/images/solid_strategy.png" alt="Solid Strategy logo">
+          <span>SOLID STRATEGY<small>THE MARKET HOOD</small></span>
+        </a>
+        <div class="nav-links">
+          <a href="#pricing-cards"><i class="fa-solid fa-tags"></i> Pricing</a>
+          <a href="/auth/login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+          <a class="btn btn-primary" href="/auth/signup"><i class="fa-solid fa-rocket"></i> Get Started</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <section id="dashboard" class="hero">
+        <div class="hero-copy">
+          <h1 data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="1000">Automated <span
+              class="hero-crypto-wrap"><span class="trade-orb trade-orb--heading-trend" aria-hidden="true"><i
+                  class="fa-solid fa-arrow-trend-up"></i></span><span
+                class="text-orange">Crypto</span></span><br>Trading Platform</h1>
+          <p class="lead" data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="1200">As the #1 automated trading platform, backtest
+            strategies, deploy automated trading bots, monitor live positions, and manage risk in one powerful dashboard built for every market condition.</p>
+
+          <div class="stats" data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="1600">
+            <div class="stat" data-reveal-child><span class="stat-icon"><i
+                  class="fa-solid fa-users"></i></span><b>10K+</b><span>Traders</span></div>
+            <div class="stat" data-reveal-child><span class="stat-icon"><i
+                  class="fa-solid fa-chart-simple"></i></span><b>$15M+</b><span>Trade Volume</span></div>
+            <div class="stat" data-reveal-child><span class="stat-icon"><i
+                  class="fa-solid fa-shield-halved"></i></span><b>99.9%</b><span>Uptime</span></div>
+            <div class="stat" data-reveal-child><span class="stat-icon"><i
+                  class="fa-solid fa-headset"></i></span><b>24/7</b><span>Support</span></div>
+          </div>
+
+          <div class="hero-actions" data-reveal="slide-left" data-reveal-duration="1000" data-reveal-delay="1400">
+            <a class="btn btn-purple" href="/auth/signup"><i class="fa-solid fa-play"></i> Start Trading</a>
+            <a class="btn btn-orange" href="#pricing-cards">View Pricing <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+        </div>
+
+        <div class="market-decor market-decor--hero-left" aria-hidden="true">
+          <span class="market-token market-token--left-shib"><i class="fa-solid fa-paw"></i></span>
+          <span class="market-token market-token--left-uni"><i class="fa-solid fa-horse-head"></i></span>
+          <span class="market-token market-token--left-apt"><i class="fa-solid fa-cube"></i></span>
+          <span class="market-token market-token--left-arb"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="market-mini-icon market-mini-icon--left-chain"><i class="fa-solid fa-cubes"></i></span>
+          <span class="market-mini-icon market-mini-icon--left-market"><i class="fa-solid fa-chart-area"></i></span>
+        </div>
+
+        <div class="laptop dashboard-image-frame" data-reveal="zoom-in" data-reveal-duration="1200"
+          data-reveal-delay="900">
+          <picture>
+            <source media="(max-width: 560px)" type="image/webp" srcset="assets/images/mobile_bg-removebg-preview.webp">
+            <source media="(max-width: 560px)" srcset="assets/images/mobile_bg-removebg-preview.png">
+            <source type="image/webp" srcset="assets/images/green-dashboard.webp">
+            <img src="/assets/images/green-dashboard.png" alt="Solid Strategy trading dashboard preview" fetchpriority="high" decoding="async">
+          </picture>
+          <div class="live-market-icons" aria-label="Live crypto markets">
+            <span class="live-coin live-coin--btc" aria-label="Bitcoin"><i class="fa-brands fa-bitcoin"></i></span>
+            <span class="live-coin live-coin--crypto" aria-label="Crypto"><i class="fa-solid fa-coins"></i></span>
+            <span class="live-coin live-coin--eth-blue" aria-label="Ethereum"><i
+                class="fa-brands fa-ethereum"></i></span>
+            <span class="trade-orb trade-orb--bot"><i class="fa-solid fa-robot"></i></span>
+            <span class="trade-orb trade-orb--trend"><i class="fa-solid fa-arrow-trend-up"></i></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="pre-feature-market-icons" aria-hidden="true">
+        <span class="market-token market-token--pre-xlm"><i class="fa-solid fa-star"></i></span>
+        <span class="market-token market-token--pre-algo"><i class="fa-solid fa-wave-square"></i></span>
+        <span class="market-token market-token--pre-sui"><i class="fa-solid fa-droplet"></i></span>
+        <span class="market-token market-token--pre-op"><i class="fa-solid fa-circle-up"></i></span>
+        <span class="market-mini-icon market-mini-icon--pre-analytics"><i
+            class="fa-solid fa-magnifying-glass-chart"></i></span>
+      </div>
+
+      <section class="feature-section-head" aria-labelledby="feature-section-title" data-reveal="fade-up"
+        data-reveal-duration="1000">
+        <h2 id="feature-section-title">Powerful Trading <span class="text-orange">Features</span></h2>
+        <p>Everything you need to test, manage, and improve every strategy.</p>
+        <div class="feature-title-accent" aria-hidden="true"><span></span></div>
+        <div class="section-trade-icons section-trade-icons--features" aria-hidden="true">
+          <span class="trade-orb trade-orb--feature-left"><i class="fa-solid fa-chart-line"></i></span>
+          <span class="trade-orb trade-orb--feature-right"><i class="fa-solid fa-coins"></i></span>
+        </div>
+      </section>
+
+      <div class="features-wrapper">
+        <div class="market-decor market-decor--features" aria-hidden="true">
+          <span class="market-token market-token--feature-link"><i class="fa-solid fa-link"></i></span>
+          <span class="market-token market-token--feature-dot"><i class="fa-solid fa-circle-dot"></i></span>
+          <span class="market-token market-token--feature-avax"><i class="fa-solid fa-mountain"></i></span>
+          <span class="market-token market-token--feature-matic"><i class="fa-solid fa-cubes"></i></span>
+          <span class="market-token market-token--feature-bnb"><i class="fa-solid fa-gem"></i></span>
+          <span class="market-token market-token--feature-ada"><i class="fa-solid fa-circle-nodes"></i></span>
+          <span class="market-token market-token--feature-ltc"><i class="fa-solid fa-coins"></i></span>
+          <span class="market-mini-icon market-mini-icon--feature-candle"><i
+              class="fa-solid fa-chart-column"></i></span>
+          <span class="market-mini-icon market-mini-icon--feature-ai"><i class="fa-solid fa-brain"></i></span>
+        </div>
+        <button class="feature-nav prev" id="slide-left" type="button" aria-label="Previous feature"><i
+            class="fa-solid fa-chevron-left"></i></button>
+        <div class="features-container">
+          <section id="features" class="features">
+            <div class="feature-card">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_light/24-7%20Trading.png"
+                  alt="24/7 Trading">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/24-7%20Trading.png"
+                  alt="24/7 Trading">
+              </div>
+              <div class="feature-copy">
+                <h4>24/7 Trading</h4>
+                <span>Keep strategies active all the time</span>
+              </div>
+            </div>
+            <div class="feature-card card-orange">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light"
+                  src="/assets/images/feature_light/Manage_Loss_and_Profit.png"
+                  alt="Manage Loss and Profit percentage">
+                <img class="feature-img feature-img--dark"
+                  src="/assets/images/features/Manage_Loss_and_Profit.png"
+                  alt="Manage Loss and Profit percentage">
+              </div>
+              <div class="feature-copy">
+                <h4>Manage Loss & Profit %</h4>
+                <span>Control profit and loss thresholds</span>
+              </div>
+            </div>
+            <div class="feature-card card-purple">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light"
+                  src="/assets/images/feature_light/Auto%20Position%20Close.png" alt="Auto Position Close">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Auto%20Position%20Close.png"
+                  alt="Auto Position Close">
+              </div>
+              <div class="feature-copy">
+                <h4>Auto Position Close</h4>
+                <span>Exit trades automatically by rules</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_light/Multi-Coin%20supported.png"
+                  alt="Multi-Coin Supported">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Multi-Coin%20supported.png"
+                  alt="Multi-Coin Supported">
+              </div>
+              <div class="feature-copy">
+                <h4>Multi-Coin Supported</h4>
+                <span>Run strategies across many coins</span>
+              </div>
+            </div>
+            <div class="feature-card card-orange">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light"
+                  src="/assets/images/feature_light/Long_Short_Simulation.png" alt="Long and Short Simulation">
+                <img class="feature-img feature-img--dark"
+                  src="/assets/images/features/Long_Short_Simulation.png" alt="Long and Short Simulation">
+              </div>
+              <div class="feature-copy">
+                <h4>Long & Short Simulation</h4>
+                <span>Test both market directions</span>
+              </div>
+            </div>
+            <div class="feature-card card-purple">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light"
+                  src="/assets/images/feature_light/Date%20Range%20Selection.png" alt="Date Range Selection">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Date%20Range%20Selection.png"
+                  alt="Date Range Selection">
+              </div>
+              <div class="feature-copy">
+                <h4>Date Range Selection</h4>
+                <span>Analyze custom trading periods</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_light/Multiple%20Timeframes.png"
+                  alt="Multiple Timeframes">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Multiple%20Timeframes.png"
+                  alt="Multiple Timeframes">
+              </div>
+              <div class="feature-copy">
+                <h4>Multiple Timeframes</h4>
+                <span>Compare results across intervals</span>
+              </div>
+            </div>
+            <div class="feature-card card-orange">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light"
+                  src="/assets/images/feature_light/Profit_Loss_Results.png" alt="Profit and Loss Results">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Profit_Loss_Results.png"
+                  alt="Profit and Loss Results">
+              </div>
+              <div class="feature-copy">
+                <h4>Profit/Loss Results</h4>
+                <span>Review clear trade outcomes</span>
+              </div>
+            </div>
+            <div class="feature-card card-purple">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light"
+                  src="/assets/images/feature_light/Fixed%20Risk%20Per%20Trade.png" alt="Fixed Risk Per Trade">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Fixed%20Risk%20Per%20Trade.png"
+                  alt="Fixed Risk Per Trade">
+              </div>
+              <div class="feature-copy">
+                <h4>Fixed Risk Per Trade</h4>
+                <span>Use consistent risk sizing</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_light/Risk_Reward_Ratio.png"
+                  alt="Risk Reward Ratio">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Risk_Reward_Ratio.png"
+                  alt="Risk Reward Ratio">
+              </div>
+              <div class="feature-copy">
+                <h4>Risk/Reward Ratio</h4>
+                <span>Measure setup quality quickly</span>
+              </div>
+            </div>
+            <div class="feature-card card-orange">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_light/Trade%20History.png"
+                  alt="Trade History">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Trade%20History.png"
+                  alt="Trade History">
+              </div>
+              <div class="feature-copy">
+                <h4>Trade History</h4>
+                <span>Track every executed signal</span>
+              </div>
+            </div>
+            <div class="feature-card card-purple">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_light/PnL%20Chart.png"
+                  alt="PnL Chart">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/PnL%20Chart.png" alt="PnL Chart">
+              </div>
+              <div class="feature-copy">
+                <h4>PnL Chart</h4>
+                <span>Visualize account performance</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light"
+                  src="/assets/images/feature_light/Coin-wise%20Performance.png" alt="Coin-wise Performance">
+                <img class="feature-img feature-img--dark" src="/assets/images/features/Coin-wise%20Performance.png"
+                  alt="Coin-wise Performance">
+              </div>
+              <div class="feature-copy">
+                <h4>Coin-wise Performance</h4>
+                <span>See which coins perform best</span>
+              </div>
+            </div>
+            <div class="feature-card card-orange">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_new_card/live%20Trading.png"
+                  alt="Live Trading">
+                <img class="feature-img feature-img--dark" src="/assets/images/feature_new_card_dark/live%20Trading.png"
+                  alt="Live Trading">
+              </div>
+              <div class="feature-copy">
+                <h4>Live Trading</h4>
+                <span>Deploy real-time confidence strategies</span>
+              </div>
+            </div>
+            <div class="feature-card card-purple">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_new_card/Demo%20Trading.png"
+                  alt="Demo Trading">
+                <img class="feature-img feature-img--dark" src="/assets/images/feature_new_card_dark/Demo%20Trading.png"
+                  alt="Demo Trading">
+              </div>
+              <div class="feature-copy">
+                <h4>Demo Trading</h4>
+                <span>Practice execution before going live</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_new_card/Backtest%20Trading.png"
+                  alt="Backtest Trading">
+                <img class="feature-img feature-img--dark"
+                  src="/assets/images/feature_new_card_dark/Backtest%20Trading.png" alt="Backtest Trading">
+              </div>
+              <div class="feature-copy">
+                <h4>Backtest Trading</h4>
+                <span>Strategy logic on historical data</span>
+              </div>
+            </div>
+            <div class="feature-card card-orange">
+              <div class="feature-media">
+                <img class="feature-img feature-img--light" src="/assets/images/feature_new_card/Future_and_Spot.png"
+                  alt="Futures and Spot Trading">
+                <img class="feature-img feature-img--dark"
+                  src="/assets/images/feature_new_card_dark/Future_and_Spot.png" alt="Futures and Spot Trading">
+              </div>
+              <div class="feature-copy">
+                <h4>Futures & Spot</h4>
+                <span>Support futures and spot in one flow</span>
+              </div>
+            </div>
+          </section>
+        </div>
+        <button class="feature-nav next" id="slide-right" type="button" aria-label="Next feature"><i
+            class="fa-solid fa-chevron-right"></i></button>
+        <div class="feature-dots" id="feature-dots" aria-label="Feature card navigation"></div>
+      </div>
+
+      <script>
+        const featuresTrack = document.querySelector('.features');
+        const featurePrevButton = document.getElementById('slide-left');
+        const featureNextButton = document.getElementById('slide-right');
+        const featureDots = document.getElementById('feature-dots');
+        const featureSlideDuration = 720;
+        const featureAutoplayDelay = 4000;
+        const featureSlideEasing = 'cubic-bezier(.22,.61,.36,1)';
+        let isFeatureSliding = false;
+        let pendingFeatureDirections = [];
+        let featureSlideTimer = null;
+        let featureAutoplayTimer = null;
+        let featureSlideEndHandler = null;
+
+        function getFeatureCards() {
+          return Array.from(featuresTrack.querySelectorAll('.feature-card'));
+        }
+
+        function getVisibleFeatureCards() {
+          return window.matchMedia('(max-width: 620px)').matches ? 1 : window.matchMedia('(max-width: 900px)').matches ? 3 : 5;
+        }
+
+        function getFeatureStep() {
+          const gap = parseFloat(getComputedStyle(featuresTrack).gap) || 0;
+          return featuresTrack.firstElementChild.offsetWidth + gap;
+        }
+
+        function getActiveFeatureIndex() {
+          const featureCards = getFeatureCards();
+          const featuredPosition = Math.floor(getVisibleFeatureCards() / 2);
+          const activeCard = featureCards.find((card) => card.classList.contains('is-featured')) || featureCards[featuredPosition] || featureCards[0];
+          return Number(activeCard?.dataset.featureIndex || 0);
+        }
+
+        function updateFeatureDots(activeFeatureIndex = getActiveFeatureIndex()) {
+          if (!featureDots) return;
+          featureDots.querySelectorAll('button').forEach((dot, index) => {
+            const isActive = index === activeFeatureIndex;
+            dot.classList.toggle('is-active', isActive);
+            dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+          });
+        }
+
+        function setFeaturedCard(targetCard) {
+          const featureCards = getFeatureCards();
+          const featuredPosition = Math.floor(getVisibleFeatureCards() / 2);
+          const activeIndex = targetCard ? featureCards.indexOf(targetCard) : featuredPosition;
+          featureCards.forEach((card, index) => {
+            card.classList.toggle('is-featured', index === activeIndex);
+            card.classList.toggle('is-feature-prev', index === activeIndex - 1);
+            card.classList.toggle('is-feature-prev-2', index === activeIndex - 2);
+            card.classList.toggle('is-feature-next', index === activeIndex + 1);
+            card.classList.toggle('is-feature-next-2', index === activeIndex + 2);
+          });
+          const activeCard = featureCards[activeIndex] || featureCards[featuredPosition] || featureCards[0];
+          updateFeatureDots(Number(activeCard?.dataset.featureIndex || 0));
+        }
+
+        function setFeatureControlsDisabled(disabled) {
+          featurePrevButton.setAttribute('aria-busy', disabled ? 'true' : 'false');
+          featureNextButton.setAttribute('aria-busy', disabled ? 'true' : 'false');
+          featuresTrack.classList.toggle('is-sliding', disabled);
+        }
+
+        function clearFeatureSlideWatcher() {
+          if (featureSlideEndHandler) {
+            featuresTrack.removeEventListener('transitionend', featureSlideEndHandler);
+            featureSlideEndHandler = null;
+          }
+          if (featureSlideTimer) {
+            clearTimeout(featureSlideTimer);
+            featureSlideTimer = null;
+          }
+        }
+
+        function scheduleFeatureAutoplay() {
+          if (featureAutoplayTimer) clearTimeout(featureAutoplayTimer);
+          featureAutoplayTimer = setTimeout(() => {
+            if (!document.hidden && !isFeatureSliding && pendingFeatureDirections.length === 0) queueFeatureMoves(1);
+            scheduleFeatureAutoplay();
+          }, featureAutoplayDelay);
+        }
+
+        function handleFeatureNav(direction) {
+          queueFeatureMoves(direction);
+          scheduleFeatureAutoplay();
+        }
+
+        function handleFeatureDotNav(targetIndex) {
+          const totalCards = getFeatureCards().length;
+          const currentIndex = getActiveFeatureIndex();
+          const forwardSteps = (targetIndex - currentIndex + totalCards) % totalCards;
+          const backwardSteps = (currentIndex - targetIndex + totalCards) % totalCards;
+          const steps = Math.min(forwardSteps, backwardSteps);
+          if (steps === 0) return;
+
+          queueFeatureMoves(forwardSteps <= backwardSteps ? 1 : -1, steps);
+          scheduleFeatureAutoplay();
+        }
+
+        function queueFeatureMoves(direction, steps = 1) {
+          pendingFeatureDirections = Array.from({ length: steps }, () => direction);
+          if (isFeatureSliding) return;
+
+          const nextDirection = pendingFeatureDirections.shift();
+          if (nextDirection) moveFeatures(nextDirection);
+        }
+
+        function animateFeatureTrack(targetTransform, beforeAnimate) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              if (typeof beforeAnimate === 'function') beforeAnimate();
+              featuresTrack.style.transition = `transform ${featureSlideDuration}ms ${featureSlideEasing}`;
+              featuresTrack.style.transform = targetTransform;
+            });
+          });
+        }
+
+        function finishFeatureSlide(afterMove) {
+          clearFeatureSlideWatcher();
+          if (typeof afterMove === 'function') afterMove();
+          featuresTrack.style.transition = 'none';
+          featuresTrack.style.transform = 'translate3d(0,0,0)';
+          featuresTrack.offsetHeight;
+          setFeaturedCard();
+          isFeatureSliding = false;
+          setFeatureControlsDisabled(false);
+
+          if (pendingFeatureDirections.length) {
+            const queuedDirection = pendingFeatureDirections.shift();
+            requestAnimationFrame(() => moveFeatures(queuedDirection));
+          }
+        }
+
+        function moveFeatures(direction) {
+          const totalCards = getFeatureCards().length;
+          if (direction === 0) {
+            clearFeatureSlideWatcher();
+            isFeatureSliding = false;
+            pendingFeatureDirections = [];
+            featuresTrack.style.transition = 'none';
+            featuresTrack.style.transform = 'translate3d(0,0,0)';
+            setFeaturedCard();
+            setFeatureControlsDisabled(false);
+            return;
+          }
+
+          if (totalCards <= getVisibleFeatureCards()) return;
+
+          if (isFeatureSliding) {
+            pendingFeatureDirections.push(direction);
+            return;
+          }
+
+          isFeatureSliding = true;
+          setFeatureControlsDisabled(true);
+          const step = getFeatureStep();
+          let didFinish = false;
+          const featuredPosition = Math.floor(getVisibleFeatureCards() / 2);
+
+          function watchFeatureSlide(afterMove) {
+            clearFeatureSlideWatcher();
+
+            function completeSlide() {
+              if (didFinish) return;
+              didFinish = true;
+              finishFeatureSlide(afterMove);
+            }
+
+            featureSlideEndHandler = function onFeatureSlideEnd(event) {
+              if (event.target !== featuresTrack || event.propertyName !== 'transform') return;
+              completeSlide();
+            };
+
+            featuresTrack.addEventListener('transitionend', featureSlideEndHandler);
+            featureSlideTimer = setTimeout(completeSlide, featureSlideDuration + 180);
+          }
+
+          if (direction > 0) {
+            featuresTrack.style.transition = 'none';
+            featuresTrack.style.transform = 'translate3d(0,0,0)';
+            featuresTrack.offsetHeight;
+            const nextFeaturedCard = featuresTrack.children[featuredPosition + 1] || featuresTrack.lastElementChild;
+            watchFeatureSlide(() => featuresTrack.appendChild(featuresTrack.firstElementChild));
+            animateFeatureTrack(`translate3d(${-step}px,0,0)`, () => setFeaturedCard(nextFeaturedCard));
+            return;
+          }
+
+          featuresTrack.insertBefore(featuresTrack.lastElementChild, featuresTrack.firstElementChild);
+          featuresTrack.style.transition = 'none';
+          featuresTrack.style.transform = `translate3d(${-step}px,0,0)`;
+          featuresTrack.offsetHeight;
+          const previousFeaturedCard = featuresTrack.children[featuredPosition] || featuresTrack.firstElementChild;
+          watchFeatureSlide();
+          animateFeatureTrack('translate3d(0,0,0)', () => setFeaturedCard(previousFeaturedCard));
+        }
+
+        document.getElementById('slide-left').addEventListener('click', () => handleFeatureNav(-1));
+        document.getElementById('slide-right').addEventListener('click', () => handleFeatureNav(1));
+        window.addEventListener('resize', () => {
+          moveFeatures(0);
+          scheduleFeatureAutoplay();
+        });
+
+        // Touch & Drag Swipe support for features slider
+        let featureTouchStartX = 0;
+        let featureTouchStartY = 0;
+
+        featuresTrack.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length === 0) return;
+          featureTouchStartX = e.touches[0].clientX;
+          featureTouchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        featuresTrack.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || e.changedTouches.length === 0) return;
+          const diffX = e.changedTouches[0].clientX - featureTouchStartX;
+          const diffY = e.changedTouches[0].clientY - featureTouchStartY;
+
+          // If horizontal swipe is dominant and above 30px threshold, slide features
+          if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 30) {
+            if (diffX < 0) {
+              handleFeatureNav(1);
+            } else {
+              handleFeatureNav(-1);
+            }
+          }
+        }, { passive: true });
+
+        let featureMouseDown = false;
+        let featureMouseStartX = 0;
+
+        featuresTrack.addEventListener('mousedown', (e) => {
+          featureMouseDown = true;
+          featureMouseStartX = e.clientX;
+        });
+
+        featuresTrack.addEventListener('mouseleave', () => {
+          featureMouseDown = false;
+        });
+
+        featuresTrack.addEventListener('mouseup', (e) => {
+          if (!featureMouseDown) return;
+          featureMouseDown = false;
+          const diffX = e.clientX - featureMouseStartX;
+          if (Math.abs(diffX) > 40) {
+            if (diffX < 0) {
+              handleFeatureNav(1);
+            } else {
+              handleFeatureNav(-1);
+            }
+          }
+        });
+
+        getFeatureCards().forEach((card, index) => {
+          card.dataset.featureIndex = index;
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Show feature card ${index + 1}`);
+          dot.addEventListener('click', () => handleFeatureDotNav(index));
+          featureDots.appendChild(dot);
+        });
+        moveFeatures(0);
+        scheduleFeatureAutoplay();
+      </script>
+      <section id="pricing" class="home-pricing">
+        <div class="section-trade-icons section-trade-icons--pricing" aria-hidden="true">
+          <span class="trade-orb trade-orb--pricing-left"><i class="fa-solid fa-wallet"></i></span>
+          <span class="trade-orb trade-orb--pricing-right"><i class="fa-solid fa-receipt"></i></span>
+        </div>
+        <div class="market-decor market-decor--pricing" aria-hidden="true">
+          <span class="market-token market-token--pricing-trx"><i class="fa-solid fa-play"></i></span>
+          <span class="market-token market-token--pricing-etc"><i class="fa-brands fa-ethereum"></i></span>
+          <span class="market-token market-token--pricing-atom"><i class="fa-solid fa-atom"></i></span>
+          <span class="market-token market-token--pricing-near"><i class="fa-solid fa-network-wired"></i></span>
+          <span class="market-mini-icon market-mini-icon--pricing-signal"><i class="fa-solid fa-signal"></i></span>
+          <span class="market-mini-icon market-mini-icon--pricing-portfolio"><i
+              class="fa-solid fa-chart-pie"></i></span>
+          <span class="market-mini-icon market-mini-icon--pricing-down"><i
+              class="fa-solid fa-arrow-trend-down"></i></span>
+        </div>
+        <div class="section-head" data-reveal="fade-up" data-reveal-duration="1000">
+          <h2>Simple, Transparent <span class="text-orange">Pricing</span></h2>
+          <p>Choose the perfect plan for your trading journey.</p>
+
+          <!-- Billing Toggle -->
+          <div class="pricing-billing-toggle">
+            <button class="pbt-btn pbt-btn--active" data-months="1" data-discount="0.67">Monthly <span
+                class="pbt-save">Save 67%</span></button>
+            <button class="pbt-btn" data-months="6" data-discount="0.15">6 Months <span class="pbt-save">Save
+                15%</span></button>
+            <button class="pbt-btn" data-months="12" data-discount="0.30">1 Year <span class="pbt-save">Save
+                30%</span></button>
+          </div>
+
+        </div>
+
+        <div id="pricing-cards" class="pricing-grid pricing-showcase">
+
+          <!-- Basic Plan -->
+          <div class="plan" id="plan-basic" data-plan-name="Basic" data-base-price="19" data-reveal="fade-up"
+            data-reveal-duration="1000">
+            <div class="plan-header">
+              <span class="plan-icon"><i class="fa-solid fa-seedling"></i></span>
+              <h3>Basic</h3>
+              <p class="plan-tagline">Perfect for beginners getting<br>started with automated trading.</p>
+              <div class="plan-original-price"><span class="plan-orig-amount">$19</span><span class="save-badge">Save
+                  67%</span></div>
+              <div class="price"><span class="price-amount">$6.27</span><small>/mo</small></div>
+            </div>
+            <button class="btn btn-plan-select" onclick="openPlanModal(this)"><i class="fa-solid fa-circle-check"></i>
+              Select</button>
+            <p class="plan-renew-note">$19/mo when you renew</p>
+            <ul class="list">
+              <li>1 Trading Bot</li>
+              <li>Paper Trading</li>
+              <li>Basic Backtesting</li>
+              <li>Limited Coins</li>
+              <li>Email Support</li>
+              <li class="disabled">Community Access</li>
+              <li class="disabled">Advanced Indicators</li>
+              <li class="disabled">Export CSV</li>
+              <li class="disabled">API Access</li>
+              <li class="disabled">Priority Support</li>
+            </ul>
+            <button class="plan-see-all" type="button">See all features <i
+                class="fa-solid fa-chevron-right"></i></button>
+          </div>
+
+          <!-- Pro Plan (Most Popular) -->
+          <div class="plan popular" id="plan-pro" data-plan-name="Pro" data-base-price="49" data-reveal="fade-up"
+            data-reveal-duration="1000" data-reveal-delay="220">
+            <div class="ribbon">MOST POPULAR</div>
+            <div class="plan-header">
+              <span class="plan-icon"><i class="fa-solid fa-chart-line"></i></span>
+              <h3>Pro</h3>
+              <p class="plan-tagline">For serious traders who want more<br>power and advanced tools.</p>
+              <div class="plan-original-price"><span class="plan-orig-amount">$49</span><span
+                  class="save-badge save-badge--popular">Save 67%</span></div>
+              <div class="price"><span class="price-amount">$16.17</span><small>/mo</small></div>
+            </div>
+            <button class="btn btn-plan-select btn-plan-select--popular" onclick="openPlanModal(this)"><i
+                class="fa-solid fa-bolt"></i> Select</button>
+            <p class="plan-renew-note">$49/mo when you renew</p>
+            <ul class="list">
+              <li>5 Trading Bots</li>
+              <li>Spot Trading</li>
+              <li>Futures Trading</li>
+              <li>Advanced Backtesting</li>
+              <li>Export CSV</li>
+              <li>All Technical Indicators</li>
+              <li>Community Access</li>
+              <li>Priority Support</li>
+              <li class="disabled">Dedicated Support</li>
+            </ul>
+            <button class="plan-see-all" type="button">See all features <i
+                class="fa-solid fa-chevron-right"></i></button>
+          </div>
+
+          <!-- Premium Plan -->
+          <div class="plan" id="plan-premium" data-plan-name="Premium" data-base-price="99" data-reveal="fade-up"
+            data-reveal-duration="1000" data-reveal-delay="440">
+            <div class="plan-header">
+              <span class="plan-icon"><i class="fa-solid fa-gem"></i></span>
+              <h3>Premium</h3>
+              <p class="plan-tagline">For professional traders who need<br>unlimited access and priority.</p>
+              <div class="plan-original-price"><span class="plan-orig-amount">$99</span><span class="save-badge">Save
+                  67%</span></div>
+              <div class="price"><span class="price-amount">$32.67</span><small>/mo</small></div>
+            </div>
+            <button class="btn btn-plan-select" onclick="openPlanModal(this)"><i class="fa-solid fa-crown"></i>
+              Select</button>
+            <p class="plan-renew-note">$99/mo when you renew</p>
+            <ul class="list">
+              <li>Unlimited Trading Bots</li>
+              <li>Futures + Spot Trading</li>
+              <li>Advanced Backtesting</li>
+              <li>Advanced Analytics</li>
+              <li>Export CSV</li>
+              <li>All Technical Indicators</li>
+              <li>API Access</li>
+              <li>Priority Support</li>
+              <li>Dedicated Support</li>
+            </ul>
+            <button class="plan-see-all" type="button">See all features <i
+                class="fa-solid fa-chevron-down"></i></button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Plan Duration Modal -->
+      <div class="plan-modal-overlay" id="planModal" onclick="closePlanModal(event)">
+        <div class="plan-modal">
+          <h2 class="pm-title" id="pmTitle">Checkout summary for Pro</h2>
+          <p class="pm-sub">Confirm your billing cycle before choosing a payment method.</p>
+
+          <div class="pm-qty-row">
+            <span class="pm-qty-label">License Quantity</span>
+            <div class="pm-qty-controls">
+              <button class="pm-qty-btn" onclick="changeQty(-1)">&#8722;</button>
+              <span class="pm-qty-val" id="pmQty">1</span>
+              <button class="pm-qty-btn" onclick="changeQty(1)">&#43;</button>
+            </div>
+          </div>
+
+          <div class="pm-durations" id="pmDurations">
+            <label class="pm-dur-option">
+              <input type="radio" name="pmDur" value="12" checked>
+              <div class="pm-dur-body">
+                <div class="pm-dur-left">
+                  <span class="pm-dur-months"><i class="fa-solid fa-calendar-check"></i> 12 months</span>
+                  <span class="pm-dur-save">SAVE 30%</span>
+                </div>
+                <div class="pm-dur-right">
+                  <span class="pm-dur-orig" id="pmOrig12">$588</span>
+                  <span class="pm-dur-price" id="pmPrice12">$34.30/mo per license</span>
+                </div>
+              </div>
+            </label>
+            <label class="pm-dur-option">
+              <input type="radio" name="pmDur" value="6">
+              <div class="pm-dur-body">
+                <div class="pm-dur-left">
+                  <span class="pm-dur-months"><i class="fa-solid fa-calendar-days"></i> 6 months</span>
+                  <span class="pm-dur-save">SAVE 15%</span>
+                </div>
+                <div class="pm-dur-right">
+                  <span class="pm-dur-orig" id="pmOrig6">$294</span>
+                  <span class="pm-dur-price" id="pmPrice6">$41.65/mo per license</span>
+                </div>
+              </div>
+            </label>
+            <label class="pm-dur-option">
+              <input type="radio" name="pmDur" value="1">
+              <div class="pm-dur-body">
+                <div class="pm-dur-left">
+                  <span class="pm-dur-months"><i class="fa-solid fa-calendar-day"></i> 1 month</span>
+                  <span class="pm-dur-save">SAVE 67%</span>
+                </div>
+                <div class="pm-dur-right">
+                  <span class="pm-dur-orig" id="pmOrig1">$49</span>
+                  <span class="pm-dur-price" id="pmPrice1">$16.17/mo per license</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <div class="pm-summary">
+            <div class="pm-summary-row"><span><i class="fa-solid fa-layer-group"></i> Plan</span><strong
+                id="pmSummaryPlan">Pro</strong></div>
+            <div class="pm-summary-row"><span><i class="fa-solid fa-clock"></i> Billing</span><strong
+                id="pmSummaryBilling">1 Year</strong></div>
+            <div class="pm-summary-row"><span><i class="fa-solid fa-tag"></i> Original Price</span><span
+                id="pmSummaryOrig">$588.00</span></div>
+            <div class="pm-summary-row"><span><i class="fa-solid fa-percent"></i> Discount</span><span
+                id="pmSummaryDiscount">-$176.40</span></div>
+            <div class="pm-summary-row"><span><i class="fa-solid fa-file-invoice"></i> Tax</span><span>$0.00</span>
+            </div>
+            <div class="pm-summary-total-row">
+              <span>Total</span>
+              <strong id="pmTotal">$411.60</strong>
+            </div>
+            <div class="pm-benefits">
+              <span><i class="fa-solid fa-bolt"></i> Instant Activation</span>
+              <span><i class="fa-solid fa-lock"></i> Secure Payment</span>
+            </div>
+          </div>
+
+          <p class="pm-terms">By checking out, you agree with our <a href="#">Terms of Service</a> and confirm that you
+            have read our <a href="#">Privacy Policy</a>. You can cancel recurring payments at any time.</p>
+          <p class="pm-renews" id="pmRenews">Plan renews for $49/mo</p>
+
+          <div class="pm-actions">
+            <button class="pm-cancel" onclick="closePlanModalDirect()">Cancel</button>
+            <button class="pm-checkout" onclick="goToCheckout()"><i class="fa-solid fa-credit-card"></i> Choose payment
+              method</button>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        var _currentBase = 49;
+        var _currentName = 'Pro';
+        var _qty = 1;
+        var _selectedCheckout = {
+          plan: 'Pro',
+          base: 49,
+          months: 12,
+          discount: 0.30,
+          qty: 1,
+          total: 411.60
+        };
+
+        function openPlanModal(btn) {
+          var card = btn.closest('.plan');
+          _currentBase = parseFloat(card.dataset.basePrice);
+          _currentName = card.dataset.planName;
+          _qty = 1;
+          document.getElementById('pmQty').textContent = 1;
+          document.getElementById('pmTitle').textContent = 'Checkout summary for ' + _currentName;
+          document.querySelector('input[name="pmDur"][value="12"]').checked = true;
+          updateModal();
+          document.getElementById('planModal').classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closePlanModal(e) {
+          if (e.target === document.getElementById('planModal')) closePlanModalDirect();
+        }
+
+        function closePlanModalDirect() {
+          document.getElementById('planModal').classList.remove('active');
+          document.body.style.overflow = '';
+        }
+
+        function changeQty(delta) {
+          _qty = Math.max(1, _qty + delta);
+          document.getElementById('pmQty').textContent = _qty;
+          updateModal();
+        }
+
+        function updateModal() {
+          var durations = [
+            { val: 12, discount: 0.30, label: '1 Year' },
+            { val: 6, discount: 0.15, label: '6 Months' },
+            { val: 1, discount: 0.67, label: '1 month' }
+          ];
+
+          durations.forEach(function (d) {
+            var gross = _currentBase * d.val * _qty;
+            var perMo = (_currentBase * (1 - d.discount)).toFixed(2);
+            document.getElementById('pmOrig' + d.val).textContent = '$' + gross.toFixed(2);
+            document.getElementById('pmPrice' + d.val).textContent = '$' + perMo + '/mo per license';
+          });
+
+          var selVal = parseInt(document.querySelector('input[name="pmDur"]:checked').value);
+          var selDiscount = selVal === 12 ? 0.30 : selVal === 6 ? 0.15 : 0.67;
+          var selLabel = selVal === 12 ? '1 Year' : selVal === 6 ? '6 Months' : 'Monthly';
+          var gross = _currentBase * selVal * _qty;
+          var discountAmount = gross * selDiscount;
+          var final = gross - discountAmount;
+
+          document.getElementById('pmSummaryPlan').textContent = _currentName;
+          document.getElementById('pmSummaryBilling').textContent = selLabel;
+          document.getElementById('pmSummaryOrig').textContent = '$' + gross.toFixed(2);
+          document.getElementById('pmSummaryDiscount').textContent = '-$' + discountAmount.toFixed(2);
+          document.getElementById('pmTotal').textContent = '$' + final.toFixed(2);
+          document.getElementById('pmRenews').textContent = 'Plan renews for $' + _currentBase + '/mo';
+          _selectedCheckout = {
+            plan: _currentName,
+            base: _currentBase,
+            months: selVal,
+            discount: selDiscount,
+            qty: _qty,
+            total: final
+          };
+        }
+
+        function goToCheckout() {
+          var params = new URLSearchParams({
+            plan: _selectedCheckout.plan,
+            base: _selectedCheckout.base,
+            months: _selectedCheckout.months,
+            discount: _selectedCheckout.discount,
+            qty: _selectedCheckout.qty,
+            total: _selectedCheckout.total.toFixed(2)
+          });
+          window.location.href = 'checkout.html?' + params.toString();
+        }
+
+        document.addEventListener('change', function (e) {
+          if (e.target && e.target.name === 'pmDur') updateModal();
+        });
+
+        // Billing Toggle Logic
+        (function () {
+          var BASE_PRICES = { 'plan-basic': 19, 'plan-pro': 49, 'plan-premium': 99 };
+          var toggleBtns = document.querySelectorAll('.pbt-btn');
+
+          function applyBilling(btn) {
+            var months = parseInt(btn.dataset.months);
+            var discount = parseFloat(btn.dataset.discount);
+
+            document.querySelectorAll('.plan').forEach(function (card) {
+              var base = parseFloat(card.dataset.basePrice);
+              var discounted = base * (1 - discount);
+              var origAmt = card.querySelector('.plan-orig-amount');
+              var priceAmt = card.querySelector('.price-amount');
+              var renewNote = card.querySelector('.plan-renew-note');
+              var saveBadge = card.querySelector('.save-badge');
+
+              if (priceAmt) priceAmt.classList.add('is-updating');
+              window.setTimeout(function () {
+                if (origAmt) origAmt.textContent = '$' + base.toFixed(0);
+                if (priceAmt) {
+                  priceAmt.textContent = '$' + discounted.toFixed(2);
+                  priceAmt.classList.remove('is-updating');
+                }
+                if (renewNote) renewNote.textContent = '$' + base + '/mo when you renew';
+
+                if (discount > 0) {
+                  if (saveBadge) saveBadge.textContent = 'Save ' + Math.round(discount * 100) + '%';
+                  if (origAmt) origAmt.parentElement.style.visibility = '';
+                } else {
+                  if (saveBadge) saveBadge.textContent = '';
+                  if (origAmt) origAmt.parentElement.style.visibility = 'hidden';
+                }
+              }, 120);
+            });
+          }
+
+          toggleBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              toggleBtns.forEach(function (b) { b.classList.remove('pbt-btn--active'); });
+              btn.classList.add('pbt-btn--active');
+              applyBilling(btn);
+            });
+          });
+          applyBilling(document.querySelector('.pbt-btn--active'));
+        })();
+
+        (function () {
+          var pricing = document.getElementById('pricing');
+          var links = document.querySelectorAll('.plan-see-all');
+
+          function updateFeatureLinks() {
+            var expanded = pricing.classList.contains('features-expanded');
+            links.forEach(function (link) {
+              link.innerHTML = expanded
+                ? 'Show less features <i class="fa-solid fa-chevron-up"></i>'
+                : 'See all features <i class="fa-solid fa-chevron-right"></i>';
+            });
+          }
+
+          links.forEach(function (link) {
+            link.addEventListener('click', function (e) {
+              e.preventDefault();
+              var cards = pricing.querySelector('.pricing-showcase');
+              var cardsTop = cards ? cards.getBoundingClientRect().top : 0;
+
+              pricing.classList.toggle('features-expanded');
+              updateFeatureLinks();
+
+              if (cards) {
+                window.requestAnimationFrame(function () {
+                  var newCardsTop = cards.getBoundingClientRect().top;
+                  window.scrollBy({
+                    top: newCardsTop - cardsTop,
+                    left: 0,
+                    behavior: 'auto'
+                  });
+                });
+              }
+            });
+          });
+
+          updateFeatureLinks();
+        })();
+      </script>
+    </main>
+
+    <div class="section-trade-icons section-trade-icons--pricing-bottom" aria-hidden="true">
+      <span class="trade-orb trade-orb--pricing-bottom-left"><i class="fa-solid fa-chart-pie"></i></span>
+      <span class="trade-orb trade-orb--pricing-bottom-right"><i class="fa-solid fa-money-bill-trend-up"></i></span>
+    </div>
+
+    <footer class="footer footer-reference">
+      <div class="footer-decor" aria-hidden="true">
+        <span class="market-token market-token--footer-sol"><i class="fa-solid fa-bars-staggered"></i></span>
+        <span class="market-token market-token--footer-xrp"><i class="fa-solid fa-xmark"></i></span>
+        <span class="market-token market-token--footer-doge"><i class="fa-solid fa-paw"></i></span>
+        <span class="trade-orb trade-orb--footer-exchange"><i class="fa-solid fa-right-left"></i></span>
+        <span class="trade-orb trade-orb--footer-wallet"><i class="fa-solid fa-wallet"></i></span>
+      </div>
+      <div class="container footer-shell">
+        <div class="footer-newsletter">
+          <div>
+            <h2>Subscribe To Solid Strategy</h2>
+            <p>Trading updates, platform improvements, and risk-management insights.</p>
+          </div>
+          <form class="footer-subscribe" action="#" method="post">
+            <label class="sr-only" for="footer-email">Email address</label>
+            <input id="footer-email" type="email" name="email" placeholder="Enter Email">
+            <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="footer-logo" href="/">
+              <img src="/assets/images/solid_strategy.png" alt="Solid Strategy logo">
+              <span>SOLID STRATEGY<small>THE MARKET HOOD</small></span>
+            </a>
+            <p>Automated crypto trading tools for backtesting, bot deployment, position management, and performance
+              tracking.</p>
+            <div class="footer-social" aria-label="Social links">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <nav class="footer-column" aria-label="Quick links">
+            <h3>Quick Links</h3>
+            <a href="#dashboard"><i class="fa-solid fa-arrow-up-right-from-square"></i> Dashboard</a>
+            <a href="#features"><i class="fa-solid fa-arrow-up-right-from-square"></i> Features</a>
+            <a href="#pricing-cards"><i class="fa-solid fa-arrow-up-right-from-square"></i> Pricing</a>
+            <a href="/auth/login"><i class="fa-solid fa-arrow-up-right-from-square"></i> Login</a>
+            <a href="/auth/signup"><i class="fa-solid fa-arrow-up-right-from-square"></i> Get Started</a>
+          </nav>
+
+          <div class="footer-column">
+            <h3>Included With Every Plan</h3>
+            <span><i class="fa-solid fa-cloud"></i> Secure Cloud Infrastructure</span>
+            <span><i class="fa-solid fa-shield-halved"></i> Bank-Level Security</span>
+            <span><i class="fa-solid fa-lock"></i> SSL Encrypted Data</span>
+            <span><i class="fa-solid fa-link"></i> Binance API Integration</span>
+            <span><i class="fa-solid fa-satellite-dish"></i> Real-Time Market Data</span>
+            <span><i class="fa-solid fa-arrows-rotate"></i> Automatic Updates</span>
+            <span><i class="fa-solid fa-mobile-screen-button"></i> Mobile Responsive Dashboard</span>
+          </div>
+
+          <div class="footer-column footer-contact" aria-label="Contact information">
+            <h3>Get In Touch</h3>
+            <a href="mailto:support@solidstrategy.ai"><i class="fa-solid fa-envelope"></i> support@solidstrategy.ai</a>
+            <a href="mailto:billing@solidstrategy.ai"><i class="fa-solid fa-receipt"></i> billing@solidstrategy.ai</a>
+            <span><i class="fa-solid fa-headset"></i> 24/7 trader support</span>
+            <span><i class="fa-solid fa-location-dot"></i> Global remote service</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Copyright © 2026 <strong>Solid Strategy</strong>. All Rights Reserved.</span>
+          <div>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Settings</a>
+          </div>
+          <span>Secure & Encrypted • 99.9% Uptime</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FAQ Chat Widget -->
+  <div class="faq-chat-widget" id="faqChatWidgetHome">
+    <div class="faq-chat-window" id="faqChatWindowHome" aria-hidden="true">
+      <div class="faq-chat-header">
+        <div>
+          <span>Ask Quick Question?</span>
+        </div>
+        <button class="faq-chat-close" id="faqChatCloseHome" type="button" aria-label="Close FAQ chat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="faq-chat-messages" id="faqChatMessagesHome" aria-live="polite"></div>
+      <div class="faq-chat-questions" aria-label="Frequently asked questions">
+        <button type="button" data-faq-question="What is Solid Strategy?"
+          data-faq-answer="Solid Strategy is an AI-powered trading bot platform that automates crypto trading with advanced backtesting and risk management tools.">What
+          is Solid Strategy?</button>
+        <button type="button" data-faq-question="Which exchanges are supported?"
+          data-faq-answer="Solid Strategy is designed for major crypto venues including Binance, Bybit, OKX, KuCoin, and Coinbase.">Which
+          exchanges are supported?</button>
+        <button type="button" data-faq-question="Is there a free trial?"
+          data-faq-answer="Yes! You can explore Solid Strategy with our Basic plan and upgrade anytime as your trading grows.">Is
+          there a free trial?</button>
+        <button type="button" data-faq-question="Can I cancel anytime?"
+          data-faq-answer="Yes. You can cancel recurring billing from your dashboard at any time — no questions asked.">Can
+          I cancel anytime?</button>
+        <button type="button" data-faq-question="Do you offer refunds?"
+          data-faq-answer="Every subscription includes a money-back guarantee during the refund window. Contact support for details.">Do
+          you offer refunds?</button>
+      </div>
+      <p class="customer-rating faq-chat-rating">
+        <span class="google-rating-mark" aria-hidden="true">G</span>
+        <span class="rating-stars" aria-hidden="true">
+          <span class="rating-star rating-star--filled">★</span>
+          <span class="rating-star rating-star--filled">★</span>
+          <span class="rating-star rating-star--filled">★</span>
+          <span class="rating-star rating-star--filled">★</span>
+          <span class="rating-star rating-star--filled">★</span>
+        </span>
+        <span>4.9/5 Customer Rating</span>
+      </p>
+    </div>
+    <button class="faq-chat-toggle" id="faqChatToggleHome" type="button" aria-label="Open FAQ chat"
+      aria-expanded="false" aria-controls="faqChatWindowHome">
+      <i class="fa-solid fa-circle-question" style="color: #a855f7;"></i>
+    </button>
+  </div>
+
+  <script src="/assets/js/theme.js?v=2"></script>
+  <script>
+    (function () {
+      var widget = document.getElementById('faqChatWidgetHome');
+      var window_ = document.getElementById('faqChatWindowHome');
+      var toggle = document.getElementById('faqChatToggleHome');
+      var close = document.getElementById('faqChatCloseHome');
+      var msgs = document.getElementById('faqChatMessagesHome');
+
+      function setOpen(isOpen) {
+        widget.classList.toggle('is-open', isOpen);
+        window_.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+
+      function addMsg(text, type) {
+        var el = document.createElement('div');
+        el.className = 'faq-chat-bubble faq-chat-bubble--' + type;
+        el.textContent = text;
+        msgs.appendChild(el);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      toggle.addEventListener('click', function () {
+        setOpen(!widget.classList.contains('is-open'));
+      });
+      close.addEventListener('click', function () { setOpen(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && widget.classList.contains('is-open')) setOpen(false);
+      });
+
+      document.querySelectorAll('#faqChatWidgetHome [data-faq-question]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          addMsg(btn.dataset.faqQuestion, 'user');
+          setTimeout(function () { addMsg(btn.dataset.faqAnswer, 'system'); }, 260);
+        });
+      });
+
+      // Newsletter subscription handler
+      var subscribeForm = document.querySelector('.footer-subscribe');
+      if (subscribeForm) {
+        subscribeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var emailInput = document.getElementById('footer-email');
+          if (!emailInput) return;
+          var emailValue = emailInput.value.trim();
+          if (!emailValue) return;
+
+          // Disable button/input during submission
+          var submitBtn = subscribeForm.querySelector('button[type="submit"]');
+          var originalBtnHtml = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+          emailInput.disabled = true;
+
+          fetch('/api/v1/newsletter/subscribe', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email: emailValue })
+          })
+          .then(function (res) {
+            if (!res.ok) {
+              return res.json().then(function (err) { throw new Error(err.detail || 'Subscription failed'); });
+            }
+            return res.json();
+          })
+          .then(function (data) {
+            emailInput.value = '';
+            showToast(data.message || 'Successfully subscribed!', data.status === 'already_subscribed' ? 'info' : 'success');
+          })
+          .catch(function (err) {
+            showToast(err.message || 'An error occurred. Please try again.', 'error');
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+            emailInput.disabled = false;
+          });
+        });
+      }
+
+      // Beautiful toast function
+      function showToast(message, type) {
+        var toast = document.createElement('div');
+        toast.className = 'custom-toast toast-' + type;
+        
+        // Pick icon
+        var iconHtml = '<i class="fa-solid fa-circle-check"></i>';
+        if (type === 'error') {
+          iconHtml = '<i class="fa-solid fa-circle-exclamation"></i>';
+        } else if (type === 'info') {
+          iconHtml = '<i class="fa-solid fa-circle-info"></i>';
+        }
+
+        toast.innerHTML = '<div class="toast-content">' + iconHtml + '<span>' + message + '</span></div>';
+        
+        // CSS styles for custom toast (modern glassmorphism)
+        Object.assign(toast.style, {
+          position: 'fixed',
+          bottom: '24px',
+          right: '24px',
+          padding: '16px 24px',
+          borderRadius: '12px',
+          background: 'rgba(30, 30, 40, 0.85)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          border: '1px solid ' + (type === 'success' ? 'rgba(16, 185, 129, 0.4)' : type === 'error' ? 'rgba(239, 68, 68, 0.4)' : 'rgba(59, 130, 246, 0.4)'),
+          color: '#ffffff',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+          zIndex: '999999',
+          fontFamily: 'system-ui, -apple-system, sans-serif',
+          fontSize: '14px',
+          fontWeight: '500',
+          display: 'flex',
+          alignItems: 'center',
+          transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          transform: 'translateY(100px) scale(0.9)',
+          opacity: '0'
+        });
+
+        // Style the inner components
+        var content = toast.querySelector('.toast-content');
+        Object.assign(content.style, {
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px'
+        });
+        
+        var icon = toast.querySelector('i');
+        Object.assign(icon.style, {
+          fontSize: '18px',
+          color: type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'
+        });
+
+        document.body.appendChild(toast);
+
+        // Trigger slide-in animation
+        requestAnimationFrame(function () {
+          toast.style.transform = 'translateY(0) scale(1)';
+          toast.style.opacity = '1';
+        });
+
+        // Hide and remove after 4 seconds
+        setTimeout(function () {
+          toast.style.transform = 'translateY(20px) scale(0.9)';
+          toast.style.opacity = '0';
+          setTimeout(function () {
+            toast.remove();
+          }, 400);
+        }, 4000);
+      }
+    })();
+  </script>
+</body>
+
+</html>

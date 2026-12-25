@@ -1,0 +1,21 @@
+{
+  "include": [
+    "dashboard/backend",
+    "strategy",
+    "backtest",
+    "utils",
+    "tools"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "dashboard/backend/.venv",
+    ".venv"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": [
+    "dashboard/backend"
+  ],
+  "reportMissingImports": "none"
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solid Strategy — System Updating...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0e14;
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+      color: #f3f4f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(17, 22, 34, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(16, 185, 129, 0.1);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: #0b0e14;
+    }
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-align: left;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 600;
+      color: #10b981;
+      letter-spacing: 0.2em;
+      display: block;
+    }
+    .spinner-container {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 32px;
+    }
+    .spinner-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(16, 185, 129, 0.15);
+      border-top-color: #10b981;
+      border-right-color: #34d399;
+      animation: spin 1.2s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    }
+    .spinner-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 3px solid rgba(59, 130, 246, 0.1);
+      border-bottom-color: #3b82f6;
+      animation: spin-reverse 1.8s linear infinite;
+    }
+    .spinner-core {
+      position: absolute;
+      inset: 28px;
+      background: rgba(16, 185, 129, 0.2);
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+      animation: pulse 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.85); opacity: 0.5; }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    p {
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #34d399;
+      letter-spacing: 0.03em;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+      animation: blink 1s ease-in-out infinite alternate;
+    }
+    @keyframes blink {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand-logo">
+      <div class="brand-icon">SS</div>
+      <div>
+        <div class="brand-title">Solid Strategy</div>
+        <span class="brand-sub">THE MARKET HOOD</span>
+      </div>
+    </div>
+
+    <div class="spinner-container">
+      <div class="spinner-outer"></div>
+      <div class="spinner-inner"></div>
+      <div class="spinner-core"></div>
+    </div>
+
+    <h1>System Update In Progress</h1>
+    <p>
+      The trading system is currently applying live updates and performance enhancements. Your page will reconnect automatically in a few seconds.
+    </p>
+
+    <div class="status-badge">
+      <span class="dot"></span>
+      <span id="status-text">Reconnecting automatically...</span>
+    </div>
+  </div>
+
+  <script>
+    // Auto-polling script: check if server is back online every 3 seconds
+    let isChecking = false;
+    async function checkServer() {
+      if (isChecking) return;
+      isChecking = true;
+      try {
+        const targetUrl = window.location.href;
+        const res = await fetch(targetUrl, { method: 'HEAD', cache: 'no-store' });
+        if (res.status >= 200 && res.status < 500) {
+          document.getElementById('status-text').innerText = 'System ready! Reloading...';
+          window.location.reload();
+          return;
+        }
+      } catch (err) {
+        // Server still restarting / building
+      }
+      isChecking = false;
+    }
+
+    setInterval(checkServer, 3000);
+    setTimeout(checkServer, 1000);
+  </script>
+</body>
+</html>

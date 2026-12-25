@@ -1,0 +1,43 @@
+# Pyrefly Configuration File
+# This file configures the search paths and type checking options for Pyrefly in the workspace.
+
+project-includes = [
+    "dashboard/backend",
+    "strategy",
+    "backtest",
+    "utils",
+    "tools"
+]
+
+search-path = [
+    "dashboard/backend"
+]
+
+site-package-path = [
+    ".venv/Lib/site-packages"
+]
+
+disable = [
+    "missing-import"
+]
+
+[tool.pyrefly]
+project-includes = [
+    "dashboard/backend",
+    "strategy",
+    "backtest",
+    "utils",
+    "tools"
+]
+
+search-path = [
+    "dashboard/backend"
+]
+
+site-package-path = [
+    ".venv/Lib/site-packages"
+]
+
+disable = [
+    "missing-import"
+]

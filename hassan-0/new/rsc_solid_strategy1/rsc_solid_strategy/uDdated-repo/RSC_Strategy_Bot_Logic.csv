@@ -1,0 +1,34 @@
+Section,Category,Rule_ID,Logic_Type,Details
+Core Concept,General,RSC_001,Wick-to-Wick Identification,"Structure identification based on interaction between Candle Wicks and Body Closings, not just swing points."
+Uptrend Logic,Structure,UP_001,High (H) Identification,Highest Upper Wick candle during upside move is temporary High.
+Uptrend Logic,Structure,UP_002,Liquidity Sweep (Pullback),Downside sweep of High candle low without body closing above High candle.
+Uptrend Logic,Structure,UP_003,Higher Low (HL),Specific wick point where liquidity sweep/pullback occurred. Must not be breached after next HH.
+Uptrend Logic,Structure,UP_004,Break of Structure (BOS),Candle body close above previous High (H) Wick.
+Uptrend Logic,Structure,UP_005,Higher High (HH) Validation,"Confirmed when: 1. Body break of previous H/HH, 2. Subsequent downside liquidity sweep (Pullback)."
+Downtrend Logic,Structure,DOWN_001,Low (L) Identification,Lowest Lower Wick candle during downside move is temporary Low.
+Downtrend Logic,Structure,DOWN_002,Liquidity Sweep (Retracement),Upside sweep of Low candle high without body closing below Last LL.
+Downtrend Logic,Structure,DOWN_003,Lower High (LH),Highest wick point of liquidity sweep. Valid if no closing/wick below previous L/HL.
+Downtrend Logic,Structure,DOWN_004,Break of Structure (BOS),Candle body close below previous Low (L) Wick.
+Downtrend Logic,Structure,DOWN_005,Lower Low (LL) Validation,"Confirmed when: 1. Body close below previous L wick/body, 2. Subsequent upside internal liquidity sweep."
+CHoCH Logic,Reversal,CH_001,Valid CHoCH (Up to Down),Body break of Last Valid HL Wick.
+CHoCH Logic,Reversal,CH_002,Double CHoCH (Trap),Bearish CHoCH followed by immediate Bullish body break of Last HH.
+CHoCH Logic,Reversal,CH_003,Wick Sweep Invalidation,Wick sweep of HL/LH is NOT CHoCH. Decision point shifts to the new wick extremity.
+CHoCH Logic,Reversal,CH_004,Long Wick Rule,Significant long wick sweep shifts focus to wick bottom/top. No CHoCH until body close beyond this wick.
+Advanced BOS,Validation,ADV_001,Unconfirmed Structure,Wick sweep of H/L creates unconfirmed HH/HL or LL/LH. Validated by subsequent body closing or valid BOS.
+Advanced BOS,Validation,ADV_002,Reset Logic (Uptrend),Invalid BOS + Unconfirmed HL sweep nullifies pending BOS. Chain confirmation (3rd/4th move body close) validates whole sequence.
+Advanced BOS,Validation,ADV_003,Reset Logic (Downtrend),Invalid LL sweep + Unconfirmed LH sweep reset. Chain reaction validates sequence if final body close occurs.
+OB Logic,Entry,OB_001,Origin,OB forms between Major HL and Major HH. Minor structure sweep forms the foundation.
+OB Logic,Entry,OB_002,3-Candle Verification,Rule A: 2 follow-up body closings. Rule B: FVG between Candle 1 Wick and Candle 3 Wick. Rule C: FVG shift if C1 lacks FVG.
+OB Logic,Entry,OB_003,Sequence Invalidation,Any of 3 candles closing below previous wick (Uptrend) invalidates sequence.
+OB Logic,Entry,OB_004,Size Filter (1%),"If Wick-to-Wick > 1%, use 50% Equilibrium (Discount/Premium zone) only."
+Rule #2 Logic 1,Execution,R2_L1_UP,Uptrend Reversal (Short),HL sweep by wick + OB identification between HH and sweep wick. Entry at OB (50% if >1%). SL 2X OB.
+Rule #2 Logic 2,Execution,R2_L2_UP,Uptrend Discount (Long),HL sweep + No OB. Use sweep candle downside wick as Discount Area. Entry at 50% of wick if >1%. SL 2X D.A.
+Rule #2 Logic 1,Execution,R2_L1_DOWN,Downtrend Reversal (Long),LH sweep by wick + OB identification between LL and sweep wick. Entry at OB (50% if >1%). SL 2X OB.
+Rule #2 Logic 2,Execution,R2_L2_DOWN,Downtrend Discount (Short),LH sweep + No OB. Use sweep candle upside wick as Discount Area. Entry at 50% of wick if >1%. SL 2X D.A.
+Rule #3,Execution,R3_UP,CHoCH + Sweep (Short),Valid HL body break (CHoCH) followed by HH wick sweep. Entry at HH upside wick (Discount Area). SL 2X.
+Rule #3,Execution,R3_DOWN,CHoCH + Sweep (Long),Valid LH body break (CHoCH) followed by LL wick sweep. Entry at LL downside wick (Discount Area). SL 2X.
+Rule #4,Execution,R4_UP,Pending Structure (Short),Pending HH (wick sweep) + Pending HL (wick sweep). Entry at OB between them. Internal structure trade if distance too large.
+Rule #4,Execution,R4_DOWN,Pending Structure (Long),Pending LL (wick sweep) + Pending LH (wick sweep). Entry at OB between them. Internal structure trade focus if major levels far.
+Universal,Risk,RISK_1,Position Sizing,Capital x Risk% / Stoploss% = Position Size$. Fixed 1% Risk per trade.
+Universal,Targeting,TGT_001,RR Expansion,"Fixed RR levels: 1:5, 1:10.2, 1:15, 1:20.2. 50% profit booking at 1:10RR."
+Universal,Execution,EXE_001,Limit Orders,Always use Binance Limit Orders for precision entry and SL management.

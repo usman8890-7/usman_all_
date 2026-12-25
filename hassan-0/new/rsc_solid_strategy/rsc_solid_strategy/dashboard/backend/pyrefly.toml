@@ -1,0 +1,36 @@
+# Pyrefly Configuration File for dashboard/backend
+
+project-includes = [
+    "."
+]
+
+search-path = [
+    "."
+]
+
+site-package-path = [
+    "../../.venv/Lib/site-packages",
+    ".venv/Lib/site-packages"
+]
+
+disable = [
+    "missing-import"
+]
+
+[tool.pyrefly]
+project-includes = [
+    "."
+]
+
+search-path = [
+    "."
+]
+
+site-package-path = [
+    "../../.venv/Lib/site-packages",
+    ".venv/Lib/site-packages"
+]
+
+disable = [
+    "missing-import"
+]

@@ -1,0 +1,123 @@
+
+## 🛠️ 1. Setup Aur Initialization (Buniyaadi Kaam)
+
+Jab aap pehli dafa Git use karte hain ya naya project shuru karte hain.
+
+* **`git config --global user.name "Aapka Naam"`**
+* *Usage:* Apne computer par Git ke liye apna naam set karne ke liye.
+
+
+* **`git config --global user.email "aapka@email.com"`**
+* *Usage:* Apne computer par Git ke liye email set karne ke liye.
+
+
+* **`git init`**
+* *Usage:* Apne PC ke kisi bhi normal folder ko "Git Repository" bananane ke liye taake Git uski changes track kar sake.
+
+
+* **`git clone <url>`**
+* *Usage:* GitHub se poora project download kar ke apne system mein laane ke liye.
+
+
+
+---
+
+## 📸 2. Snapshotting (Code Track Aur Save Karna)
+
+Apne rozmarra ke kaam ko save karne ka pattern. Yeh commands sab se zyada use hoti hain.
+
+* **`git status`**
+* *Usage:* Yeh check karne ke liye ke konsi files add, modify, ya delete hui hain.
+
+
+* **`git add .`**
+* *Usage:* Current folder ki tamaam changes ko staging area mein laane ke liye (push hone se pehlay ki tayari). Kisi ek file ke liye `git add filename.py` use karein.
+
+
+* **`git commit -m "Yahan message likhein"`**
+* *Usage:* Staged changes ko ek title (message) ke sath permanently save karne ke liye.
+
+
+* **`git log`**
+* *Usage:* Puranay tamam commits aur unki history dekhne ke liye. (Short history ke liye `git log --oneline` use karein).
+
+
+
+---
+
+## 🌿 3. Branching Aur Merging (Alag Alag Features Par Kaam Karna)
+
+Main code ko kharab kiye bina naye features banane ka pattern.
+
+* **`git branch`**
+* *Usage:* Project ki tamam branches ki list dekhne ke liye. Current branch par `*` laga hota hai.
+
+
+* **`git switch -c <nayi-branch-ka-naam>`**
+* *Usage:* Ek nayi branch banane aur foran us par shift hone ke liye.
+
+
+* **`git switch <branch-ka-naam>`**
+* *Usage:* Pehlay se bani hui branch par wapas aane ke liye.
+
+
+* **`git merge <branch-ka-naam>`**
+* *Usage:* Kisi doosri branch ka code apni current branch mein shamil (merge) karne ke liye.
+
+
+
+---
+
+## ☁️ 4. Remote Sharing (GitHub Par Bhejna Aur Lana)
+
+Apne local PC aur GitHub server ke darmiyan data transfer karne ka pattern.
+
+* **`git remote -v`**
+* *Usage:* Yeh check karne ke liye ke aapka local folder GitHub ke kis URL ke sath connected hai.
+
+
+* **`git push origin <branch-ka-naam>`**
+* *Usage:* Apne PC ka save kiya hua (committed) code GitHub par upload karne ke liye.
+
+
+* **`git fetch`**
+* *Usage:* GitHub se latest changes ki sirf maloomat (metadata) download karne ke liye, bina aapki local files ko change kiye.
+
+
+* **`git pull origin <branch-ka-naam>`**
+* *Usage:* GitHub se latest code download karne aur automatically aapki files mein update (merge) karne ke liye.
+
+
+
+---
+
+## ⏪ 5. Undoing Changes (Ghaltiyan Theek Karna - Revert & Reset)
+
+Agar aapse code mein ghalti ho jaye, toh unko theek karne ka pattern. **In commands ko dehan se use karna chahiye.**
+
+* **`git restore <file-ka-naam>`**
+* *Usage:* Agar aapne file mein kuch changes ki hain lekin commit nahi kiya, aur aap chahte hain file wapas pehlay jaisi ho jaye.
+
+
+* **`git revert <commit-hash>`**
+* *Usage:* **(Safe Option)** Yeh kisi purani ghalti ko undo karne ke liye ek *naya* commit banata hai. Is se purani history delete nahi hoti. GitHub par push kiye gaye code ko theek karne ke liye yeh best hai.
+
+
+* **`git reset --hard <commit-hash>`**
+* *Usage:* **(Danger Option)** Yeh project ko bilkul pichle kisi point par le jata hai aur aagay ki saari changes hamesha ke liye delete kar deta hai. Isko sirf tab use karein jab aapko 100% yakeen ho ke baad wala code nahi chahiye.
+
+
+
+---
+
+## 📦 6. Temporary Storage (Stashing)
+
+Jab aap kaam ke beech mein hon aur foran branch change karni parh jaye.
+
+* **`git stash`**
+* *Usage:* Aapke un-saved (un-committed) kaam ko temporarily ek safe jagah par chupa (hide) deta hai, taake aapka working folder clean ho jaye.
+
+
+* **`git stash pop`**
+* *Usage:* Jo kaam aapne chupa kar save kiya tha, usko wapas working folder mein laane ke liye.
+

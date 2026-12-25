@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Solid Strategy</title>
+    <script>
+      window.location.replace('index.html#pricing-cards');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <div class="page pricing-page">
+      <nav class="nav">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+          <a class="logo" href="index.html">
+            <img class="logo-image" src="assets/images/solid_strategy.png" alt="Solid Strategy logo">
+            <span>SOLID STRATEGY<small>THE MARKET HOOD</small></span>
+          </a>
+          <div class="nav-links">
+            <a href="index.html#features"><i class="fa-solid fa-table-cells-large"></i> Features</a>
+            <a href="index.html#pricing-cards"><i class="fa-solid fa-tags"></i> Pricing</a>
+            <a href="signin.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a class="btn btn-primary" href="signup.html"><i class="fa-solid fa-rocket"></i> Get Started</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="theme-dock" title="Change UI color">
+        <button class="color-dot" data-set-accent="green" aria-label="Green accent"></button>
+        <button class="color-dot" data-set-accent="orange" aria-label="Orange accent"></button>
+        <button class="color-dot" data-set-accent="blue" aria-label="Blue accent"></button>
+        <button class="color-dot" data-set-accent="purple" aria-label="Purple accent"></button>
+      </div>
+      <div class="mode-toggle">
+        <button data-set-mode="light">Light</button>
+        <button data-set-mode="dark">Dark</button>
+        <button data-set-mode="amoled">Amoled</button>
+      </div>
+
+      <main class="container">
+        <section class="home-pricing pricing-page-section" id="pricing">
+          <div class="section-head">
+            <span class="badge"><i class="fa-solid fa-tags"></i> Simple Pricing • No Hidden Fees</span>
+            <h2>Choose the perfect plan<br>for your trading journey</h2>
+            <p>Start trading smarter with AI-powered automation. Upgrade anytime as your trading needs grow.</p>
+          </div>
+
+          <div class="pricing-toggle" aria-label="Billing options">
+            <span class="active">Monthly</span>
+            <span>Yearly <b>Save 30%</b></span>
+          </div>
+
+          <div class="pricing-grid pricing-showcase">
+            <article class="plan">
+              <span class="plan-tag">Beginner Friendly</span>
+              <div class="plan-title">
+                <span class="plan-icon"><i class="fa-solid fa-seedling"></i></span>
+                <h3>Basic</h3>
+                <p>Perfect for beginners starting automated trading.</p>
+              </div>
+              <div class="price">$19<small>/mo</small></div>
+              <ul class="list">
+                <li>1 Bot</li>
+                <li>Paper Trading</li>
+                <li>Basic Backtesting</li>
+                <li>Limited Coins</li>
+                <li>Email Support</li>
+                <li class="disabled">Community Access</li>
+                <li class="disabled">Advanced Indicators</li>
+                <li class="disabled">API Access</li>
+              </ul>
+              <a class="btn" href="checkout.html"><i class="fa-solid fa-circle-check"></i> Choose Plan</a>
+            </article>
+
+            <article class="plan popular">
+              <div class="ribbon">MOST POPULAR</div>
+              <span class="plan-tag">Best Value</span>
+              <div class="plan-title">
+                <span class="plan-icon"><i class="fa-solid fa-chart-line"></i></span>
+                <h3>Pro</h3>
+                <p>Ideal for active traders looking to scale.</p>
+              </div>
+              <div class="price">$49<small>/mo</small></div>
+              <ul class="list">
+                <li>5 Bots</li>
+                <li>Spot Trading</li>
+                <li>Advanced Backtesting</li>
+                <li>Export CSV</li>
+                <li>All Technical Indicators</li>
+                <li>Priority Support</li>
+                <li>Community Access</li>
+                <li class="disabled">API Access</li>
+              </ul>
+              <a class="btn btn-primary" href="checkout.html"><i class="fa-solid fa-bolt"></i> Choose Plan</a>
+            </article>
+
+            <article class="plan">
+              <span class="plan-tag">Professional Trader</span>
+              <div class="plan-title">
+                <span class="plan-icon"><i class="fa-solid fa-gem"></i></span>
+                <h3>Premium</h3>
+                <p>For professional traders and advanced investors.</p>
+              </div>
+              <div class="price">$99<small>/mo</small></div>
+              <ul class="list">
+                <li>Unlimited Bots</li>
+                <li>Futures + Spot</li>
+                <li>Advanced Backtesting</li>
+                <li>Advanced Analytics</li>
+                <li>Export CSV</li>
+                <li>All Technical Indicators</li>
+                <li>API Access</li>
+                <li>24/7 Priority Support</li>
+              </ul>
+              <a class="btn" href="checkout.html"><i class="fa-solid fa-crown"></i> Choose Plan</a>
+            </article>
+          </div>
+
+          <div class="included-strip">
+            <h3>Everything included to launch confidently</h3>
+            <div class="included-grid">
+              <span><i>✓</i>Secure &amp; Encrypted</span>
+              <span><i>↗</i>Strategy Backtesting</span>
+              <span><i>◎</i>Live Dashboard</span>
+              <span><i>⚡</i>Bot Deployment</span>
+              <span><i>◈</i>Risk Controls</span>
+              <span><i>↺</i>24/7 Support</span>
+              <span><i>◌</i>Trusted by Traders</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/js/theme.js"></script>
+  </body>
+</html>

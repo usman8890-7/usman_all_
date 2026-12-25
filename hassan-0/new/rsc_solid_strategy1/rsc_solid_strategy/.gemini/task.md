@@ -1,0 +1,8 @@
+- [x] Initialize task list
+- [x] Update `openManageBot` and `loadBotConfigIntoForm` to map variables and set activeManageBot
+- [x] Refactor `handleManageSave` to read from core `form` states instead of `manageForm`
+- [x] Modify Deploy Bot modal markup to handle "Manage" mode (title, description, import button, read-only fields)
+- [x] Add Save Settings button at the bottom of the modal if in Manage mode
+- [x] Remove the old settings modal markup (lines 4947-6027)
+- [x] Clean up unused state variables `manageForm` and `manageModalOpen`
+- [x] Verify that deployment and editing functions work correctly

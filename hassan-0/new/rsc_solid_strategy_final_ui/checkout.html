@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Solid Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <div class="page checkout-page checkout-pro">
+      <nav class="nav">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+          <a class="logo" href="index.html">
+            <img class="logo-image" src="assets/images/solid_strategy.png" alt="Solid Strategy logo">
+            <span>SOLID STRATEGY<small>THE MARKET HOOD</small></span>
+          </a>
+          <div class="nav-links">
+            <a href="index.html#features"><i class="fa-solid fa-table-cells-large"></i> Features</a>
+            <a href="index.html#pricing-cards"><i class="fa-solid fa-tags"></i> Pricing</a>
+            <a href="signin.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a class="btn btn-primary" href="signup.html"><i class="fa-solid fa-rocket"></i> Get Started</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="theme-dock" title="Change UI color">
+        <button class="color-dot" data-set-accent="green" aria-label="Green accent"></button>
+        <button class="color-dot" data-set-accent="orange" aria-label="Orange accent"></button>
+        <button class="color-dot" data-set-accent="blue" aria-label="Blue accent"></button>
+        <button class="color-dot" data-set-accent="purple" aria-label="Purple accent"></button>
+      </div>
+      <div class="mode-toggle">
+        <button data-set-mode="light">Light</button>
+        <button data-set-mode="dark">Dark</button>
+        <button data-set-mode="amoled">Amoled</button>
+      </div>
+
+      <main class="container checkout-page-main">
+        <section class="checkout-shell">
+          <div class="checkout-layout checkout-layout--pro">
+            <aside class="checkout-card checkout-summary">
+              <h1 id="summaryPlan">Pro Plan</h1>
+              <div class="checkout-price" id="summaryTotal">$411.60</div>
+              <div class="summary-ledger">
+                <div><span>Billing</span><strong id="summaryBilling">1 Year</strong></div>
+                <div><span>Original Price</span><strong id="summaryOriginal">$588.00</strong></div>
+                <div><span>Discount</span><strong id="summaryDiscount">-$176.40</strong></div>
+                <div><span>Tax</span><strong>$0.00</strong></div>
+              </div>
+              <ul class="list summary-benefits">
+                <li><i class="fa-solid fa-bolt"></i> Instant Activation</li>
+                <li><i class="fa-solid fa-rotate"></i> Cancel Anytime</li>
+                <li><i class="fa-solid fa-lock"></i> Secure Payment</li>
+              </ul>
+            </aside>
+
+            <section class="checkout-card payment-panel">
+              <h2>Choose Payment Method</h2>
+              <div class="payment-methods" aria-label="Payment methods">
+                <label class="payment-row">
+                  <input type="radio" name="payment" value="card" checked>
+                  <span class="payment-copy">
+                    <strong>Credit / Debit Card</strong>
+                    <small>Visa and Mastercard</small>
+                  </span>
+                  <span class="payment-logos" aria-hidden="true">
+                    <span class="pay-logo pay-logo--mastercard"><i></i><i></i></span>
+                  </span>
+                </label>
+                <label class="payment-row">
+                  <input type="radio" name="payment" value="paypal">
+                  <span class="payment-copy">
+                    <strong>PayPal</strong>
+                    <small>Continue with PayPal checkout</small>
+                  </span>
+                  <span class="pay-logo pay-logo--paypal" aria-hidden="true">
+                    <img src="assets/images/accounts_logo/paypale-removebg-preview.png" alt="">
+                  </span>
+                </label>
+                <label class="payment-row">
+                  <input type="radio" name="payment" value="binance">
+                  <span class="payment-copy">
+                    <strong>Binance Pay</strong>
+                    <small>Generate a crypto payment QR</small>
+                  </span>
+                  <span class="pay-logo pay-logo--binance" aria-hidden="true">
+                    <img src="assets/images/accounts_logo/binance-removebg-preview.png" alt="">
+                  </span>
+                </label>
+                <label class="payment-row">
+                  <input type="radio" name="payment" value="jazzcash">
+                  <span class="payment-copy">
+                    <strong>JazzCash</strong>
+                    <small>Mobile wallet with OTP verification</small>
+                  </span>
+                  <span class="pay-logo pay-logo--jazzcash" aria-hidden="true">
+                    <img src="assets/images/accounts_logo/jazzcash-removebg-preview.png" alt="">
+                  </span>
+                </label>
+                <label class="payment-row">
+                  <input type="radio" name="payment" value="easypaisa">
+                  <span class="payment-copy">
+                    <strong>EasyPaisa</strong>
+                    <small>Wallet payment with OTP verification</small>
+                  </span>
+                  <span class="pay-logo pay-logo--easypaisa" aria-hidden="true">
+                    <img src="assets/images/accounts_logo/easypaisy-removebg-preview.png" alt="">
+                  </span>
+                </label>
+              </div>
+
+              <form class="payment-dynamic-form" id="checkoutForm" novalidate>
+                <div class="method-panel active" data-method-panel="card">
+                  <div class="card-form">
+                    <div class="payment-field">
+                      <label for="cardName">Cardholder Name *</label>
+                      <input id="cardName" name="cardName" type="text" autocomplete="cc-name" placeholder="Name on card" required>
+                    </div>
+                    <div class="payment-field">
+                      <label for="cardNumber">Card Number *</label>
+                      <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" required>
+                    </div>
+                    <div class="payment-field">
+                      <label for="expiryDate">Expiry Date *</label>
+                      <input id="expiryDate" name="expiryDate" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" required>
+                    </div>
+                    <div class="payment-field">
+                      <label for="cvvCode">CVV *</label>
+                      <input id="cvvCode" name="cvvCode" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" required>
+                    </div>
+                    <div class="payment-field payment-field--full">
+                      <label for="country">Country *</label>
+                      <input id="country" name="country" type="text" autocomplete="country-name" placeholder="Pakistan" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="method-panel" data-method-panel="paypal">
+                  <div class="external-pay-panel">
+                    <span class="pay-logo pay-logo--paypal" aria-hidden="true">
+                      <img src="assets/images/accounts_logo/paypale-removebg-preview.png" alt="">
+                    </span>
+                    <p>You will continue to PayPal to approve your Solid Strategy subscription securely.</p>
+                  </div>
+                </div>
+
+                <div class="method-panel" data-method-panel="binance">
+                  <div class="binance-panel">
+                    <div class="qr-box"><i class="fa-solid fa-qrcode"></i><span>QR</span></div>
+                    <div class="summary-ledger">
+                      <div><span><i class="fa-solid fa-dollar-sign"></i> Payment Amount</span><strong id="binanceAmount">$411.60</strong></div>
+                      <div><span><i class="fa-solid fa-link"></i> Binance Pay ID</span><strong>SS-4892-TRD</strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="method-panel wallet-panel" data-method-panel="jazzcash">
+                  <div class="card-form">
+                    <div class="payment-field">
+                      <label for="jazzMobile">Mobile Number *</label>
+                      <input id="jazzMobile" name="jazzMobile" type="tel" inputmode="tel" placeholder="03XX XXXXXXX">
+                    </div>
+                    <div class="payment-field">
+                      <label for="jazzCnic">CNIC Number *</label>
+                      <input id="jazzCnic" name="jazzCnic" type="text" inputmode="numeric" placeholder="XXXXX-XXXXXXX-X">
+                    </div>
+                    <div class="payment-field payment-field--full otp-field">
+                      <label for="jazzOtp">OTP Code *</label>
+                      <input id="jazzOtp" name="jazzOtp" type="text" inputmode="numeric" placeholder="Enter OTP">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="method-panel wallet-panel" data-method-panel="easypaisa">
+                  <div class="card-form">
+                    <div class="payment-field">
+                      <label for="easyMobile">Mobile Number *</label>
+                      <input id="easyMobile" name="easyMobile" type="tel" inputmode="tel" placeholder="03XX XXXXXXX">
+                    </div>
+                    <div class="payment-field">
+                      <label for="easyCnic">CNIC Number *</label>
+                      <input id="easyCnic" name="easyCnic" type="text" inputmode="numeric" placeholder="XXXXX-XXXXXXX-X">
+                    </div>
+                    <div class="payment-field payment-field--full otp-field">
+                      <label for="easyOtp">OTP Code *</label>
+                      <input id="easyOtp" name="easyOtp" type="text" inputmode="numeric" placeholder="Enter OTP">
+                    </div>
+                  </div>
+                </div>
+
+                <p class="form-error" id="formError" role="alert"></p>
+                <button class="btn btn-primary checkout-button" id="checkoutButton" type="submit"><i class="fa-solid fa-lock"></i> Pay Securely</button>
+              </form>
+            </section>
+          </div>
+
+        </section>
+      </main>
+    </div>
+
+    <div class="payment-flow-modal" id="paymentFlowModal" aria-hidden="true">
+      <div class="payment-flow-card" role="dialog" aria-modal="true" aria-labelledby="paymentFlowTitle">
+        <button class="payment-flow-close" id="paymentFlowClose" type="button" aria-label="Close payment window">×</button>
+
+        <section class="payment-flow-step payment-flow-step--status is-active" data-payment-step="status">
+          <div class="payment-flow-icon payment-flow-icon--search">
+            <i class="fa-solid fa-magnifying-glass-dollar"></i>
+          </div>
+          <h2 id="paymentFlowTitle">Verifying Secure Payment</h2>
+          <p>Searching the payment network and confirming your Solid Strategy transaction.</p>
+          <div class="payment-search-lines" aria-hidden="true">
+            <span>Checking encrypted payment gateway</span>
+            <span>Matching transaction reference</span>
+            <span>Activating subscription workspace</span>
+          </div>
+        </section>
+
+        <section class="payment-flow-step payment-flow-step--success" data-payment-step="success">
+          <div class="payment-flow-icon payment-flow-icon--success">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h2>Payment Transaction Successful</h2>
+          <p>Your subscription is active. Please share your experience with Solid Strategy.</p>
+          <div class="transaction-success-box">
+            <span>Transaction Status</span>
+            <strong>Confirmed</strong>
+          </div>
+        </section>
+
+        <section class="payment-flow-step payment-flow-step--review" data-payment-step="review">
+          <div class="payment-flow-icon payment-flow-icon--review">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <h2>Congratulations!</h2>
+          <p>Thank you for completing your payment. Add a quick review for Solid Strategy.</p>
+          <form class="review-form" id="paymentReviewForm">
+            <label>
+              Your Rating
+              <span class="review-stars" aria-label="5 star rating">
+                <button class="review-star is-active" type="button" data-rating="1">★</button>
+                <button class="review-star is-active" type="button" data-rating="2">★</button>
+                <button class="review-star is-active" type="button" data-rating="3">★</button>
+                <button class="review-star is-active" type="button" data-rating="4">★</button>
+                <button class="review-star is-active" type="button" data-rating="5">★</button>
+              </span>
+            </label>
+            <label>
+              Name
+              <input id="reviewName" type="text" placeholder="Your name">
+            </label>
+            <label>
+              Review
+              <textarea id="reviewText" rows="4" placeholder="Write your review"></textarea>
+            </label>
+            <button class="btn btn-primary review-submit" type="submit">Submit Review</button>
+          </form>
+        </section>
+
+        <section class="payment-flow-step payment-flow-step--thanks" data-payment-step="thanks">
+          <div class="payment-flow-icon payment-flow-icon--success">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h2>Thank You!</h2>
+          <p>Your review is ready. Open the Google company page to publish it there.</p>
+          <div class="submitted-review" id="submittedReview"></div>
+          <div class="payment-flow-actions">
+            <button class="btn btn-primary" id="openGoogleReview" type="button">Open Google Review Page</button>
+            <a class="btn" href="success.html">Continue</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="faq-chat-widget" id="faqChatWidget">
+      <div class="faq-chat-window" id="faqChatWindow" aria-hidden="true">
+        <div class="faq-chat-header">
+          <div>
+            <span>Ask Quick Question?</span>
+          </div>
+          <button class="faq-chat-close" id="faqChatClose" type="button" aria-label="Close FAQ chat">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="faq-chat-messages" id="faqChatMessages" aria-live="polite"></div>
+        <div class="faq-chat-questions" aria-label="Frequently asked questions">
+          <button type="button" data-faq-question="Can I cancel anytime?" data-faq-answer="Yes. You can cancel recurring billing from your dashboard at any time.">Can I cancel anytime?</button>
+          <button type="button" data-faq-question="Do you offer refunds?" data-faq-answer="Every subscription includes a money back guarantee during the refund window.">Do you offer refunds?</button>
+          <button type="button" data-faq-question="Which exchanges are supported?" data-faq-answer="Solid Strategy is designed for major crypto venues including Binance, Bybit, OKX, KuCoin, and Coinbase.">Which exchanges are supported?</button>
+          <button type="button" data-faq-question="Can I upgrade later?" data-faq-answer="Yes. You can upgrade or downgrade your plan as your trading workflow grows.">Can I upgrade later?</button>
+          <button type="button" data-faq-question="Is Futures Trading included?" data-faq-answer="Futures trading is included in Pro and Premium plans.">Is Futures Trading included?</button>
+        </div>
+        <p class="customer-rating faq-chat-rating">
+          <span class="google-rating-mark" aria-hidden="true">G</span>
+          <span class="rating-stars" aria-hidden="true">
+            <span class="rating-star rating-star--filled">★</span>
+            <span class="rating-star rating-star--filled">★</span>
+            <span class="rating-star rating-star--filled">★</span>
+            <span class="rating-star rating-star--filled">★</span>
+            <span class="rating-star rating-star--filled">★</span>
+          </span>
+          <span>4.9/5 Customer Rating</span>
+        </p>
+      </div>
+      <button class="faq-chat-toggle" id="faqChatToggle" type="button" aria-label="Open FAQ chat" aria-expanded="false" aria-controls="faqChatWindow">
+        <i class="fa-solid fa-circle-question" style="color: #a855f7;"></i>
+      </button>
+    </div>
+
+    <script src="assets/js/theme.js"></script>
+    <script>
+      (function() {
+        var planFeatures = {
+          Basic: ['1 Trading Bot', 'Paper Trading', 'Basic Backtesting', 'Limited Coins', 'Email Support'],
+          Pro: ['5 Trading Bots', 'Spot Trading', 'Futures Trading', 'Advanced Backtesting', 'Priority Support'],
+          Premium: ['Unlimited Trading Bots', 'Futures + Spot Trading', 'Advanced Analytics', 'API Access', 'Dedicated Support']
+        };
+        var params = new URLSearchParams(window.location.search);
+        var plan = params.get('plan') || 'Pro';
+        var base = parseFloat(params.get('base') || (plan === 'Basic' ? 19 : plan === 'Premium' ? 99 : 49));
+        var months = parseInt(params.get('months') || '12', 10);
+        var discount = parseFloat(params.get('discount') || '0.30');
+        var qty = parseInt(params.get('qty') || '1', 10);
+        var original = base * months * qty;
+        var discountAmount = original * discount;
+        var total = parseFloat(params.get('total') || (original - discountAmount).toFixed(2));
+        var billingLabel = months === 12 ? '1 Year' : months === 6 ? '6 Months' : 'Monthly';
+
+        document.getElementById('summaryPlan').textContent = plan + ' Plan';
+        document.getElementById('summaryBilling').textContent = billingLabel;
+        document.getElementById('summaryOriginal').textContent = '$' + original.toFixed(2);
+        document.getElementById('summaryDiscount').textContent = '-$' + discountAmount.toFixed(2);
+        document.getElementById('summaryTotal').textContent = '$' + total.toFixed(2);
+        document.getElementById('binanceAmount').textContent = '$' + total.toFixed(2);
+
+        var list = document.querySelector('.summary-benefits');
+        list.innerHTML = (planFeatures[plan] || planFeatures.Pro).map(function(feature) {
+          return '<li>' + feature + '</li>';
+        }).join('');
+
+        var buttonLabels = {
+          card: 'Pay Securely',
+          paypal: 'Continue with PayPal',
+          binance: 'Generate QR Code',
+          jazzcash: 'Send OTP',
+          easypaisa: 'Send OTP'
+        };
+        var activeMethod = 'card';
+        var walletOtpReady = { jazzcash: false, easypaisa: false };
+        var form = document.getElementById('checkoutForm');
+        var button = document.getElementById('checkoutButton');
+        var error = document.getElementById('formError');
+        var paymentFlowModal = document.getElementById('paymentFlowModal');
+        var paymentFlowClose = document.getElementById('paymentFlowClose');
+        var paymentReviewForm = document.getElementById('paymentReviewForm');
+        var submittedReview = document.getElementById('submittedReview');
+        var openGoogleReview = document.getElementById('openGoogleReview');
+        var faqChatWidget = document.getElementById('faqChatWidget');
+        var faqChatWindow = document.getElementById('faqChatWindow');
+        var faqChatToggle = document.getElementById('faqChatToggle');
+        var faqChatClose = document.getElementById('faqChatClose');
+        var faqChatMessages = document.getElementById('faqChatMessages');
+        var reviewRating = 5;
+        var paymentFlowTimers = [];
+
+        function setFaqChatOpen(isOpen) {
+          faqChatWidget.classList.toggle('is-open', isOpen);
+          faqChatWindow.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+          faqChatToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function addFaqMessage(text, type) {
+          var message = document.createElement('div');
+          message.className = 'faq-chat-bubble faq-chat-bubble--' + type;
+          message.textContent = text;
+          faqChatMessages.appendChild(message);
+          faqChatMessages.scrollTop = faqChatMessages.scrollHeight;
+        }
+
+        function setMethod(method) {
+          activeMethod = method;
+          document.querySelectorAll('[data-method-panel]').forEach(function(panel) {
+            panel.classList.toggle('active', panel.dataset.methodPanel === method);
+          });
+          button.textContent = buttonLabels[method];
+          error.textContent = '';
+        }
+
+        document.querySelectorAll('input[name="payment"]').forEach(function(input) {
+          input.addEventListener('change', function() { setMethod(input.value); });
+        });
+
+        function fieldsFor(method) {
+          if (method === 'card') return ['cardName', 'cardNumber', 'expiryDate', 'cvvCode', 'country'];
+          if (method === 'jazzcash') return walletOtpReady.jazzcash ? ['jazzMobile', 'jazzCnic', 'jazzOtp'] : ['jazzMobile', 'jazzCnic'];
+          if (method === 'easypaisa') return walletOtpReady.easypaisa ? ['easyMobile', 'easyCnic', 'easyOtp'] : ['easyMobile', 'easyCnic'];
+          return [];
+        }
+
+        function validate(method) {
+          var ids = fieldsFor(method);
+          for (var i = 0; i < ids.length; i += 1) {
+            var field = document.getElementById(ids[i]);
+            if (field && !field.value.trim()) {
+              field.focus();
+              error.textContent = 'Please complete all required fields.';
+              return false;
+            }
+          }
+          error.textContent = '';
+          return true;
+        }
+
+        function setPaymentStep(step) {
+          document.querySelectorAll('[data-payment-step]').forEach(function(panel) {
+            panel.classList.toggle('is-active', panel.dataset.paymentStep === step);
+          });
+        }
+
+        function clearPaymentTimers() {
+          paymentFlowTimers.forEach(function(timer) {
+            window.clearTimeout(timer);
+          });
+          paymentFlowTimers = [];
+        }
+
+        function openPaymentFlow() {
+          clearPaymentTimers();
+          setPaymentStep('status');
+          paymentFlowModal.classList.add('is-active');
+          paymentFlowModal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+
+          paymentFlowTimers.push(window.setTimeout(function() {
+            setPaymentStep('success');
+          }, 1400));
+          paymentFlowTimers.push(window.setTimeout(function() {
+            setPaymentStep('review');
+            button.classList.remove('is-loading');
+            button.textContent = buttonLabels[activeMethod];
+          }, 2600));
+        }
+
+        function closePaymentFlow() {
+          clearPaymentTimers();
+          paymentFlowModal.classList.remove('is-active');
+          paymentFlowModal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          button.classList.remove('is-loading');
+          button.textContent = buttonLabels[activeMethod];
+        }
+
+        function updateReviewStars(rating) {
+          reviewRating = rating;
+          document.querySelectorAll('.review-star').forEach(function(star) {
+            star.classList.toggle('is-active', parseInt(star.dataset.rating, 10) <= rating);
+          });
+        }
+
+        document.querySelectorAll('.review-star').forEach(function(star) {
+          star.addEventListener('click', function() {
+            updateReviewStars(parseInt(star.dataset.rating, 10));
+          });
+        });
+
+        paymentFlowClose.addEventListener('click', closePaymentFlow);
+        paymentFlowModal.addEventListener('click', function(e) {
+          if (e.target === paymentFlowModal) closePaymentFlow();
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && paymentFlowModal.classList.contains('is-active')) closePaymentFlow();
+          if (e.key === 'Escape' && faqChatWidget.classList.contains('is-open')) setFaqChatOpen(false);
+        });
+
+        faqChatToggle.addEventListener('click', function() {
+          setFaqChatOpen(!faqChatWidget.classList.contains('is-open'));
+        });
+
+        faqChatClose.addEventListener('click', function() {
+          setFaqChatOpen(false);
+        });
+
+        document.querySelectorAll('[data-faq-question]').forEach(function(button) {
+          button.addEventListener('click', function() {
+            addFaqMessage(button.dataset.faqQuestion, 'user');
+            window.setTimeout(function() {
+              addFaqMessage(button.dataset.faqAnswer, 'system');
+            }, 260);
+          });
+        });
+
+        paymentReviewForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var name = document.getElementById('reviewName').value.trim() || 'Solid Strategy Customer';
+          var review = document.getElementById('reviewText').value.trim() || 'Payment completed successfully and the subscription experience was smooth.';
+          submittedReview.replaceChildren();
+          var reviewTitle = document.createElement('strong');
+          var reviewBody = document.createElement('span');
+          reviewTitle.textContent = reviewRating + '/5 Review by ' + name;
+          reviewBody.textContent = review;
+          submittedReview.append(reviewTitle, reviewBody);
+          setPaymentStep('thanks');
+        });
+
+        openGoogleReview.addEventListener('click', function() {
+          window.open('https://www.google.com/search?q=Solid+Strategy+Google+review', '_blank', 'noopener');
+        });
+
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (!validate(activeMethod)) return;
+
+          if ((activeMethod === 'jazzcash' || activeMethod === 'easypaisa') && !walletOtpReady[activeMethod]) {
+            walletOtpReady[activeMethod] = true;
+            document.querySelector('[data-method-panel="' + activeMethod + '"] .otp-field').classList.add('active');
+            button.textContent = activeMethod === 'jazzcash' ? 'Pay via JazzCash' : 'Pay via EasyPaisa';
+            error.textContent = 'OTP sent. Enter the code to continue.';
+            return;
+          }
+
+          button.classList.add('is-loading');
+          button.textContent = activeMethod === 'binance' ? 'Generating...' : 'Processing...';
+          openPaymentFlow();
+        });
+      })();
+    </script>
+  </body>
+</html>
